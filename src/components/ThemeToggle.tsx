@@ -59,7 +59,7 @@ export function ThemeToggle() {
         const r = e.currentTarget.getBoundingClientRect();
         toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
       }}
-      className="inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors duration-200 hover:bg-panel hover:text-fg"
+      className="inline-flex size-8 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-panel hover:text-fg"
     >
       {/* Both icons render; CSS shows the right one, so there's no hydration flash. */}
       <Sun aria-hidden className="theme-icon-dark size-4" strokeWidth={1.75} />

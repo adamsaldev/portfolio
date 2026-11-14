@@ -325,7 +325,7 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
           <Section id="focus" label="Focus" compact>
             <ul className="flex flex-wrap gap-2">
               {focus.map((f) => (
-                <li key={f} className="rounded-md border border-line-strong px-3 py-1.5 text-small transition-colors duration-200 hover:border-fg">
+                <li key={f} className="chip h-8 px-3.5 text-small">
                   {f}
                 </li>
               ))}
