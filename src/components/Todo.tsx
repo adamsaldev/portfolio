@@ -19,7 +19,7 @@ export function DraftNote({
   return (
     <aside className="rounded-md border border-dashed border-line-strong p-4 sm:p-5">
       <p className="label">{title}</p>
-      <ul className="mt-3 space-y-1.5 text-small text-subtle">
+      <ul className="mt-3 space-y-1.5 font-mono text-small text-subtle">
         {items.map((item) => (
           <li key={item}>TODO(PORTFOLIO): {item}</li>
         ))}

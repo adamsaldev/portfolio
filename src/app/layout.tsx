@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { personal, seo } from "@/data/portfolio";
 import { ClientEffects } from "@/components/ClientEffects";
 import { CommandPalette } from "@/components/CommandPalette";
@@ -10,9 +10,9 @@ import { paletteItems } from "@/lib/palette";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-// Apple devices render SF Pro via the system stack (see globals.css);
-// Inter is the fallback everywhere else.
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const sans = Instrument_Sans({ variable: "--font-sans-face", subsets: ["latin"] });
+const serif = Instrument_Serif({ variable: "--font-serif-face", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   // Canonical + absolute Open Graph URLs. Falls back to localhost for local builds.
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
   ],
 };
 
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // changes jump to the top instantly — otherwise the scroll runs during
       // the card → hero morph and the image lands, then snaps.
       data-scroll-behavior="smooth"
-      className={`${inter.variable} antialiased`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

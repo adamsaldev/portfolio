@@ -18,22 +18,22 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#f5f5f7",
-          color: "#1d1d1f",
+          background: "#f7f7f5",
+          color: "#111111",
         }}
       >
-        <div style={{ display: "flex", fontSize: 32, fontWeight: 600, color: "#86868b" }}>
-          {personal.title}
+        <div style={{ display: "flex", fontSize: 24, color: "#6b6b68", letterSpacing: 2 }}>
+          SOFTWARE ENGINEER
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 128, fontWeight: 600, letterSpacing: -3, lineHeight: 1 }}>
+          <div style={{ fontSize: 128, fontWeight: 600, letterSpacing: -6, lineHeight: 1 }}>
             {personal.name}
           </div>
-          <div style={{ marginTop: 32, fontSize: 34, color: "#6e6e73", maxWidth: 900, lineHeight: 1.35 }}>
+          <div style={{ marginTop: 32, fontSize: 34, color: "#555553", maxWidth: 900, lineHeight: 1.35 }}>
             {personal.affiliation}
           </div>
         </div>
-        <div style={{ display: "flex", width: 64, height: 6, borderRadius: 3, background: "#0071e3" }} />
+        <div style={{ display: "flex", width: 64, height: 6, background: "#fa4616" }} />
       </div>
     ),
     size,

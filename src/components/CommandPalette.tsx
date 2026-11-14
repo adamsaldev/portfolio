@@ -240,7 +240,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
                         }`}
                       >
                         <span className="truncate">{item.label}</span>
-                        <span className="flex shrink-0 items-center gap-2 text-meta text-subtle">
+                        <span className="flex shrink-0 items-center gap-2 font-mono text-meta text-subtle">
                           {item.hint}
                           {item.external ? (
                             <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={1.75} />
@@ -255,7 +255,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
               )}
             </ul>
 
-            <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-meta text-subtle">
+            <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 font-mono text-meta text-subtle">
               <span className="flex items-center gap-1.5">
                 <span className="kbd">↑</span>
                 <span className="kbd">↓</span> navigate
@@ -288,7 +288,7 @@ export function PaletteButton() {
       type="button"
       onClick={() => dispatchEvent(new Event(OPEN_PALETTE))}
       aria-label="Open command menu"
-      className="group inline-flex h-8 items-center gap-2 rounded-full px-2.5 text-small text-muted transition-colors duration-200 hover:bg-panel hover:text-fg"
+      className="group inline-flex h-8 items-center gap-2 rounded-md px-2 text-small text-muted transition-colors duration-200 hover:bg-panel hover:text-fg"
     >
       <Search aria-hidden className="size-3.5" strokeWidth={1.75} />
       <span className="kbd hidden transition-colors group-hover:text-fg sm:inline">⌘K</span>

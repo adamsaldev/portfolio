@@ -1,66 +1,54 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { StatusLabel } from "@/components/ProjectParts";
 import { Todo } from "@/components/Todo";
 
 /**
- * Project tile: a raised white card (apple.com style) with category, name,
- * one-line description, capsule tags and a "Learn more" link, then the
- * screenshot. The whole tile links to /projects/<slug>; its image morphs
+ * Project card: main screenshot, then name — role, year, and a one-line
+ * description. The whole card links to /projects/<slug>; its image morphs
  * into the project page hero.
  */
 export function ProjectCard({ project, large = false }: { project: Project; large?: boolean }) {
+  const subtitle = project.role ?? project.category;
+
   return (
-    <article aria-labelledby={`${project.slug}-title`} className="h-full">
-      <Link
-        href={`/projects/${project.slug}`}
-        className="group surface flex h-full flex-col overflow-hidden p-6 transition-[box-shadow,transform] duration-500 ease-[var(--spring)] hover:shadow-[var(--shadow-hover)] focus-visible:outline-offset-4 sm:p-8 motion-safe:hover:-translate-y-0.5"
-      >
-        <div className="flex items-center justify-between gap-4">
-          <p className="text-small font-semibold text-subtle">{project.category}</p>
-          <span className="shrink-0 text-small text-subtle tabular-nums">
-            {project.year ?? <Todo>Year</Todo>}
-          </span>
-        </div>
-
-        <h3 id={`${project.slug}-title`} className={`mt-1.5 font-semibold ${large ? "text-heading" : "text-title"}`}>
-          {project.name}
-        </h3>
-
-        <p className={`mt-2 text-body text-muted ${large ? "max-w-[36rem] text-lead" : ""}`}>{project.description}</p>
-
-        {project.technologies.length > 0 ? (
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
-            {project.technologies.map((t) => (
-              <li key={t} className="chip">
-                {t}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <span className="inline-flex items-center text-body text-accent-fg">
-            <span className="group-hover:underline">Learn more</span>
-            <ChevronRight aria-hidden className="arrow size-4 translate-y-px" strokeWidth={2} />
-          </span>
-          <StatusLabel project={project} />
-        </div>
-
+    <article aria-labelledby={`${project.slug}-title`}>
+      <Link href={`/projects/${project.slug}`} className="group block rounded-xl focus-visible:outline-offset-4">
         <ViewTransition name={`media-${project.slug}`} share="morph" default="none">
-          <div className="mt-6 sm:mt-8 md:mt-auto md:pt-8">
+          <div className="rounded-xl transition-transform duration-500 ease-[var(--ease)] group-hover:-translate-y-1">
             <ProjectMedia
               asset={project.media.hero}
               frame={large ? "wide" : "card"}
               fallbackTitle={project.name}
               spotlight
-              sizes={large ? "(min-width: 960px) 832px, 100vw" : "(min-width: 960px) 400px, (min-width: 768px) 44vw, 100vw"}
+              sizes={large ? "(min-width: 960px) 896px, 100vw" : "(min-width: 960px) 436px, (min-width: 768px) 46vw, 100vw"}
+              className="transition-[border-color,box-shadow] duration-500 group-hover:border-line-strong group-hover:shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)]"
             />
           </div>
         </ViewTransition>
+
+        <div className="mt-4 flex items-baseline justify-between gap-4">
+          <h3 id={`${project.slug}-title`} className="min-w-0 text-title">
+            <span className="font-semibold">{project.name}</span>
+            <span className="text-muted"> — {subtitle}</span>
+          </h3>
+          <span className="shrink-0 font-mono text-small text-subtle tabular-nums">
+            {project.year ?? <Todo>Year</Todo>}
+          </span>
+        </div>
+
+        <p className={`mt-1.5 text-body text-muted ${large ? "max-w-[40rem]" : ""}`}>{project.description}</p>
+
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-1.5 text-small font-medium">
+            <span className="link-quiet">View project</span>
+            <ArrowRight aria-hidden className="arrow size-3.5" strokeWidth={1.75} />
+          </span>
+          <StatusLabel project={project} />
+        </div>
       </Link>
     </article>
   );
