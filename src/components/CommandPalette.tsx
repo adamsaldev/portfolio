@@ -240,7 +240,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
                         }`}
                       >
                         <span className="truncate">{item.label}</span>
-                        <span className="flex shrink-0 items-center gap-2 font-mono text-meta text-subtle">
+                        <span className="flex shrink-0 items-center gap-2 text-meta text-subtle">
                           {item.hint}
                           {item.external ? (
                             <ArrowUpRight aria-hidden className="size-3.5" strokeWidth={1.75} />
@@ -255,7 +255,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
               )}
             </ul>
 
-            <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 font-mono text-meta text-subtle">
+            <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-meta text-subtle">
               <span className="flex items-center gap-1.5">
                 <span className="kbd">↑</span>
                 <span className="kbd">↓</span> navigate

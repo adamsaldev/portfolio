@@ -222,10 +222,10 @@ export interface Project {
 
 export const personal: Personal = {
   name: "Adam Saleh",
-  title: "Software Engineer",
+  title: "iOS & Web Developer",
   affiliation: "University of Florida",
   intro:
-    "CS student at UF. I build fast, data-driven software and I'm really into systems, performance, and how computers actually work.",
+    "CS student at UF. I build native iOS apps in Swift and SwiftUI, and fast, polished experiences for the web.",
   availability: "Probably studying",
   // TODO(PORTFOLIO): Add location (optional), e.g. city you want to show.
   location: null,
@@ -840,6 +840,12 @@ export const projects: Project[] = [
 // About — hobbies shown in the intro
 // ---------------------------------------------------------------------------
 
+/** Platforms + tools, shown in the intro's "Builds with" row. */
+export const stack = {
+  ios: ["Swift", "SwiftUI", "Xcode"],
+  web: ["TypeScript", "React", "Next.js", "Tailwind CSS"],
+};
+
 export const about = {
   /** Personal interests, shown in the intro's "Interests" row. */
   hobbies: ["Piano", "Art", "Football"],
@@ -895,7 +901,7 @@ export const polaroids: Polaroid[] = [
 // ---------------------------------------------------------------------------
 
 export const contact = {
-  heading: "Get in touch.",
+  heading: "Let’s build something.",
   body: "Want to talk about something I've built, or something you're building?",
   /** Appended to `body` only when `personal.email` is set. */
   emailLine: "Email's the fastest way to reach me.",
@@ -906,9 +912,9 @@ export const contact = {
 // ---------------------------------------------------------------------------
 
 export const seo = {
-  title: "Adam Saleh — Software Engineer",
+  title: "Adam Saleh — iOS & Web Developer",
   description:
-    "Computer Science student at the University of Florida building software across mobile, data, and systems engineering.",
+    "Computer Science student at the University of Florida building native iOS apps with Swift and SwiftUI, and modern sites for the web.",
   // TODO(PORTFOLIO): Set NEXT_PUBLIC_SITE_URL once you have a production domain.
   // Canonical URLs and absolute Open Graph URLs are derived from it.
 };

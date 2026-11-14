@@ -388,7 +388,7 @@ export function PolaroidCarousel({ photos }: { photos: Polaroid[] }) {
             >
               <ChevronLeft aria-hidden className="size-4" strokeWidth={1.75} />
             </button>
-            <span className="font-mono text-meta tabular-nums" aria-live="polite">
+            <span className="text-meta tabular-nums" aria-live="polite">
               {shown + 1} / {photos.length}
             </span>
             <button

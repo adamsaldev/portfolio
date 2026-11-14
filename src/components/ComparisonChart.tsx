@@ -43,7 +43,7 @@ export function ComparisonChart({ data }: { data: Comparison }) {
                     style={{ width: `${pct}%` } as CSSProperties}
                   />
                 </div>
-                <span className="w-16 shrink-0 text-right font-mono text-small tabular-nums">
+                <span className="w-16 shrink-0 text-right text-small tabular-nums">
                   {fmt(r.median)} s
                 </span>
               </div>
@@ -51,7 +51,7 @@ export function ComparisonChart({ data }: { data: Comparison }) {
               {/* Tooltip: individual trials + ratio to the baseline */}
               <div
                 role="tooltip"
-                className="pointer-events-none absolute right-0 bottom-full z-10 mb-2 rounded-md border border-line-strong bg-bg-raised px-3 py-2 font-mono text-meta text-muted opacity-0 shadow-lg transition-opacity duration-150 group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100"
+                className="pointer-events-none absolute right-0 bottom-full z-10 mb-2 rounded-md border border-line-strong bg-bg-raised px-3 py-2 text-meta text-muted opacity-0 shadow-lg transition-opacity duration-150 group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100"
               >
                 <span className="text-fg">{r.label}</span>
                 <br />

@@ -15,12 +15,12 @@ const ASPECT: Record<Frame, string> = {
 };
 
 const RADIUS: Record<Frame, string> = {
-  card: "rounded-xl",
-  wide: "rounded-lg",
-  desktop: "rounded-lg",
+  card: "rounded-2xl",
+  wide: "rounded-2xl",
+  desktop: "rounded-2xl",
   phone: "rounded-[1.75rem]",
-  photo: "rounded-lg",
-  tall: "rounded-lg",
+  photo: "rounded-2xl",
+  tall: "rounded-2xl",
 };
 
 /** Whether a media slot renders at all (real file, or placeholder in draft). */
@@ -112,14 +112,14 @@ function MediaPlaceholder({
     <div className={className} data-placeholder>
       <CropMarks />
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
-        <p className="font-mono text-meta uppercase text-muted">
-          [ {asset.label} ]
+        <p className="text-small font-semibold text-muted">
+          {asset.label}
         </p>
-        <p className="max-w-full font-mono text-meta break-all text-subtle">
+        <p className="max-w-full text-meta break-all text-subtle">
           Replace with: /public{asset.src}
         </p>
       </div>
-      <p className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.08em] text-subtle">
+      <p className="absolute bottom-3 left-4 text-[11px] text-subtle">
         {frameName} · {kind}
       </p>
     </div>

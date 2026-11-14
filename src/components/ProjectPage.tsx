@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ViewTransition, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronLeft } from "lucide-react";
 import type { CaseStudySection, EvolutionStage, MediaAsset, Project, Repository } from "@/data/portfolio";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { ComparisonChart } from "@/components/ComparisonChart";
@@ -99,7 +99,7 @@ function Repositories({ repos }: { repos: Repository[] }) {
             rel="noopener noreferrer"
             className="group grid gap-1 py-3.5 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-6"
           >
-            <span className="inline-flex items-center gap-1 font-mono text-small">
+            <span className="inline-flex items-center gap-1 text-small">
               <GitHubMark className="size-3.5 text-subtle transition-colors group-hover:text-fg" />
               <span className="link-quiet truncate">{r.label}</span>
               <ArrowUpRight aria-hidden className="arrow arrow-up size-3.5 shrink-0 text-subtle" strokeWidth={1.75} />
@@ -125,7 +125,7 @@ function PhotoRow({ photos }: { photos: MediaAsset[] }) {
         <li key={p.src}>
           <figure>
             <ProjectMedia asset={p} sizes="(min-width: 640px) 340px, 100vw" />
-            <figcaption className="mt-2 font-mono text-meta text-subtle">{p.label}</figcaption>
+            <figcaption className="mt-2 text-meta text-subtle">{p.label}</figcaption>
           </figure>
         </li>
       ))}
@@ -163,7 +163,7 @@ function PipelineSteps({ steps }: { steps: Step[] }) {
                 <figure>
                   <ProjectMedia asset={s} sizes={`(min-width: 640px) ${width}, 100vw`} />
                   <figcaption className="mt-2 space-y-1">
-                    <span className="block font-mono text-meta text-subtle">
+                    <span className="block text-meta text-subtle">
                       <span className="tabular-nums">{String(row.start + j + 1).padStart(2, "0")}</span> · {s.label}
                     </span>
                     <span className="block text-small text-muted">{s.caption}</span>
@@ -198,7 +198,7 @@ function Evolution({ stages }: { stages: EvolutionStage[] }) {
                   href={st.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1 font-mono text-meta text-subtle transition-colors hover:text-fg"
+                  className="group inline-flex items-center gap-1 text-meta text-subtle transition-colors hover:text-fg"
                 >
                   <GitHubMark className="size-3" />
                   <span className="link-quiet">GitHub</span>
@@ -218,7 +218,7 @@ function Evolution({ stages }: { stages: EvolutionStage[] }) {
             </ul>
           </div>
           {i < stages.length - 1 ? (
-            <p aria-hidden className="py-1.5 text-center font-mono text-subtle">↓</p>
+            <p aria-hidden className="py-1.5 text-center text-subtle">↓</p>
           ) : null}
         </li>
       ))}
@@ -241,12 +241,12 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
       <Container className="pt-8 sm:pt-12">
         <Link
           href="/#work"
-          className="group inline-flex items-center gap-1.5 text-small text-muted transition-colors hover:text-fg"
+          className="group inline-flex items-center gap-0.5 text-small text-accent-fg hover:underline"
         >
-          <ArrowLeft
+          <ChevronLeft
             aria-hidden
-            className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
-            strokeWidth={1.75}
+            className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5"
+            strokeWidth={2}
           />
           All projects
         </Link>
@@ -258,17 +258,12 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
         <div className="fade-up mt-4 grid gap-y-8 md:grid-cols-12 md:gap-x-10">
           <div className="md:col-span-7">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <p className="label">
-                Project <span className="tabular-nums">· {project.number}</span>
-              </p>
+              <p className="eyebrow">{project.category}</p>
               <StatusLabel project={project} />
             </div>
-            <h1 className="mt-4 text-display font-semibold">
+            <h1 className="mt-3 text-[3rem] leading-[1.05] font-semibold tracking-[-0.015em] sm:text-display">
               {project.name}
             </h1>
-            <p className="mt-2 text-title text-muted">
-              {project.category}
-            </p>
             <p className="mt-5 max-w-[34rem] text-lead text-muted">
               {project.description}
             </p>
@@ -398,7 +393,7 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
                 <ol className="divide-y divide-line border-y border-line">
                   {cs.challenges.items.map((c, i) => (
                     <li key={c.title} className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr]">
-                      <span className="font-mono text-small text-subtle tabular-nums">
+                      <span className="text-small text-subtle tabular-nums">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <div>
@@ -427,7 +422,7 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
           <Section id="stack" label="Stack" compact>
             <ul className="flex flex-wrap gap-2">
               {project.technologies.map((t) => (
-                <li key={t} className="rounded-md border border-line-strong px-3 py-1.5 font-mono text-small transition-colors duration-200 hover:border-fg">
+                <li key={t} className="chip h-8 px-3.5 text-small">
                   {t}
                 </li>
               ))}

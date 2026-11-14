@@ -8,8 +8,8 @@ import { visibleProjects } from "@/lib/site";
 export function Work() {
   const list = visibleProjects(projects);
   return (
-    <Section id="work" label="Projects">
-      <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 md:gap-y-14">
+    <Section id="work" label="Projects" intro="Selected work, from native iOS to systems experiments.">
+      <div className="grid gap-5 md:grid-cols-2">
         {list.map((p, i) => (
           // Scroll-driven entrance (not [data-reveal]) so a visible card is never
           // hidden when the image morphs back from its project page.

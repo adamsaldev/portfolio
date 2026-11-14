@@ -35,7 +35,7 @@ export function ArchitectureDiagram({
             {sources.map((s, i) => (
               <li
                 key={s}
-                className="relative rounded-md border border-line-strong bg-bg px-3 transition-colors duration-200 hover:border-fg py-2.5 font-mono text-small"
+                className="relative rounded-md border border-line-strong bg-bg px-3 transition-colors duration-200 hover:border-fg py-2.5 text-small"
               >
                 {s}
                 {/* connector: horizontal stub */}
@@ -58,7 +58,7 @@ export function ArchitectureDiagram({
           </ul>
         </div>
 
-        <p aria-hidden className="text-center font-mono text-subtle lg:hidden">↓</p>
+        <p aria-hidden className="text-center text-subtle lg:hidden">↓</p>
 
         {/* Pipeline */}
         <div className="relative lg:pt-7">
@@ -72,13 +72,13 @@ export function ArchitectureDiagram({
                     i === pipeline.length - 1 ? "border-accent" : "border-line-strong"
                   }`}
                 >
-                  <span className="block font-mono text-meta text-subtle tabular-nums">
+                  <span className="block text-meta text-subtle tabular-nums">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="mt-1 block text-small font-medium lg:whitespace-nowrap">{step}</span>
                 </div>
                 {i < pipeline.length - 1 ? (
-                  <span aria-hidden className="py-1 text-center font-mono text-subtle lg:self-center lg:px-1.5 lg:py-0">
+                  <span aria-hidden className="py-1 text-center text-subtle lg:self-center lg:px-1.5 lg:py-0">
                     <span className="lg:hidden">↓</span>
                     <span className="hidden lg:inline">→</span>
                   </span>
@@ -89,7 +89,7 @@ export function ArchitectureDiagram({
         </div>
       </div>
       {caption !== null ? (
-        <figcaption className="mt-6 font-mono text-meta text-subtle">
+        <figcaption className="mt-6 text-meta text-subtle">
           {caption}: {sources.join(", ")} → {pipeline.join(" → ")}
         </figcaption>
       ) : null}
@@ -114,14 +114,14 @@ function StackedDiagram({
         {sources.map((s) => (
           <li
             key={s}
-            className="rounded-md border border-line-strong bg-bg px-3 py-2.5 font-mono text-small transition-colors duration-200 hover:border-fg"
+            className="rounded-md border border-line-strong bg-bg px-3 py-2.5 text-small transition-colors duration-200 hover:border-fg"
           >
             {s}
           </li>
         ))}
       </ul>
 
-      <p aria-hidden className="py-1.5 pl-4 font-mono text-subtle">↓</p>
+      <p aria-hidden className="py-1.5 pl-4 text-subtle">↓</p>
 
       <ol className="max-w-[28rem]">
         {pipeline.map((step, i) => (
@@ -131,20 +131,20 @@ function StackedDiagram({
                 i === pipeline.length - 1 ? "border-accent" : "border-line-strong"
               }`}
             >
-              <span className="font-mono text-meta text-subtle tabular-nums">
+              <span className="text-meta text-subtle tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="text-small font-medium">{step}</span>
             </div>
             {i < pipeline.length - 1 ? (
-              <p aria-hidden className="py-0.5 pl-4 font-mono text-meta leading-5 text-subtle">↓</p>
+              <p aria-hidden className="py-0.5 pl-4 text-meta leading-5 text-subtle">↓</p>
             ) : null}
           </li>
         ))}
       </ol>
 
       {caption !== null ? (
-        <figcaption className="mt-6 font-mono text-meta text-subtle">
+        <figcaption className="mt-6 text-meta text-subtle">
           {caption}: {sources.join(", ")} → {pipeline.join(" → ")}
         </figcaption>
       ) : null}

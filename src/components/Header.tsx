@@ -26,19 +26,18 @@ export function Header() {
   const items = navItems();
   return (
     <header className="site-header sticky top-0 z-40 border-b border-transparent">
-      <Container className="flex h-14 items-center justify-between">
+      <Container className="flex h-12 items-center justify-between">
         <Link
           href="/"
-          className="group flex items-center gap-2 text-small font-medium tracking-[-0.01em]"
+          className="flex items-center text-small font-semibold transition-opacity hover:opacity-70"
           aria-label={`${personal.name} — home`}
         >
-          <span aria-hidden className="size-1.5 rounded-[1px] bg-accent transition-transform duration-300 group-hover:rotate-45" />
           {personal.name}
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Primary" className="mr-2 hidden sm:block">
-            <ul className="flex items-center gap-6 text-small text-muted">
+            <ul className="flex items-center gap-7 text-meta text-fg/80">
               {items.map((item) => (
                 <li key={item.label}>
                   {item.external ? (

@@ -9,20 +9,21 @@ import { shouldShowLink } from "@/lib/site";
 export function Contact() {
   const links = [socials.linkedin, socials.github, resumeLink()].filter(shouldShowLink);
   return (
-    <Section id="contact" label="Contact">
-      <Reveal>
-        <h3 className="text-heading font-semibold">{contact.heading}</h3>
-        <p className="mt-3 max-w-[30rem] text-lead text-muted">
+    <Section id="contact" label={contact.heading}>
+      <Reveal className="surface px-6 py-10 text-center sm:px-12 sm:py-14">
+        <p className="mx-auto max-w-[30rem] text-lead text-muted">
           {contact.body}
           {personal.email ? ` ${contact.emailLine}` : null}
         </p>
 
-        <div className="mt-6">
+        <div className="mt-7 flex flex-col items-center gap-3">
           {personal.email ? (
-            <a href={`mailto:${personal.email}`} className="group inline-flex items-baseline gap-2 text-title font-medium">
-              <span className="link break-all">{personal.email}</span>
-              <span aria-hidden className="arrow text-subtle">→</span>
-            </a>
+            <>
+              <a href={`mailto:${personal.email}`} className="btn btn-primary">
+                Email me
+              </a>
+              <span className="text-small text-subtle break-all">{personal.email}</span>
+            </>
           ) : (
             // TODO(PORTFOLIO): Add email address in src/data/portfolio.ts
             <Todo>TODO: Add email address</Todo>
@@ -30,10 +31,10 @@ export function Contact() {
         </div>
 
         {links.length > 0 ? (
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-small text-muted">
+          <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-small text-accent-fg">
             {links.map((l) => (
               <li key={l.label}>
-                <TextLink link={l} />
+                <TextLink link={l} quiet />
               </li>
             ))}
           </ul>

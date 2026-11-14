@@ -8,8 +8,8 @@ import { isDraft, isPending } from "@/lib/site";
 export function StatusLabel({ project }: { project: Project }) {
   if (project.status === "published") return null;
   return (
-    <span className="inline-flex items-center gap-1.5 font-mono text-meta whitespace-nowrap text-subtle uppercase">
-      <span aria-hidden className="size-1.5 rounded-full border border-current" />
+    <span className="chip gap-1.5">
+      <span aria-hidden className="size-1.5 rounded-full bg-[#ff9f0a]" />
       In Development
     </span>
   );
@@ -28,7 +28,15 @@ function hasTech(project: Project) {
 
 export function TechList({ project }: { project: Project }) {
   if (!hasTech(project)) return null;
-  return <span className="font-mono text-small text-muted">{project.technologies.join(" · ")}</span>;
+  return (
+    <span className="flex flex-wrap gap-1.5">
+      {project.technologies.map((t) => (
+        <span key={t} className="chip">
+          {t}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 /** Role / Year / Stack as a compact definition list. */
@@ -42,10 +50,10 @@ export function ProjectMeta({ project }: { project: Project }) {
   if (rows.length === 0) return null;
 
   return (
-    <dl className="divide-y divide-line border-y border-line text-small">
+    <dl className="surface divide-y divide-line overflow-hidden text-small">
       {rows.map((r) => (
-        <div key={r.term} className="grid grid-cols-[5rem_1fr] gap-4 py-3">
-          <dt className="label leading-6">{r.term}</dt>
+        <div key={r.term} className="grid grid-cols-[5rem_1fr] items-center gap-4 px-5 py-3">
+          <dt className="leading-6 text-subtle">{r.term}</dt>
           <dd className="leading-6">{r.value}</dd>
         </div>
       ))}
@@ -63,7 +71,7 @@ export function OutboundLinks({ project }: { project: Project }) {
   if (links.length === 0) return null;
 
   return (
-    <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-small">
+    <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-small text-accent-fg">
       {links.map((l) => (
         <li key={l.label}>
           <TextLink
