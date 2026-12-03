@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { about, education, experience, personal } from "@/data/portfolio";
+import { education, experience, personal } from "@/data/portfolio";
 import { Container } from "@/components/Container";
 import { DitherBackground } from "@/components/DitherBackground";
 import { TextLink } from "@/components/TextLink";
@@ -90,35 +90,12 @@ function Institution({ name, href, logo }: { name: string; href?: string; logo?:
   );
 }
 
-/**
- * One datasheet row: mono label left, value right.
- * `inline` rows are a single fixed-height line with label and value centered,
- * so they all come out the same height.
- */
-function Row({
-  label,
-  children,
-  d,
-  inline = false,
-}: {
-  label: string;
-  children: ReactNode;
-  d: number;
-  inline?: boolean;
-}) {
+/** One datasheet row: mono label left, value right. */
+function Row({ label, children, d }: { label: string; children: ReactNode; d: number }) {
   return (
-    <div
-      className={`fade-up group/row grid grid-cols-[6.5rem_1fr] gap-4 py-3 transition-colors duration-200 ${
-        inline ? "items-center" : ""
-      }`}
-      style={delay(d)}
-    >
-      <dt className={`label transition-colors duration-200 group-hover/row:text-fg ${inline ? "" : "pt-[3px]"}`}>
-        {label}
-      </dt>
-      <dd className={`min-w-0 text-body ${inline ? "flex h-5 items-center gap-2.5 leading-5" : "leading-snug"}`}>
-        {children}
-      </dd>
+    <div className="fade-up group/row grid grid-cols-[6.5rem_1fr] gap-4" style={delay(d)}>
+      <dt className="label pt-[3px] transition-colors duration-200 group-hover/row:text-fg">{label}</dt>
+      <dd className="min-w-0 text-body leading-snug">{children}</dd>
     </div>
   );
 }
@@ -149,10 +126,6 @@ export function Hero() {
               <AnimatedName text={personal.name} />
             </h1>
 
-            <p className="fade-up mt-5 max-w-[30rem] text-lead text-muted" style={delay(2)}>
-              {personal.intro}
-            </p>
-
             {links.length > 0 ? (
               <ul
                 className="fade-up mt-7 flex flex-wrap gap-x-5 gap-y-2 text-small"
@@ -169,8 +142,12 @@ export function Hero() {
           </div>
 
           {/* Datasheet */}
-          <dl className="divide-y divide-line border-y border-line md:col-span-5 md:self-end">
-            <Row label="Now" d={2}>
+          <dl className="space-y-8 md:col-span-5 md:self-end">
+            <Row label="About me" d={2}>
+              <p className="text-muted">{personal.intro}</p>
+            </Row>
+
+            <Row label="Currently" d={3}>
               {education.map((e) => (
                 <div key={e.institution}>
                   <p className="font-medium">{e.field}</p>
@@ -189,7 +166,7 @@ export function Hero() {
             </Row>
 
             {jobs.length > 0 ? (
-              <Row label="Previously" d={3}>
+              <Row label="Previously" d={4}>
                 <ul id="experience" className="space-y-2">
                   {jobs.map((job, i) => (
                     <li key={`${job.organization}-${i}`} className={job.placeholder ? "opacity-60" : ""}>
@@ -211,22 +188,6 @@ export function Hero() {
               </Row>
             ) : null}
 
-            {about.hobbies.length > 0 ? (
-              <Row label="Interests" d={4} inline>
-                <span className="text-muted">{about.hobbies.join(", ")}</span>
-              </Row>
-            ) : null}
-
-
-            {personal.availability ? (
-              <Row label="Status" d={5} inline>
-                <span aria-hidden className="relative inline-flex size-1.5 shrink-0">
-                  <span className="breathe absolute inset-0 rounded-full bg-accent" />
-                  <span className="relative size-1.5 rounded-full bg-accent" />
-                </span>
-                <span>{personal.availability}</span>
-              </Row>
-            ) : null}
           </dl>
         </div>
       </Container>
