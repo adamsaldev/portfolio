@@ -263,7 +263,7 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
               </p>
               <StatusLabel project={project} />
             </div>
-            <h1 className="mt-4 font-serif text-display font-normal">
+            <h1 className="mt-4 text-display font-semibold">
               {project.name}
             </h1>
             <p className="mt-2 text-title text-muted">

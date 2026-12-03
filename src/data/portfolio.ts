@@ -308,11 +308,152 @@ export const experience: Experience[] = [
 
 export const projects: Project[] = [
   // -------------------------------------------------------------------------
-  // 01 — VARSITY (featured)
+  // 01 — MISO (featured)
+  // macOS companion app. Copy is grounded in the repo README (private repo).
+  // -------------------------------------------------------------------------
+  {
+    slug: "miso",
+    number: "01",
+    name: "Miso",
+    category: "macOS AI Companion",
+    role: null,
+    year: "2026",
+    description:
+      "A little orb that lives on your Mac, sees what you're working on, and can point, draw, and use your apps for you.",
+    status: "in-development",
+    needsVerification: false,
+    featured: true,
+    technologies: ["Swift", "SwiftUI", "AppKit", "Metal", "Cloudflare Workers", "TypeScript"],
+    focus: [
+      "AI agents",
+      "Tool use",
+      "macOS Accessibility",
+      "Desktop automation",
+      "Safety guardrails",
+    ],
+    features: [
+      "Floating orb rendered with a Metal shader",
+      "Chat pill opened with a global hotkey",
+      "Hold-to-talk dictation",
+      "Reads app controls and text through Accessibility",
+      "One-off screenshots when Accessibility isn't enough",
+      "Points at and draws on things on screen",
+      "Clicks, types, scrolls, and drags in your apps",
+      "Arranges windows and organizes files",
+      "Asks before anything consequential, refuses password fields",
+      "Esc, or just using your Mac, takes control back",
+      "Works with an included AI, Anthropic, or OpenAI-compatible servers",
+    ],
+    metrics: [],
+    links: {
+      // Private repo.
+      github: null,
+      demo: null,
+    },
+    media: {
+      // TODO(PORTFOLIO): Add a Miso screenshot or clip at /public/projects/miso/hero.jpg
+      hero: {
+        src: "/projects/miso/hero.jpg",
+        label: "Miso — Hero",
+        alt: "Miso's orb floating on a Mac desktop", // TODO(PORTFOLIO): describe the real image
+        frame: "wide",
+      },
+    },
+    caseStudy: {
+      overview: {
+        body: [
+          "Miso is a small companion that lives on your Mac as a floating, living orb. You ask it for things in plain language. \"Where do I change this setting?\" and it goes there and points. \"Name this project Apollo and save it\" and it does that. \"Tidy up this folder\" and it proposes a plan, then carries it out when you agree.",
+          "It reads what's on screen through macOS Accessibility, takes a screenshot only when it needs one, and works your apps with clicks, typing, and keyboard shortcuts. You can stop it at any moment: Esc works from any app, and so does just clicking, typing, or scrolling yourself.",
+        ],
+      },
+      architecture: {
+        sources: ["Your message", "Front window (Accessibility)", "Screenshot, when needed"],
+        pipeline: ["Conversation loop", "Model + tools", "Action guard", "Your apps"],
+        caption: "How a request turns into actions",
+        body: [
+          "Every tool the model can call (reading the UI, pointing, clicking, typing, moving files) goes through one action guard, the only route from a model's request to the desktop. Password fields, password managers, and macOS security prompts are refused outright. Anything labeled like Send, Delete, Buy, or Publish asks first. Everything else goes ahead, with each step shown in the chat pill.",
+          "The default AI runs through a small Cloudflare Worker that holds the API key and sets the model and daily limits, so the app itself can't override them. You can also plug in your own Anthropic or OpenAI-compatible key, which stays in the Keychain.",
+        ],
+      },
+    },
+  },
+
+  // -------------------------------------------------------------------------
+  // 02 — DAISROOM
+  // Web app for chairing Model UN committees. Copy is grounded in the repo
+  // (private) and the live site.
+  // -------------------------------------------------------------------------
+  {
+    slug: "daisroom",
+    number: "02",
+    name: "Daisroom",
+    category: "Model UN Chairing App",
+    role: null,
+    year: "2026",
+    description:
+      "A doc, a timer, and a sheet for chairing a Model UN committee, all in one tab.",
+    status: "published",
+    needsVerification: false,
+    technologies: ["Next.js", "React", "TypeScript", "Convex", "Zustand"],
+    focus: [
+      "Real-time collaboration",
+      "Offline-first",
+      "Local persistence",
+      "Product design",
+    ],
+    features: [
+      "Speakers' lists, motions, roll call, and votes as blocks in one doc",
+      "Committee timer",
+      "Delegate list with country flags",
+      "Sheet that counts each delegate's speeches and motions straight from the doc",
+      "Configurable motion voting order",
+      "Projector view that follows the chair's window live",
+      "Works offline as an installable app",
+      "Backups, restore, and automatic snapshots",
+      "CSV and print / PDF exports",
+      "Optional Google sign-in, sync across devices, and share links",
+      "Live co-editing with cursors and who's-here avatars",
+      "iPad layout and touch controls",
+    ],
+    metrics: [],
+    links: {
+      // Private repo.
+      github: null,
+      demo: "https://daisroom.com",
+    },
+    media: {
+      hero: {
+        src: "/projects/daisroom/hero.jpg",
+        label: "Daisroom — Hero",
+        alt: "Daisroom preview card: \"Run your committee from one tab\" beside a General Speakers' List with France and Italy crossed off, Nigeria up next, and a 1:30 timer",
+        frame: "wide",
+      },
+    },
+    caseStudy: {
+      overview: {
+        body: [
+          "Daisroom is a web app for chairing a Model UN committee. It puts everything a chair runs during session in one tab: a doc with speakers' lists, motions, roll call, and votes, a timer, the delegate list, and a sheet that counts each delegate's speeches and motions from the doc. It's live at [daisroom.com](https://daisroom.com).",
+          "The goal was something a director could hand to every chair at a big conference and trust: no lost data, works on bad Wi-Fi, a bug can't wipe a session, and it runs on whatever chairs actually bring (Chrome, Safari, Chromebooks, iPads).",
+        ],
+      },
+      architecture: {
+        sources: ["Chair's browser", "Convex (when signed in)"],
+        pipeline: ["Local store", "Doc, timer + sheet", "Sync + live presence", "Projector view"],
+        caption: null,
+        body: [
+          "Everything is saved on the device first, so it works with no account and no connection. A service worker makes it installable and usable offline, tabs stay in sync with each other, and a crash screen always offers a backup download so a rendering bug can never lock a chair out of their data.",
+          "Signing in with Google is optional. When you do, committees sync across devices through Convex, and you can share a link to co-edit live, with each person's cursor showing in the doc.",
+        ],
+      },
+    },
+  },
+
+  // -------------------------------------------------------------------------
+  // 03 — VARSITY
   // -------------------------------------------------------------------------
   {
     slug: "varsity",
-    number: "01",
+    number: "03",
     name: "Varsity",
     category: "Real-Time College Sports Platform",
     role: "Creator / Software Engineer",
@@ -321,7 +462,6 @@ export const projects: Project[] = [
       "Live college scores, stats, and play-by-play, all in one app.",
     status: "published",
     needsVerification: false,
-    featured: true,
     technologies: ["Swift", "SwiftUI", "Supabase", "REST APIs"],
     features: [
       "Live game scores and status",
@@ -429,14 +569,14 @@ export const projects: Project[] = [
   },
 
   // -------------------------------------------------------------------------
-  // 02 — AUTONOMOUS VISION & ROBOT CONTROL
+  // 04 — AUTONOMOUS VISION & ROBOT CONTROL
   // Two repos, one project: the lane-detection client (recorded video, full
   // pipeline) and the robot client (live camera stream + HTTP control).
   // Copy is grounded in the code — classical CV only, no ML.
   // -------------------------------------------------------------------------
   {
     slug: "autonomous-vision",
-    number: "02",
+    number: "04",
     name: "Lane Detection Automation",
     category: "Computer Vision / Robotics",
     role: null,
@@ -652,13 +792,13 @@ export const projects: Project[] = [
   },
 
   // -------------------------------------------------------------------------
-  // 03 — DISTRIBUTED BINARY DATA SORTER
+  // 05 — DISTRIBUTED BINARY DATA SORTER
   // Three repos, one project: multinode sorter (v1) → binary merge utility
   // (experiment) → binary-optimized sorter (final, primary).
   // -------------------------------------------------------------------------
   {
     slug: "distributed-data-sorter",
-    number: "03",
+    number: "05",
     name: "Distributed Binary Data Sorter",
     category: "Distributed Computing / Data Processing",
     role: null,

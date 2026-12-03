@@ -61,8 +61,8 @@
      body     15    paragraphs
      lead     17    intros
      title    21    card + section titles
-     heading  32    page sub-headings (serif)
-     display  56    the name, project page titles (serif)
+     heading  32    page sub-headings
+     display  56    the name, project page titles
    --------------------------------------------------------------------------- */
 @theme inline {
   --color-bg: var(--bg);
@@ -75,7 +75,6 @@
   --color-panel: var(--panel);
   --color-accent: var(--accent);
   --font-sans: var(--font-sans-face);
-  --font-serif: var(--font-serif-face);
   --font-mono: var(--font-mono-face);
 
   --text-meta: 0.71875rem;
@@ -92,10 +91,10 @@
   --text-title--letter-spacing: -0.02em;
   --text-heading: 2rem;
   --text-heading--line-height: 1.1;
-  --text-heading--letter-spacing: -0.01em;
+  --text-heading--letter-spacing: -0.025em;
   --text-display: 3.5rem;
   --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.02em;
+  --text-display--letter-spacing: -0.035em;
 }
 
 html {

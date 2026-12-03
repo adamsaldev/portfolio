@@ -11,7 +11,7 @@ export function Contact() {
   return (
     <Section id="contact" label="Contact">
       <Reveal>
-        <h3 className="font-serif text-heading font-normal">{contact.heading}</h3>
+        <h3 className="text-heading font-semibold">{contact.heading}</h3>
         <p className="mt-3 max-w-[30rem] text-lead text-muted">
           {contact.body}
           {personal.email ? ` ${contact.emailLine}` : null}

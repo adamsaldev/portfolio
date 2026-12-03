@@ -145,7 +145,7 @@ export function Hero() {
               <p className="font-mono text-small text-subtle">{personal.title}</p>
             </div>
 
-            <h1 id="hero-name" className="mt-6 font-serif text-display font-normal" aria-label={personal.name}>
+            <h1 id="hero-name" className="mt-6 text-display font-semibold" aria-label={personal.name}>
               <AnimatedName text={personal.name} />
             </h1>
 

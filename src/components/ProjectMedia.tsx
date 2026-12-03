@@ -66,7 +66,7 @@ export function ProjectMedia({
     // Typographic panel — clearly not a screenshot.
     return (
       <div className={frame}>
-        <p className="absolute inset-0 flex items-center justify-center p-8 text-center font-serif text-heading font-normal text-line-strong">
+        <p className="absolute inset-0 flex items-center justify-center p-8 text-center text-heading font-semibold text-line-strong">
           {fallbackTitle}
         </p>
       </div>
