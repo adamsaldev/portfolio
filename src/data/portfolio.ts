@@ -354,7 +354,7 @@ export const projects: Project[] = [
       hero: {
         src: "/projects/miso/hero.jpg",
         label: "Miso — Hero",
-        alt: "Miso's glowing orb in violet, coral and amber beside the Miso wordmark, on a dark grainy gradient",
+        alt: "Miso, a dark glass orb with two white eyes and a magenta-to-cyan glow, beside the Miso wordmark on a grainy dark gradient",
         frame: "wide",
       },
     },
