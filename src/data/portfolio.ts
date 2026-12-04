@@ -351,11 +351,10 @@ export const projects: Project[] = [
       demo: null,
     },
     media: {
-      // TODO(PORTFOLIO): Add a Miso screenshot or clip at /public/projects/miso/hero.jpg
       hero: {
         src: "/projects/miso/hero.jpg",
         label: "Miso — Hero",
-        alt: "Miso's orb floating on a Mac desktop", // TODO(PORTFOLIO): describe the real image
+        alt: "Miso's glowing orb in violet, coral and amber beside the Miso wordmark, on a dark grainy gradient",
         frame: "wide",
       },
     },
@@ -425,7 +424,7 @@ export const projects: Project[] = [
       hero: {
         src: "/projects/daisroom/hero.jpg",
         label: "Daisroom — Hero",
-        alt: "Daisroom preview card: \"Run your committee from one tab\" beside a General Speakers' List with France and Italy crossed off, Nigeria up next, and a 1:30 timer",
+        alt: "The Daisroom mark beside the Daisroom wordmark in white, on a grainy sky-to-indigo blue gradient",
         frame: "wide",
       },
     },
