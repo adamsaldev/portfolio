@@ -625,9 +625,9 @@ export const projects: Project[] = [
     ],
     media: {
       hero: {
-        src: "/projects/autonomous-vision/poster.jpg",
+        src: "/projects/autonomous-vision/grid.jpg",
         label: "Lane Detection Automation — Hero",
-        alt: "Poster reading \"Reads the road.\" over a dashcam view of a highway at sunset with the detected lane lines in cyan, the lane center in red, and the turn call Straight",
+        alt: "Four dashcam frames with the detected lane lines in cyan and the lane center in red: a highway at sunset twice, a road at night and a tunnel",
         frame: "wide",
       },
       gallery: [
