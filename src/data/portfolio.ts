@@ -352,9 +352,9 @@ export const projects: Project[] = [
     },
     media: {
       hero: {
-        src: "/projects/miso/hero.jpg",
+        src: "/projects/miso/thumb.jpg",
         label: "Miso — Hero",
-        alt: "Miso, a dark glass orb with two white eyes and a magenta-to-cyan glow, beside the Miso wordmark on a grainy dark gradient",
+        alt: "The Miso orb next to a chat pill reading \"Name this project Apollo and save it\", with a dotted path from the orb to a highlighted Save button in a window where the name Apollo has been typed",
         frame: "wide",
       },
     },
@@ -625,9 +625,9 @@ export const projects: Project[] = [
     ],
     media: {
       hero: {
-        src: "/projects/autonomous-vision/autonomous-vision-hero.jpg",
+        src: "/projects/autonomous-vision/thumb.jpg",
         label: "Lane Detection Automation — Hero",
-        alt: "Dashcam view of a highway at sunset with the detected lane lines drawn in cyan and the estimated lane center in red",
+        alt: "Three steps of the pipeline: a tunnel camera frame with the warp region and detected lane lines, the bird's-eye view with both lanes in cyan and the lane center in red, and the turn call, Straight",
         frame: "wide",
       },
       gallery: [
