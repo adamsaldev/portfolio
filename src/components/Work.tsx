@@ -69,7 +69,7 @@ function Chapter({ project }: { project: Project }) {
       <Container wide className="flex flex-col justify-center py-20 sm:py-28 md:min-h-svh">
         <h3
           id={`${project.slug}-title`}
-          className="poster -ml-[0.03em] text-[clamp(2.75rem,9.5vw,8.5rem)] leading-[0.92]"
+          className="poster -ml-[0.03em] text-[clamp(2.75rem,8vw,7rem)] leading-[0.95]"
         >
           {project.name}
         </h3>
@@ -149,7 +149,7 @@ export function Work() {
       <section id="work" aria-labelledby="work-label" className="scroll-mt-14 pb-20 sm:pb-28">
         <Container wide>
           <div>
-            <h2 id="work-label" className="poster text-[clamp(2rem,5vw,3.75rem)] leading-none">
+            <h2 id="work-label" className="poster text-[clamp(1.75rem,3.5vw,2.75rem)] leading-none">
               Projects
             </h2>
           </div>

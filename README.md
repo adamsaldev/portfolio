@@ -154,7 +154,7 @@ Per-project GitHub and demo links live in each project's `links` object. Set a l
 
 ## Design system & interactions
 
-**Type.** Archivo for text. The display voice is Martian Mono, heavy and in caps, via the `.poster` class (the name, project names, big headings) and `text-display`. JetBrains Mono is for code and data. The scale is defined in `src/app/globals.css` as Tailwind utilities:
+**Type.** Archivo everywhere. Display text (the name, project names, big headings) is Archivo bold with tight tracking, via the `.poster` class and `text-display`. JetBrains Mono is for code and data. The scale is defined in `src/app/globals.css` as Tailwind utilities:
 
 | Class          | Size  | Use                         |
 | -------------- | ----- | --------------------------- |

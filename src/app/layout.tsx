@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono, Martian_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { personal, seo } from "@/data/portfolio";
 import { ClientEffects } from "@/components/ClientEffects";
 import { CommandPalette } from "@/components/CommandPalette";
@@ -11,7 +11,6 @@ import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const sans = Archivo({ variable: "--font-sans-face", subsets: ["latin"], axes: ["wdth"] });
-const display = Martian_Mono({ variable: "--font-display-face", subsets: ["latin"], axes: ["wdth"] });
 const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -38,8 +37,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef0f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#101113" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f3f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c0b" },
   ],
 };
 
@@ -52,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // changes jump to the top instantly — otherwise the scroll runs during
       // the card → hero morph and the image lands, then snaps.
       data-scroll-behavior="smooth"
-      className={`${sans.variable} ${display.variable} ${mono.variable} antialiased`}
+      className={`${sans.variable} ${mono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

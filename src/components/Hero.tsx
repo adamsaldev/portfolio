@@ -112,7 +112,7 @@ export function Hero() {
         <div className="[container-type:inline-size]">
           <h1
             id="hero-name"
-            className="poster -ml-[0.05em] text-[16.9cqw] leading-[0.85] whitespace-nowrap"
+            className="poster -ml-[0.05em] text-[15cqw] leading-[0.9] whitespace-nowrap"
             aria-label={personal.name}
           >
             <AnimatedName text={personal.name} />

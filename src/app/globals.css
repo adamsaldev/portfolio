@@ -1,61 +1,61 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Color tokens. Cool porcelain + ink, one accent: Gator orange (#FA4616).
+   Color tokens. Stark off-white and near-black ink, no accent color.
    Project chapters on the home page bring their own colors (see .chapter).
    Light by default, dark via system preference or [data-theme="dark"].
    --------------------------------------------------------------------------- */
 :root {
-  --bg: #eef0f2;
-  --bg-raised: #f7f8f9;
-  --fg: #111316;
-  --muted: #474c54;
-  --subtle: #5f646c;
-  --line: rgb(17 19 22 / 0.1);
-  --line-strong: rgb(17 19 22 / 0.2);
-  --panel: #e3e6ea;
-  --accent: #fa4616;
+  --bg: #f3f3f0;
+  --bg-raised: #fafaf8;
+  --fg: #0a0a0a;
+  --muted: #4a4a47;
+  --subtle: #6a6a66;
+  --line: rgb(10 10 10 / 0.12);
+  --line-strong: rgb(10 10 10 / 0.24);
+  --panel: #e8e8e4;
+  --accent: #0a0a0a;
   --spot: rgb(0 0 0 / 0.045);
-  --selection: #ffd3c4;
+  --selection: #dcdcd6;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #101113;
-    --bg-raised: #17181b;
-    --fg: #eceef0;
-    --muted: #b0b4ba;
-    --subtle: #8e939a;
-    --line: rgb(255 255 255 / 0.1);
-    --line-strong: rgb(255 255 255 / 0.2);
-    --panel: #18191c;
-    --accent: #fa4616;
+    --bg: #0c0c0b;
+    --bg-raised: #151514;
+    --fg: #f3f3f0;
+    --muted: #b4b4af;
+    --subtle: #91918c;
+    --line: rgb(255 255 255 / 0.12);
+    --line-strong: rgb(255 255 255 / 0.24);
+    --panel: #171716;
+    --accent: #f3f3f0;
     --spot: rgb(255 255 255 / 0.06);
-    --selection: #5a2412;
+    --selection: #3a3a37;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #101113;
-  --bg-raised: #17181b;
-  --fg: #eceef0;
-  --muted: #b0b4ba;
-  --subtle: #8e939a;
-  --line: rgb(255 255 255 / 0.1);
-  --line-strong: rgb(255 255 255 / 0.2);
-  --panel: #18191c;
-  --accent: #fa4616;
+  --bg: #0c0c0b;
+  --bg-raised: #151514;
+  --fg: #f3f3f0;
+  --muted: #b4b4af;
+  --subtle: #91918c;
+  --line: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.24);
+  --panel: #171716;
+  --accent: #f3f3f0;
   --spot: rgb(255 255 255 / 0.06);
-  --selection: #5a2412;
+  --selection: #3a3a37;
   color-scheme: dark;
 }
 
 /* ---------------------------------------------------------------------------
-   Type: Archivo for text; Martian Mono (heavy, caps) for display via
-   .poster / .text-display. JetBrains Mono for code and data.
+   Type: Archivo everywhere; display text is Archivo bold with tight
+   tracking (.poster / .text-display). JetBrains Mono for code and data.
      meta     12    small data
      small    14    metadata, captions
      body     16    paragraphs
@@ -92,19 +92,16 @@
   --text-heading: 2.5rem;
   --text-heading--line-height: 1.05;
   --text-heading--letter-spacing: -0.02em;
-  --text-display: clamp(2.25rem, 7.5vw, 5.5rem);
-  --text-display--line-height: 0.95;
+  --text-display: clamp(2.5rem, 6vw, 4.5rem);
+  --text-display--line-height: 1;
   --text-display--letter-spacing: -0.045em;
 }
 
-/* Display voice: Martian Mono, heavy and slightly narrowed, in caps. Used
-   for the name, project names and big headings. */
+/* Display voice: the same Archivo, bold and tightly set. Used for the
+   name, project names and big headings. */
 .poster,
 .text-display {
-  font-family: var(--font-display-face), ui-monospace, monospace;
-  font-variation-settings: "wdth" 87.5;
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: 700;
   letter-spacing: -0.045em;
 }
 

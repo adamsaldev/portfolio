@@ -18,8 +18,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#f7f7f5",
-          color: "#111111",
+          background: "#f3f3f0",
+          color: "#0a0a0a",
         }}
       >
         <div style={{ display: "flex", fontSize: 24, color: "#6b6b68", letterSpacing: 2 }}>
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
             {personal.affiliation}
           </div>
         </div>
-        <div style={{ display: "flex", width: 64, height: 6, background: "#fa4616" }} />
+        <div style={{ display: "flex", width: 64, height: 6, background: "#0a0a0a" }} />
       </div>
     ),
     size,

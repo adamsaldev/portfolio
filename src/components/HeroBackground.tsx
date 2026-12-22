@@ -22,8 +22,7 @@ function useInk() {
 }
 
 /**
- * Fine flowing lines behind the hero, in the page's ink with Gator orange
- * running through them. They lean away from the pointer.
+ * Fine flowing lines behind the hero, in the page's ink. They lean away from the pointer.
  */
 export function HeroBackground() {
   const ink = useInk();
@@ -36,7 +35,6 @@ export function HeroBackground() {
       <Threads
         key={ink}
         color={ink}
-        accentColor="#fa4616"
         lineCount={60}
         amplitude={1.2}
         distance={0.3}
