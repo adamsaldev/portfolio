@@ -308,12 +308,82 @@ export const experience: Experience[] = [
 
 export const projects: Project[] = [
   // -------------------------------------------------------------------------
-  // 01 — MISO (featured)
+  // 01 — DAISROOM
+  // Web app for chairing Model UN committees. Copy is grounded in the repo
+  // (private) and the live site.
+  // -------------------------------------------------------------------------
+  {
+    slug: "daisroom",
+    number: "01",
+    name: "Daisroom",
+    category: "Model UN Chairing App",
+    role: "Founder / Developer",
+    year: "2026",
+    description:
+      "A doc, a timer, and a sheet for chairing a Model UN committee, all in one tab.",
+    status: "published",
+    needsVerification: false,
+    technologies: ["Next.js", "React", "TypeScript", "Convex", "Zustand"],
+    focus: [
+      "Real-time collaboration",
+      "Offline-first",
+      "Local persistence",
+      "Product design",
+    ],
+    features: [
+      "Speakers' lists, motions, roll call, and votes as blocks in one doc",
+      "Committee timer",
+      "Delegate list with country flags",
+      "Sheet that counts each delegate's speeches and motions straight from the doc",
+      "Configurable motion voting order",
+      "Projector view that follows the chair's window live",
+      "Works offline as an installable app",
+      "Backups, restore, and automatic snapshots",
+      "CSV and print / PDF exports",
+      "Optional Google sign-in, sync across devices, and share links",
+      "Live co-editing with cursors and who's-here avatars",
+      "iPad layout and touch controls",
+    ],
+    metrics: [],
+    links: {
+      // Private repo.
+      github: null,
+      demo: "https://daisroom.com",
+    },
+    media: {
+      hero: {
+        src: "/projects/daisroom/hero.jpg",
+        label: "Daisroom — Hero",
+        alt: "The white Daisroom mark and serif wordmark on a royal blue background patterned with faint copies of the mark",
+        frame: "wide",
+      },
+    },
+    caseStudy: {
+      overview: {
+        body: [
+          "Daisroom is a web app for chairing a Model UN committee. It puts everything a chair runs during session in one tab: a doc with speakers' lists, motions, roll call, and votes, a timer, the delegate list, and a sheet that counts each delegate's speeches and motions from the doc. It's live at [daisroom.com](https://daisroom.com).",
+          "The goal was something a director could hand to every chair at a big conference and trust: no lost data, works on bad Wi-Fi, a bug can't wipe a session, and it runs on whatever chairs actually bring (Chrome, Safari, Chromebooks, iPads).",
+        ],
+      },
+      architecture: {
+        sources: ["Chair's browser", "Convex (when signed in)"],
+        pipeline: ["Local store", "Doc, timer + sheet", "Sync + live presence", "Projector view"],
+        caption: null,
+        body: [
+          "Everything is saved on the device first, so it works with no account and no connection. A service worker makes it installable and usable offline, tabs stay in sync with each other, and a crash screen always offers a backup download so a rendering bug can never lock a chair out of their data.",
+          "Signing in with Google is optional. When you do, committees sync across devices through Convex, and you can share a link to co-edit live, with each person's cursor showing in the doc.",
+        ],
+      },
+    },
+  },
+
+  // -------------------------------------------------------------------------
+  // 02 — MISO (featured)
   // macOS companion app. Copy is grounded in the repo README (private repo).
   // -------------------------------------------------------------------------
   {
     slug: "miso",
-    number: "01",
+    number: "02",
     name: "Miso",
     category: "macOS AI Companion",
     role: "Founder / Developer",
@@ -372,76 +442,6 @@ export const projects: Project[] = [
         body: [
           "Every tool the model can call (reading the UI, pointing, clicking, typing, moving files) goes through one action guard, the only route from a model's request to the desktop. Password fields, password managers, and macOS security prompts are refused outright. Anything labeled like Send, Delete, Buy, or Publish asks first. Everything else goes ahead, with each step shown in the chat pill.",
           "The default AI runs through a small Cloudflare Worker that holds the API key and sets the model and daily limits, so the app itself can't override them. You can also plug in your own Anthropic or OpenAI-compatible key, which stays in the Keychain.",
-        ],
-      },
-    },
-  },
-
-  // -------------------------------------------------------------------------
-  // 02 — DAISROOM
-  // Web app for chairing Model UN committees. Copy is grounded in the repo
-  // (private) and the live site.
-  // -------------------------------------------------------------------------
-  {
-    slug: "daisroom",
-    number: "02",
-    name: "Daisroom",
-    category: "Model UN Chairing App",
-    role: "Founder / Developer",
-    year: "2026",
-    description:
-      "A doc, a timer, and a sheet for chairing a Model UN committee, all in one tab.",
-    status: "published",
-    needsVerification: false,
-    technologies: ["Next.js", "React", "TypeScript", "Convex", "Zustand"],
-    focus: [
-      "Real-time collaboration",
-      "Offline-first",
-      "Local persistence",
-      "Product design",
-    ],
-    features: [
-      "Speakers' lists, motions, roll call, and votes as blocks in one doc",
-      "Committee timer",
-      "Delegate list with country flags",
-      "Sheet that counts each delegate's speeches and motions straight from the doc",
-      "Configurable motion voting order",
-      "Projector view that follows the chair's window live",
-      "Works offline as an installable app",
-      "Backups, restore, and automatic snapshots",
-      "CSV and print / PDF exports",
-      "Optional Google sign-in, sync across devices, and share links",
-      "Live co-editing with cursors and who's-here avatars",
-      "iPad layout and touch controls",
-    ],
-    metrics: [],
-    links: {
-      // Private repo.
-      github: null,
-      demo: "https://daisroom.com",
-    },
-    media: {
-      hero: {
-        src: "/projects/daisroom/hero.jpg",
-        label: "Daisroom — Hero",
-        alt: "The white Daisroom mark and serif wordmark on a royal blue background patterned with faint copies of the mark",
-        frame: "wide",
-      },
-    },
-    caseStudy: {
-      overview: {
-        body: [
-          "Daisroom is a web app for chairing a Model UN committee. It puts everything a chair runs during session in one tab: a doc with speakers' lists, motions, roll call, and votes, a timer, the delegate list, and a sheet that counts each delegate's speeches and motions from the doc. It's live at [daisroom.com](https://daisroom.com).",
-          "The goal was something a director could hand to every chair at a big conference and trust: no lost data, works on bad Wi-Fi, a bug can't wipe a session, and it runs on whatever chairs actually bring (Chrome, Safari, Chromebooks, iPads).",
-        ],
-      },
-      architecture: {
-        sources: ["Chair's browser", "Convex (when signed in)"],
-        pipeline: ["Local store", "Doc, timer + sheet", "Sync + live presence", "Projector view"],
-        caption: null,
-        body: [
-          "Everything is saved on the device first, so it works with no account and no connection. A service worker makes it installable and usable offline, tabs stay in sync with each other, and a crash screen always offers a backup download so a rendering bug can never lock a chair out of their data.",
-          "Signing in with Google is optional. When you do, committees sync across devices through Convex, and you can share a link to co-edit live, with each person's cursor showing in the doc.",
         ],
       },
     },

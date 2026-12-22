@@ -18,7 +18,7 @@ export function StatusLabel({ project }: { project: Project }) {
   if (project.status === "published") return null;
   return (
     <span className="inline-flex h-7 items-center gap-2 rounded-full border border-line-strong px-3 text-small font-medium whitespace-nowrap">
-      <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+      <span aria-hidden className="size-1.5 rounded-full bg-[var(--fg)]" />
       In development
     </span>
   );
