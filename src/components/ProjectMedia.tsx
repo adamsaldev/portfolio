@@ -59,7 +59,7 @@ export function ProjectMedia({
 }) {
   const exists = publicFileExists(asset.src);
   const f = frameOverride ?? asset.frame;
-  const frame = `relative overflow-hidden border border-line bg-panel ${ASPECT[f]} ${RADIUS[f]} ${spotlight ? "spotlight" : ""} ${className}`;
+  const frame = `gloss relative overflow-hidden bg-panel ${ASPECT[f]} ${RADIUS[f]} ${spotlight ? "spotlight" : ""} ${className}`;
 
   if (!exists && !isDraft) {
     if (!fallbackTitle) return null;

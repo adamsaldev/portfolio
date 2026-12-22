@@ -92,7 +92,7 @@ function Chapter({ project }: { project: Project }) {
                   frame="wide"
                   fallbackTitle={project.name}
                   sizes="(min-width: 1344px) 1280px, 100vw"
-                  className="rounded-xl! border-0!"
+                  className="rounded-xl!"
                 />
               </div>
             </ViewTransition>

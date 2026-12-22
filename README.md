@@ -166,7 +166,7 @@ Per-project GitHub and demo links live in each project's `links` object. Set a l
 | `text-heading` | 40px  | sub-headings                |
 | `text-display` | fluid | project page titles (condensed) |
 
-**Project chapters.** On the home page each project is a full-screen chapter in its own colors (set per slug in `CHAPTER` in `src/components/Work.tsx`). `ChapterColors` fades the background between them as you scroll, and the sticky header takes on the colors of the chapter under it. Behind each chapter is a React Bits `Grainient` in that chapter's colors (`grain` in `CHAPTER`), and behind the hero a React Bits `Threads` in the page ink (`src/components/reactbits/`, vendored as-is). The index above the chapters shows each project's image next to the pointer on hover (`ProjectIndex`).
+**Project chapters.** On the home page each project is a full-screen chapter in its own colors (set per slug in `CHAPTER` in `src/components/Work.tsx`). `ChapterColors` fades the background between them as you scroll, and the sticky header takes on the colors of the chapter under it. Behind each chapter is a React Bits `Grainient` in that chapter's colors (`grain` in `CHAPTER`), and behind the hero a React Bits `Waves` in the page ink (`src/components/reactbits/`, vendored as-is). The index above the chapters shows each project's image next to the pointer on hover (`ProjectIndex`).
 
 **Interactions.** All are dependency-free, and all turn off under `prefers-reduced-motion`.
 
