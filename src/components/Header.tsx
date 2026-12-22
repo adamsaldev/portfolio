@@ -29,10 +29,9 @@ export function Header() {
       <Container wide className="flex h-14 items-center justify-between">
         <Link
           href="/"
-          className="group condensed flex items-center gap-2 text-[1.375rem] leading-none"
+          className="condensed flex items-center text-[1.375rem] leading-none"
           aria-label={`${personal.name} — home`}
         >
-          <span aria-hidden className="size-1.5 rounded-[1px] bg-accent transition-transform duration-300 group-hover:rotate-45" />
           {personal.name}
         </Link>
 

@@ -5,6 +5,15 @@ import { TextLink } from "@/components/TextLink";
 import { Todo } from "@/components/Todo";
 import { isDraft, isPending } from "@/lib/site";
 
+/** "https://www.daisroom.com/" → "daisroom.com"; falls back to "Live demo". */
+function demoLabel(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return "Live demo";
+  }
+}
+
 export function StatusLabel({ project }: { project: Project }) {
   if (project.status === "published") return null;
   return (
@@ -58,7 +67,7 @@ export function OutboundLinks({ project }: { project: Project }) {
   const { github, demo } = project.links;
   const links = [
     github ? { label: "GitHub", href: github, todo: `Add ${project.name} GitHub URL` } : null,
-    demo ? { label: "Live / Demo", href: demo, todo: `Add ${project.name} demo URL` } : null,
+    demo ? { label: demoLabel(demo), href: demo, todo: `Add ${project.name} demo URL` } : null,
   ].filter((l): l is NonNullable<typeof l> => l !== null && (isDraft || !isPending(l.href)));
   if (links.length === 0) return null;
 

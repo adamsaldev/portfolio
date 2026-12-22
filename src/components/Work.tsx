@@ -11,12 +11,12 @@ import { isDraft, isPending, isVideo, publicFileExists, visibleProjects } from "
 
 /**
  * Each project's chapter colors, taken from its own artwork: Miso's night
- * plum, Daisroom's sky blue, Varsity's black, the lane footage's dusk, and
+ * plum, Daisroom's royal blue, Varsity's black, the lane footage's dusk, and
  * a pale sage ground behind the sorter's dark terminal.
  */
 const CHAPTER: Record<string, { bg: string; fg: string; dim: string }> = {
   miso: { bg: "#160f1c", fg: "#f4eef7", dim: "#bcb1c6" },
-  daisroom: { bg: "#1c5aa8", fg: "#ffffff", dim: "#d3e3f6" },
+  daisroom: { bg: "#2143c0", fg: "#ffffff", dim: "#d6def8" },
   varsity: { bg: "#0f0d10", fg: "#f1f0ee", dim: "#acaaae" },
   "autonomous-vision": { bg: "#1b2b30", fg: "#eef4f3", dim: "#adc0c1" },
   "distributed-data-sorter": { bg: "#cfd3cb", fg: "#121412", dim: "#3e443d" },

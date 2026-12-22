@@ -424,7 +424,7 @@ export const projects: Project[] = [
       hero: {
         src: "/projects/daisroom/hero.jpg",
         label: "Daisroom — Hero",
-        alt: "The Daisroom mark beside the Daisroom wordmark in white, on a grainy sky-to-indigo blue gradient",
+        alt: "The white Daisroom mark and serif wordmark on a royal blue background patterned with faint copies of the mark",
         frame: "wide",
       },
     },
