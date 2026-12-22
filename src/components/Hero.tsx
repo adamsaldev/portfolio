@@ -3,7 +3,6 @@ import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { education, experience, personal } from "@/data/portfolio";
 import { Container } from "@/components/Container";
-import { DitherBackground } from "@/components/DitherBackground";
 import { TextLink } from "@/components/TextLink";
 import { Todo } from "@/components/Todo";
 import { profileLinks } from "@/lib/links";
@@ -23,7 +22,7 @@ function AnimatedName({ text }: { text: string }) {
               {ch}
             </span>
           ))}
-          {w < text.split(" ").length - 1 ? <span className="inline-block w-[0.26em]" /> : null}
+          {w < text.split(" ").length - 1 ? <span className="inline-block w-[0.18em]" /> : null}
         </span>
       ))}
     </span>
@@ -32,11 +31,11 @@ function AnimatedName({ text }: { text: string }) {
 
 function Portrait() {
   const src = personal.headshotPath;
-  const frame = "aspect-square w-16 shrink-0 overflow-hidden rounded-lg";
+  const frame = "aspect-square w-20 shrink-0 overflow-hidden rounded-full";
   if (src && publicFileExists(src)) {
     return (
       <div className={`relative ${frame}`}>
-        <Image src={src} alt={`Portrait of ${personal.name}`} fill sizes="64px" preload className="object-cover" />
+        <Image src={src} alt={`Portrait of ${personal.name}`} fill sizes="80px" preload className="object-cover" />
       </div>
     );
   }
@@ -90,12 +89,12 @@ function Institution({ name, href, logo }: { name: string; href?: string; logo?:
   );
 }
 
-/** One datasheet row: mono label left, value right. */
-function Row({ label, children, d }: { label: string; children: ReactNode; d: number }) {
+/** One fact: a small label over its value. */
+function Fact({ label, children, d }: { label: string; children: ReactNode; d: number }) {
   return (
-    <div className="fade-up group/row grid grid-cols-[6.5rem_1fr] gap-4" style={delay(d)}>
-      <dt className="label pt-[3px] transition-colors duration-200 group-hover/row:text-fg">{label}</dt>
-      <dd className="min-w-0 text-body leading-snug">{children}</dd>
+    <div className="fade-up" style={delay(d)}>
+      <dt className="label">{label}</dt>
+      <dd className="mt-2 text-body leading-snug">{children}</dd>
     </div>
   );
 }
@@ -105,31 +104,32 @@ export function Hero() {
   const jobs = experience.filter((e) => isDraft || !e.placeholder);
 
   return (
-    <section aria-labelledby="hero-name" className="relative isolate pt-14 pb-6 sm:pt-24 sm:pb-10">
-      {/* Dither background: starts behind the top bar, fades out just past the hero. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-14 -bottom-28 -z-10 [mask-image:linear-gradient(to_bottom,black_0%,black_50%,transparent_100%)]"
-      >
-        <DitherBackground />
-      </div>
-      <Container>
-        <div className="grid gap-y-12 md:grid-cols-12 md:gap-x-10">
-          {/* Identity */}
-          <div className="md:col-span-7">
-            <div className="fade-up flex items-center gap-4" style={delay(0)}>
-              <Portrait />
-              <p className="font-mono text-small text-subtle">{personal.title}</p>
-            </div>
+    <section aria-labelledby="hero-name" className="pt-8 pb-16 sm:pt-14 sm:pb-24">
+      <Container wide>
+        {/* Sized to the container's width so the name always fills one line. */}
+        <div className="[container-type:inline-size]">
+          <h1
+            id="hero-name"
+            className="condensed -ml-[0.04em] text-[21.3cqw] leading-[0.8] whitespace-nowrap"
+            aria-label={personal.name}
+          >
+            <AnimatedName text={personal.name} />
+          </h1>
+        </div>
 
-            <h1 id="hero-name" className="mt-6 text-display font-semibold" aria-label={personal.name}>
-              <AnimatedName text={personal.name} />
-            </h1>
+        <div className="mt-8 grid gap-x-10 gap-y-12 border-t border-line pt-8 sm:mt-12 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p
+              className="fade-up max-w-[30ch] text-[clamp(1.375rem,2.6vw,2.125rem)] leading-[1.2] font-medium tracking-[-0.02em]"
+              style={delay(1)}
+            >
+              {personal.intro}
+            </p>
 
             {links.length > 0 ? (
               <ul
-                className="fade-up mt-7 flex flex-wrap gap-x-5 gap-y-2 text-small"
-                style={delay(3)}
+                className="fade-up mt-8 flex flex-wrap gap-x-6 gap-y-2 text-body font-medium"
+                style={delay(2)}
                 aria-label="Profiles and contact"
               >
                 {links.map((link) => (
@@ -141,41 +141,40 @@ export function Hero() {
             ) : null}
           </div>
 
-          {/* Datasheet */}
-          <dl className="space-y-8 md:col-span-5 md:self-end">
-            <Row label="About me" d={2}>
-              <p className="text-muted">{personal.intro}</p>
-            </Row>
+          <dl className="grid content-start gap-x-8 gap-y-8 sm:grid-cols-2 md:col-span-5">
+            <div className="fade-up sm:col-span-2" style={delay(2)}>
+              <Portrait />
+            </div>
 
-            <Row label="Currently" d={3}>
+            <Fact label="Currently" d={3}>
               {education.map((e) => (
                 <div key={e.institution}>
-                  <p className="font-medium">{e.field}</p>
+                  <p className="font-semibold">{e.field}</p>
                   <p className="text-muted">
                     <Institution name={e.institution} href={e.href} logo={e.logo} />
                   </p>
-                  <p className="mt-0.5 font-mono text-meta text-subtle tabular-nums">
-                    {e.start} — {e.end}
-                    {e.endNote ? ` · ${e.endNote}` : ""}
+                  <p className="mt-1 text-small text-subtle tabular-nums">
+                    {e.start}–{e.end}
+                    {e.endNote ? ` (${e.endNote.toLowerCase()})` : ""}
                   </p>
                   {e.details.length > 0 ? (
-                    <p className="mt-1 text-small text-muted">{e.details.join(" · ")}</p>
+                    <p className="mt-1 text-small text-muted">{e.details.join(", ")}</p>
                   ) : null}
                 </div>
               ))}
-            </Row>
+            </Fact>
 
             {jobs.length > 0 ? (
-              <Row label="Previously" d={4}>
-                <ul id="experience" className="space-y-2">
+              <Fact label="Previously" d={4}>
+                <ul id="experience" className="space-y-3">
                   {jobs.map((job, i) => (
                     <li key={`${job.organization}-${i}`} className={job.placeholder ? "opacity-60" : ""}>
-                      <p className="font-medium">{job.position}</p>
+                      <p className="font-semibold">{job.position}</p>
                       <p className="text-muted">
                         <Institution name={job.organization} href={job.href} logo={job.logo} />
                       </p>
-                      <p className="mt-0.5 font-mono text-meta text-subtle">
-                        {job.date}
+                      <p className="mt-1 text-small text-subtle">
+                        {job.date.replace(" — ", "–")}
                         {job.placeholder ? (
                           <span className="ml-2">
                             <Todo>Placeholder</Todo>
@@ -185,9 +184,8 @@ export function Hero() {
                     </li>
                   ))}
                 </ul>
-              </Row>
+              </Fact>
             ) : null}
-
           </dl>
         </div>
       </Container>

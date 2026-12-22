@@ -2,7 +2,11 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/Reveal";
 
-/** Section: mono label + optional count on a hairline, content below. */
+/**
+ * Section with a heading on a hairline, content below. Home sections use the
+ * big condensed heading at the wide measure; `compact` (project pages) keeps
+ * a smaller heading at the reading measure.
+ */
 export function Section({
   id,
   label,
@@ -23,16 +27,23 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`relative scroll-mt-16 ${compact ? "py-8 sm:py-10" : "py-12 sm:py-16"}`}
+      className={`relative scroll-mt-16 ${compact ? "py-8 sm:py-10" : "py-20 sm:py-28"}`}
     >
-      <Container>
-        <Reveal className="flex items-baseline justify-between border-t border-line pt-5">
-          <h2 id={headingId} className="label">
+      <Container wide={!compact}>
+        <Reveal
+          className={`flex items-baseline justify-between gap-6 ${compact ? "border-t border-line pt-5" : ""}`}
+        >
+          <h2
+            id={headingId}
+            className={
+              compact ? "text-title font-semibold" : "condensed text-[clamp(2.5rem,6vw,4.5rem)] leading-none"
+            }
+          >
             {label}
           </h2>
-          {aside ? <span className="font-mono text-meta text-subtle tabular-nums">{aside}</span> : null}
+          {aside ? <span className="text-small text-subtle tabular-nums">{aside}</span> : null}
         </Reveal>
-        <div className="mt-6 sm:mt-8">{children}</div>
+        <div className={compact ? "mt-6 sm:mt-8" : "mt-8 sm:mt-12"}>{children}</div>
       </Container>
     </section>
   );

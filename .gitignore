@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# iCloud-excluded local folders (Desktop syncs to iCloud)
+/node_modules.nosync
+/.next
+/.next.nosync
+/.claude/launch.json

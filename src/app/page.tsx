@@ -13,12 +13,12 @@ export default function Home() {
         <div>
           <Hero />
           <Work />
-          <Contact />
           {polaroids.length > 0 ? (
-            <Section id="photos" label="Off the clock" aside="click a photo">
+            <Section id="photos" label="Off the clock" aside="Click a photo to open it">
               <PolaroidCarousel photos={polaroids} />
             </Section>
           ) : null}
+          <Contact />
         </div>
       </ViewTransition>
     </main>

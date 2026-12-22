@@ -8,9 +8,9 @@ import { isDraft, isPending } from "@/lib/site";
 export function StatusLabel({ project }: { project: Project }) {
   if (project.status === "published") return null;
   return (
-    <span className="inline-flex items-center gap-1.5 font-mono text-meta whitespace-nowrap text-subtle uppercase">
-      <span aria-hidden className="size-1.5 rounded-full border border-current" />
-      In Development
+    <span className="inline-flex h-7 items-center gap-2 rounded-full border border-line-strong px-3 text-small font-medium whitespace-nowrap">
+      <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+      In development
     </span>
   );
 }
@@ -28,7 +28,7 @@ function hasTech(project: Project) {
 
 export function TechList({ project }: { project: Project }) {
   if (!hasTech(project)) return null;
-  return <span className="font-mono text-small text-muted">{project.technologies.join(" · ")}</span>;
+  return <span className="text-small text-muted">{project.technologies.join(", ")}</span>;
 }
 
 /** Role / Year / Stack as a compact definition list. */

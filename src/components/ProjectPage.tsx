@@ -258,12 +258,9 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
         <div className="fade-up mt-4 grid gap-y-8 md:grid-cols-12 md:gap-x-10">
           <div className="md:col-span-7">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <p className="label">
-                Project <span className="tabular-nums">· {project.number}</span>
-              </p>
               <StatusLabel project={project} />
             </div>
-            <h1 className="mt-4 text-display font-semibold">
+            <h1 className="mt-4 -ml-[0.03em] text-display">
               {project.name}
             </h1>
             <p className="mt-2 text-title text-muted">

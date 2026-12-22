@@ -154,17 +154,19 @@ Per-project GitHub and demo links live in each project's `links` object. Set a l
 
 ## Design system & interactions
 
-**Type scale.** There are seven sizes, defined in `src/app/globals.css` as Tailwind utilities. Use these rather than arbitrary sizes:
+**Type.** Archivo throughout: normal width for text, condensed (`wdth` 62) and heavy for the display voice via the `.condensed` class (the name, project names, big headings). JetBrains Mono is for code and data only. The scale is defined in `src/app/globals.css` as Tailwind utilities:
 
 | Class          | Size  | Use                         |
 | -------------- | ----- | --------------------------- |
-| `text-meta`    | 11.5px | mono labels                |
-| `text-small`   | 13px  | metadata, links, captions   |
-| `text-body`    | 15px  | paragraphs                  |
-| `text-lead`    | 17px  | intros                      |
-| `text-title`   | 21px  | card titles                 |
-| `text-heading` | 28px  | sub-headings                |
-| `text-display` | 44px  | the name, project titles    |
+| `text-meta`    | 12px  | small data                  |
+| `text-small`   | 14px  | metadata, links, captions   |
+| `text-body`    | 16px  | paragraphs                  |
+| `text-lead`    | 20px  | intros                      |
+| `text-title`   | 24px  | card titles                 |
+| `text-heading` | 40px  | sub-headings                |
+| `text-display` | fluid | project page titles (condensed) |
+
+**Project chapters.** On the home page each project is a full-screen chapter in its own colors (set per slug in `CHAPTER` in `src/components/Work.tsx`). `ChapterColors` fades the background between them as you scroll, and the sticky header takes on the colors of the chapter under it. The index above the chapters shows each project's image next to the pointer on hover (`ProjectIndex`).
 
 **Interactions.** All are dependency-free, and all turn off under `prefers-reduced-motion`.
 

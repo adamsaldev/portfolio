@@ -1,68 +1,68 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Color tokens. Neutral palette + one accent: Gator orange (#FA4616).
-   Lines/borders are translucent (black on light, white on dark) so they
-   sit naturally over the hero background.
+   Color tokens. Cool porcelain + ink, one accent: Gator orange (#FA4616).
+   Project chapters on the home page bring their own colors (see .chapter).
    Light by default, dark via system preference or [data-theme="dark"].
    --------------------------------------------------------------------------- */
 :root {
-  --bg: #f7f7f5;
-  --bg-raised: #fbfbfa;
-  --fg: #111111;
-  --muted: #555553;
-  --subtle: #6b6b68;
-  --line: rgb(0 0 0 / 0.08);
-  --line-strong: rgb(0 0 0 / 0.16);
-  --panel: #efefeb;
+  --bg: #eef0f2;
+  --bg-raised: #f7f8f9;
+  --fg: #111316;
+  --muted: #474c54;
+  --subtle: #5f646c;
+  --line: rgb(17 19 22 / 0.1);
+  --line-strong: rgb(17 19 22 / 0.2);
+  --panel: #e3e6ea;
   --accent: #fa4616;
   --spot: rgb(0 0 0 / 0.045);
-  --selection: #fdd9cc;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --selection: #ffd3c4;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0b0b0b;
-    --bg-raised: #111111;
-    --fg: #ececea;
-    --muted: #a6a6a2;
-    --subtle: #8c8c88;
-    --line: rgb(255 255 255 / 0.09);
-    --line-strong: rgb(255 255 255 / 0.16);
-    --panel: #141413;
+    --bg: #101113;
+    --bg-raised: #17181b;
+    --fg: #eceef0;
+    --muted: #b0b4ba;
+    --subtle: #8e939a;
+    --line: rgb(255 255 255 / 0.1);
+    --line-strong: rgb(255 255 255 / 0.2);
+    --panel: #18191c;
     --accent: #fa4616;
     --spot: rgb(255 255 255 / 0.06);
-    --selection: #4a1d10;
+    --selection: #5a2412;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0b0b0b;
-  --bg-raised: #111111;
-  --fg: #ececea;
-  --muted: #a6a6a2;
-  --subtle: #8c8c88;
-  --line: rgb(255 255 255 / 0.09);
-  --line-strong: rgb(255 255 255 / 0.16);
-  --panel: #141413;
+  --bg: #101113;
+  --bg-raised: #17181b;
+  --fg: #eceef0;
+  --muted: #b0b4ba;
+  --subtle: #8e939a;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --panel: #18191c;
   --accent: #fa4616;
   --spot: rgb(255 255 255 / 0.06);
-  --selection: #4a1d10;
+  --selection: #5a2412;
   color-scheme: dark;
 }
 
 /* ---------------------------------------------------------------------------
-   Type scale — seven steps, used everywhere. Keep to these.
-     meta     11.5  mono labels
-     small    13    metadata, captions
-     body     15    paragraphs
-     lead     17    intros
-     title    21    card + section titles
-     heading  32    page sub-headings
-     display  56    the name, project page titles
+   Type: Archivo throughout. Body at normal width; display set condensed
+   (wdth 62) and heavy, like a jersey number. Mono only for code and data.
+     meta     12    small data
+     small    14    metadata, captions
+     body     16    paragraphs
+     lead     20    intros
+     title    24    card titles
+     heading  40    sub-headings
+     display  clamp  project page titles (condensed)
    --------------------------------------------------------------------------- */
 @theme inline {
   --color-bg: var(--bg);
@@ -77,24 +77,37 @@
   --font-sans: var(--font-sans-face);
   --font-mono: var(--font-mono-face);
 
-  --text-meta: 0.71875rem;
+  --text-meta: 0.75rem;
   --text-meta--line-height: 1rem;
-  --text-meta--letter-spacing: 0.06em;
-  --text-small: 0.8125rem;
-  --text-small--line-height: 1.25rem;
-  --text-body: 0.9375rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.35rem;
+  --text-body: 1rem;
   --text-body--line-height: 1.6;
-  --text-lead: 1.0625rem;
-  --text-lead--line-height: 1.6;
-  --text-title: 1.3125rem;
-  --text-title--line-height: 1.3;
-  --text-title--letter-spacing: -0.02em;
-  --text-heading: 2rem;
-  --text-heading--line-height: 1.1;
-  --text-heading--letter-spacing: -0.025em;
-  --text-display: 3.5rem;
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.035em;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.01em;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.015em;
+  --text-heading: 2.5rem;
+  --text-heading--line-height: 1.05;
+  --text-heading--letter-spacing: -0.02em;
+  --text-display: clamp(3.5rem, 11vw, 7.5rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.01em;
+}
+
+/* Condensed display voice. Used for the name, project names, big headings. */
+.condensed {
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+}
+.text-display {
+  font-variation-settings: "wdth" 62;
+  text-transform: uppercase;
+  font-weight: 800;
 }
 
 html {
@@ -143,13 +156,11 @@ p {
    Components
    --------------------------------------------------------------------------- */
 @layer components {
-  /* Small uppercase mono label — the only section-label style. */
+  /* Small sentence-case label — the only label style. */
   .label {
-    font-family: var(--font-mono);
-    font-size: var(--text-meta);
-    line-height: 1rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: var(--text-small);
+    line-height: 1.25rem;
+    font-weight: 600;
     color: var(--subtle);
   }
 
@@ -241,19 +252,6 @@ p {
   }
   .group:hover .spotlight::after {
     opacity: 1;
-  }
-}
-
-/* Hero dither background strength: 40% on light, 22% on dark. */
-.dither-canvas {
-  opacity: 0.4;
-}
-:root[data-theme="dark"] .dither-canvas {
-  opacity: 0.22;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .dither-canvas {
-    opacity: 0.22;
   }
 }
 
@@ -573,3 +571,125 @@ html.theme-switching::view-transition-new(root) {
   }
 }
 
+
+/* ---------------------------------------------------------------------------
+   Home page chapters. Each project section carries its own colors
+   (--c-bg / --c-fg / --c-dim). With JS, sections go transparent and the
+   wrapper fades between those colors as each chapter reaches mid-screen.
+   --------------------------------------------------------------------------- */
+.chapter {
+  background-color: var(--c-bg);
+  color: var(--c-fg);
+  --fg: var(--c-fg);
+  --muted: var(--c-dim);
+  --subtle: var(--c-dim);
+  --line: color-mix(in srgb, var(--c-fg) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--c-fg) 30%, transparent);
+  --selection: color-mix(in srgb, var(--c-fg) 28%, transparent);
+}
+.chapters[data-live] {
+  background-color: var(--live-bg);
+  transition: background-color 900ms var(--ease);
+}
+.chapters[data-live] .chapter {
+  background-color: transparent;
+}
+.chapter :focus-visible {
+  outline-color: var(--c-fg);
+}
+
+/* Pill buttons inside chapters (and elsewhere). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  transition:
+    background-color 250ms var(--ease),
+    color 250ms var(--ease),
+    border-color 250ms var(--ease),
+    transform 250ms var(--ease);
+}
+.pill-solid {
+  background: var(--fg);
+  color: var(--c-bg, var(--bg));
+}
+.pill-solid:hover {
+  transform: translateY(-1px);
+}
+.pill-line {
+  border: 1px solid var(--line-strong);
+}
+.pill-line:hover {
+  border-color: var(--fg);
+}
+
+/* Project index: rows dim except the one under the pointer. */
+@media (hover: hover) {
+  .index-list:hover .index-row {
+    color: var(--subtle);
+  }
+  .index-list .index-row:hover {
+    color: var(--fg);
+  }
+}
+.index-row {
+  transition: color 300ms var(--ease);
+}
+.index-name {
+  transition: transform 450ms var(--ease);
+}
+@media (hover: hover) {
+  .index-row:hover .index-name {
+    transform: translateX(0.75rem);
+  }
+}
+
+/* Floating preview that follows the pointer over the index. */
+.index-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  width: min(26rem, 32vw);
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  opacity: 0;
+  scale: 0.92;
+  transition:
+    opacity 250ms ease,
+    scale 400ms var(--ease);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.5);
+}
+.index-preview[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapters[data-live] {
+    transition: none;
+  }
+  .index-preview {
+    display: none;
+  }
+}
+
+/* Header over a chapter: borrow that chapter's colors. */
+html[data-over-chapter] .site-header {
+  --fg: var(--hdr-fg);
+  --muted: var(--hdr-dim);
+  --subtle: var(--hdr-dim);
+  --line: color-mix(in srgb, var(--hdr-fg) 14%, transparent);
+  --line-strong: color-mix(in srgb, var(--hdr-fg) 28%, transparent);
+  --bg-raised: color-mix(in srgb, var(--hdr-fg) 8%, var(--hdr-bg));
+  color: var(--fg);
+}
+html[data-scrolled][data-over-chapter] .site-header {
+  background-color: color-mix(in srgb, var(--hdr-bg) 78%, transparent);
+}
