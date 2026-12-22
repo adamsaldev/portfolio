@@ -225,7 +225,7 @@ export const personal: Personal = {
   title: "Software Engineer",
   affiliation: "University of Florida",
   intro:
-    "CS student at UF. I build fast, data-driven software and I'm really into systems, performance, and how computers actually work.",
+    "Computer engineering student at UF. I build fast, data-driven software and I'm really into systems, performance, and how computers actually work.",
   availability: "Probably studying",
   // TODO(PORTFOLIO): Add location (optional), e.g. city you want to show.
   location: null,
@@ -272,7 +272,7 @@ export const navigation = {
 
 export const education: Education[] = [
   {
-    field: "Computer Science",
+    field: "Computer Engineering",
     institution: "University of Florida",
     href: "https://www.ufl.edu/",
     // Official favicon from ufl.edu.
@@ -1047,7 +1047,7 @@ export const contact = {
 export const seo = {
   title: "Adam Saleh — Software Engineer",
   description:
-    "Computer Science student at the University of Florida building software across mobile, data, and systems engineering.",
+    "Computer Engineering student at the University of Florida building software across mobile, data, and systems engineering.",
   // TODO(PORTFOLIO): Set NEXT_PUBLIC_SITE_URL once you have a production domain.
   // Canonical URLs and absolute Open Graph URLs are derived from it.
 };

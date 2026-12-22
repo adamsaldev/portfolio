@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { education, experience, personal } from "@/data/portfolio";
 import { Container } from "@/components/Container";
 import { HeroBackground } from "@/components/HeroBackground";
+import { linkIcon } from "@/components/Icons";
 import { TextLink } from "@/components/TextLink";
 import { Todo } from "@/components/Todo";
 import { profileLinks } from "@/lib/links";
@@ -30,13 +31,14 @@ function AnimatedName({ text }: { text: string }) {
   );
 }
 
+/** The headshot, as tall as the name's letters, at the end of its line. */
 function Portrait() {
   const src = personal.headshotPath;
-  const frame = "aspect-square w-20 shrink-0 overflow-hidden rounded-full";
+  const frame = "squircle aspect-square w-[10.5cqw] shrink-0 overflow-hidden";
   if (src && publicFileExists(src)) {
     return (
       <div className={`relative ${frame}`}>
-        <Image src={src} alt={`Portrait of ${personal.name}`} fill sizes="80px" preload className="object-cover" />
+        <Image src={src} alt={`Portrait of ${personal.name}`} fill sizes="(min-width: 1280px) 140px, 11vw" preload className="object-cover" />
       </div>
     );
   }
@@ -110,13 +112,18 @@ export function Hero() {
       <Container wide>
         {/* Sized to the container's width so the name always fills one line. */}
         <div className="[container-type:inline-size]">
-          <h1
-            id="hero-name"
-            className="poster -ml-[0.05em] text-[15cqw] leading-[0.9] whitespace-nowrap"
-            aria-label={personal.name}
-          >
-            <AnimatedName text={personal.name} />
-          </h1>
+          <div className="flex items-center justify-between gap-[3cqw]">
+            <h1
+              id="hero-name"
+              className="poster -ml-[0.05em] text-[12.5cqw] leading-[0.9] whitespace-nowrap"
+              aria-label={personal.name}
+            >
+              <AnimatedName text={personal.name} />
+            </h1>
+            <div className="fade-up" style={delay(1)}>
+              <Portrait />
+            </div>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-x-10 gap-y-12 border-t border-line pt-8 sm:mt-12 md:grid-cols-12">
@@ -136,7 +143,7 @@ export function Hero() {
               >
                 {links.map((link) => (
                   <li key={link.label}>
-                    <TextLink link={link} />
+                    <TextLink link={link} icon={linkIcon(link)} />
                   </li>
                 ))}
               </ul>
@@ -144,10 +151,6 @@ export function Hero() {
           </div>
 
           <dl className="grid content-start gap-x-8 gap-y-8 sm:grid-cols-2 md:col-span-5">
-            <div className="fade-up sm:col-span-2" style={delay(2)}>
-              <Portrait />
-            </div>
-
             <Fact label="Currently" d={3}>
               {education.map((e) => (
                 <div key={e.institution}>

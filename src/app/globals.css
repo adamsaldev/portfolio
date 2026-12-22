@@ -708,3 +708,15 @@ html[data-scrolled][data-over-chapter] .site-header {
     inset 0 1px 0 0 rgb(255 255 255 / 0.24),
     inset 0 -1px 0 0 rgb(255 255 255 / 0.06);
 }
+
+/* An iOS app icon's shape: continuous corners where the browser draws them,
+   a plain rounded square elsewhere. */
+.squircle {
+  border-radius: 22.5%;
+}
+@supports (corner-shape: squircle) {
+  .squircle {
+    border-radius: 36%;
+    corner-shape: squircle;
+  }
+}

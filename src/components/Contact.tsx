@@ -1,5 +1,6 @@
 import { contact, personal, socials } from "@/data/portfolio";
 import { Container } from "@/components/Container";
+import { MailIcon, linkIcon } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { TextLink } from "@/components/TextLink";
 import { Todo } from "@/components/Todo";
@@ -27,8 +28,9 @@ export function Contact() {
               {personal.email ? (
                 <a
                   href={`mailto:${personal.email}`}
-                  className="text-[clamp(1.5rem,3.6vw,3rem)] leading-tight font-bold tracking-[-0.02em] break-all [font-variation-settings:'wdth'_80]"
+                  className="inline-flex items-center gap-[0.35em] text-[clamp(1.5rem,3.6vw,3rem)] leading-tight font-bold tracking-[-0.02em] break-all [font-variation-settings:'wdth'_80]"
                 >
+                  <MailIcon className="size-[0.8em]" />
                   <span className="link">{personal.email}</span>
                 </a>
               ) : (
@@ -40,7 +42,7 @@ export function Contact() {
                 <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-body font-medium text-muted md:justify-end">
                   {links.map((l) => (
                     <li key={l.label}>
-                      <TextLink link={l} />
+                      <TextLink link={l} icon={linkIcon(l)} />
                     </li>
                   ))}
                 </ul>
