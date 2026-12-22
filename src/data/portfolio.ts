@@ -352,9 +352,9 @@ export const projects: Project[] = [
     },
     media: {
       hero: {
-        src: "/projects/miso/desktop.jpg",
+        src: "/projects/miso/greeting.jpg",
         label: "Miso — Hero",
-        alt: "The Miso orb beside its black chat pill reading \"Need a hand in Claude?\" on a Mac desktop with a purple mountain-and-beach wallpaper",
+        alt: "The Miso orb beside its black chat pill reading \"Evening, Adam. What's up?\" over a blurred purple mountain wallpaper",
         frame: "wide",
       },
     },
