@@ -54,8 +54,8 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Type: Archivo throughout. Body at normal width; display set condensed
-   (wdth 62) and heavy, like a jersey number. Mono only for code and data.
+   Type: Archivo for text; Martian Mono (heavy, caps) for display via
+   .poster / .text-display. JetBrains Mono for code and data.
      meta     12    small data
      small    14    metadata, captions
      body     16    paragraphs
@@ -92,22 +92,20 @@
   --text-heading: 2.5rem;
   --text-heading--line-height: 1.05;
   --text-heading--letter-spacing: -0.02em;
-  --text-display: clamp(3.5rem, 11vw, 7.5rem);
-  --text-display--line-height: 0.86;
-  --text-display--letter-spacing: -0.01em;
+  --text-display: clamp(2.25rem, 7.5vw, 5.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.045em;
 }
 
-/* Condensed display voice. Used for the name, project names, big headings. */
-.condensed {
-  font-variation-settings: "wdth" 62;
-  text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: -0.005em;
-}
+/* Display voice: Martian Mono, heavy and slightly narrowed, in caps. Used
+   for the name, project names and big headings. */
+.poster,
 .text-display {
-  font-variation-settings: "wdth" 62;
-  text-transform: uppercase;
+  font-family: var(--font-display-face), ui-monospace, monospace;
+  font-variation-settings: "wdth" 87.5;
   font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
 }
 
 html {

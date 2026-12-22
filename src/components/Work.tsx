@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ViewTransition, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/data/portfolio";
+import { ChapterBackground } from "@/components/ChapterBackground";
 import { ChapterColors } from "@/components/ChapterColors";
 import { Container } from "@/components/Container";
 import { ProjectIndex, type IndexItem } from "@/components/ProjectIndex";
@@ -14,14 +15,25 @@ import { isDraft, isPending, isVideo, publicFileExists, visibleProjects } from "
  * plum, Daisroom's royal blue, Varsity's black, the lane footage's dusk, and
  * a pale sage ground behind the sorter's dark terminal.
  */
-const CHAPTER: Record<string, { bg: string; fg: string; dim: string }> = {
-  miso: { bg: "#160f1c", fg: "#f4eef7", dim: "#bcb1c6" },
-  daisroom: { bg: "#2143c0", fg: "#ffffff", dim: "#d6def8" },
-  varsity: { bg: "#0f0d10", fg: "#f1f0ee", dim: "#acaaae" },
-  "autonomous-vision": { bg: "#1b2b30", fg: "#eef4f3", dim: "#adc0c1" },
-  "distributed-data-sorter": { bg: "#cfd3cb", fg: "#121412", dim: "#3e443d" },
+type ChapterTheme = { bg: string; fg: string; dim: string; grain: string[] };
+const CHAPTER: Record<string, ChapterTheme> = {
+  miso: { bg: "#160f1c", fg: "#f4eef7", dim: "#bcb1c6", grain: ["#160f1c", "#3a1230", "#16255c", "#160f1c"] },
+  daisroom: { bg: "#2143c0", fg: "#ffffff", dim: "#d6def8", grain: ["#2143c0", "#1a36a0", "#2d55d8", "#2143c0"] },
+  varsity: { bg: "#0f0d10", fg: "#f1f0ee", dim: "#acaaae", grain: ["#0f0d10", "#232126", "#0f0d10"] },
+  "autonomous-vision": {
+    bg: "#1b2b30",
+    fg: "#eef4f3",
+    dim: "#adc0c1",
+    grain: ["#1b2b30", "#26404a", "#4a3a2e", "#1b2b30"],
+  },
+  "distributed-data-sorter": {
+    bg: "#cfd3cb",
+    fg: "#121412",
+    dim: "#3e443d",
+    grain: ["#cfd3cb", "#bfc5bb", "#dde1d8", "#cfd3cb"],
+  },
 };
-const FALLBACK = { bg: "#18191c", fg: "#eceef0", dim: "#a9adb3" };
+const FALLBACK: ChapterTheme = { bg: "#18191c", fg: "#eceef0", dim: "#a9adb3", grain: ["#18191c", "#26272b"] };
 
 function hostname(url: string) {
   try {
@@ -50,13 +62,14 @@ function Chapter({ project }: { project: Project }) {
       data-fg={c.fg}
       data-dim={c.dim}
       aria-labelledby={`${project.slug}-title`}
-      className="chapter scroll-mt-14"
+      className="chapter relative isolate scroll-mt-14"
       style={style}
     >
+      <ChapterBackground colors={c.grain} />
       <Container wide className="flex flex-col justify-center py-20 sm:py-28 md:min-h-svh">
         <h3
           id={`${project.slug}-title`}
-          className="condensed -ml-[0.03em] text-[clamp(4.25rem,13vw,11.5rem)] leading-[0.8]"
+          className="poster -ml-[0.03em] text-[clamp(2.75rem,9.5vw,8.5rem)] leading-[0.92]"
         >
           {project.name}
         </h3>
@@ -136,7 +149,7 @@ export function Work() {
       <section id="work" aria-labelledby="work-label" className="scroll-mt-14 pb-20 sm:pb-28">
         <Container wide>
           <div>
-            <h2 id="work-label" className="condensed text-[clamp(2.5rem,6vw,4.5rem)] leading-none">
+            <h2 id="work-label" className="poster text-[clamp(2rem,5vw,3.75rem)] leading-none">
               Projects
             </h2>
           </div>

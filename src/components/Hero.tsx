@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { education, experience, personal } from "@/data/portfolio";
 import { Container } from "@/components/Container";
+import { HeroBackground } from "@/components/HeroBackground";
 import { TextLink } from "@/components/TextLink";
 import { Todo } from "@/components/Todo";
 import { profileLinks } from "@/lib/links";
@@ -104,13 +105,14 @@ export function Hero() {
   const jobs = experience.filter((e) => isDraft || !e.placeholder);
 
   return (
-    <section aria-labelledby="hero-name" className="pt-8 pb-16 sm:pt-14 sm:pb-24">
+    <section aria-labelledby="hero-name" className="relative isolate pt-8 pb-16 sm:pt-14 sm:pb-24">
+      <HeroBackground />
       <Container wide>
         {/* Sized to the container's width so the name always fills one line. */}
         <div className="[container-type:inline-size]">
           <h1
             id="hero-name"
-            className="condensed -ml-[0.04em] text-[21.3cqw] leading-[0.8] whitespace-nowrap"
+            className="poster -ml-[0.05em] text-[16.9cqw] leading-[0.85] whitespace-nowrap"
             aria-label={personal.name}
           >
             <AnimatedName text={personal.name} />

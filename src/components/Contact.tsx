@@ -13,7 +13,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-label" className="scroll-mt-16 pt-20 pb-16 sm:pt-28 sm:pb-20">
       <Container wide>
         <Reveal>
-          <h2 id="contact-label" className="condensed text-[clamp(4rem,14vw,12rem)] leading-[0.8]">
+          <h2 id="contact-label" className="poster text-[clamp(2.75rem,10.5vw,9.5rem)] leading-[0.92]">
             {contact.heading}
           </h2>
 

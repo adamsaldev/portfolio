@@ -154,7 +154,7 @@ Per-project GitHub and demo links live in each project's `links` object. Set a l
 
 ## Design system & interactions
 
-**Type.** Archivo throughout: normal width for text, condensed (`wdth` 62) and heavy for the display voice via the `.condensed` class (the name, project names, big headings). JetBrains Mono is for code and data only. The scale is defined in `src/app/globals.css` as Tailwind utilities:
+**Type.** Archivo for text. The display voice is Martian Mono, heavy and in caps, via the `.poster` class (the name, project names, big headings) and `text-display`. JetBrains Mono is for code and data. The scale is defined in `src/app/globals.css` as Tailwind utilities:
 
 | Class          | Size  | Use                         |
 | -------------- | ----- | --------------------------- |
@@ -166,7 +166,7 @@ Per-project GitHub and demo links live in each project's `links` object. Set a l
 | `text-heading` | 40px  | sub-headings                |
 | `text-display` | fluid | project page titles (condensed) |
 
-**Project chapters.** On the home page each project is a full-screen chapter in its own colors (set per slug in `CHAPTER` in `src/components/Work.tsx`). `ChapterColors` fades the background between them as you scroll, and the sticky header takes on the colors of the chapter under it. The index above the chapters shows each project's image next to the pointer on hover (`ProjectIndex`).
+**Project chapters.** On the home page each project is a full-screen chapter in its own colors (set per slug in `CHAPTER` in `src/components/Work.tsx`). `ChapterColors` fades the background between them as you scroll, and the sticky header takes on the colors of the chapter under it. Behind each chapter is a React Bits `Grainient` in that chapter's colors (`grain` in `CHAPTER`), and behind the hero a React Bits `Threads` in the page ink (`src/components/reactbits/`, vendored as-is). The index above the chapters shows each project's image next to the pointer on hover (`ProjectIndex`).
 
 **Interactions.** All are dependency-free, and all turn off under `prefers-reduced-motion`.
 

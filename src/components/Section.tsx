@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 
 /**
  * Section with a heading on a hairline, content below. Home sections use the
- * big condensed heading at the wide measure; `compact` (project pages) keeps
+ * big poster heading at the wide measure; `compact` (project pages) keeps
  * a smaller heading at the reading measure.
  */
 export function Section({
@@ -36,7 +36,7 @@ export function Section({
           <h2
             id={headingId}
             className={
-              compact ? "text-title font-semibold" : "condensed text-[clamp(2.5rem,6vw,4.5rem)] leading-none"
+              compact ? "text-title font-semibold" : "poster text-[clamp(2rem,5vw,3.75rem)] leading-none"
             }
           >
             {label}

@@ -67,7 +67,7 @@ export function ProjectIndex({ items }: { items: IndexItem[] }) {
               onPointerMove={move}
             >
               <span className="min-w-0">
-                <span className="index-name condensed block text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.88]">
+                <span className="index-name poster block text-[clamp(1.875rem,5.5vw,4.75rem)] leading-[0.95]">
                   {item.name}
                 </span>
                 <span className="mt-1 block text-small text-subtle md:hidden">{item.category}</span>
