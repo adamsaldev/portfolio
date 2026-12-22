@@ -352,7 +352,7 @@ export const projects: Project[] = [
     },
     media: {
       hero: {
-        src: "/projects/miso/thumb.jpg",
+        src: "/projects/miso/card.jpg",
         label: "Miso — Hero",
         alt: "The Miso orb next to a chat pill reading \"Name this project Apollo and save it\", with a dotted path from the orb to a highlighted Save button in a window where the name Apollo has been typed",
         frame: "wide",
