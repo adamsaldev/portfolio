@@ -316,7 +316,7 @@ export const projects: Project[] = [
     number: "01",
     name: "Miso",
     category: "macOS AI Companion",
-    role: null,
+    role: "Founder / Developer",
     year: "2026",
     description:
       "A little orb that lives on your Mac, sees what you're working on, and can point, draw, and use your apps for you.",
@@ -387,7 +387,7 @@ export const projects: Project[] = [
     number: "02",
     name: "Daisroom",
     category: "Model UN Chairing App",
-    role: null,
+    role: "Founder / Developer",
     year: "2026",
     description:
       "A doc, a timer, and a sheet for chairing a Model UN committee, all in one tab.",
@@ -455,7 +455,7 @@ export const projects: Project[] = [
     number: "03",
     name: "Varsity",
     category: "Real-Time College Sports Platform",
-    role: "Creator / Software Engineer",
+    role: "Founder / Developer",
     year: "2025 — Present",
     description:
       "Live college scores, stats, and play-by-play, all in one app.",
@@ -578,7 +578,7 @@ export const projects: Project[] = [
     number: "04",
     name: "Lane Detection Automation",
     category: "Computer Vision / Robotics",
-    role: null,
+    role: "Developer",
     year: "2024",
     description:
       "A robot that spots lane lines and figures out which way the road turns.",
@@ -800,7 +800,7 @@ export const projects: Project[] = [
     number: "05",
     name: "Distributed Binary Data Sorter",
     category: "Distributed Computing / Data Processing",
-    role: null,
+    role: "Developer",
     year: "2026",
     description:
       "Sorts huge lists of numbers across multiple machines, all in binary.",
