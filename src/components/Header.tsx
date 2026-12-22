@@ -3,6 +3,7 @@ import { navigation, personal, socials } from "@/data/portfolio";
 import { PaletteButton } from "@/components/CommandPalette";
 import { Container } from "@/components/Container";
 import { MobileNav, type NavItem } from "@/components/MobileNav";
+import { linkIcon } from "@/components/Icons";
 import { TextLink } from "@/components/TextLink";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { resumeLink } from "@/lib/links";
@@ -45,6 +46,7 @@ export function Header() {
                       link={{ label: item.label, href: item.href, external: true }}
                       arrow={false}
                       quiet
+                      icon={linkIcon({ label: item.label, href: item.href })}
                       className="transition-colors hover:text-fg"
                     />
                   ) : (

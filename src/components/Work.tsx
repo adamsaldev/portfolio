@@ -8,6 +8,8 @@ import { Container } from "@/components/Container";
 import { ProjectIndex, type IndexItem } from "@/components/ProjectIndex";
 import { ProjectMedia, mediaVisible } from "@/components/ProjectMedia";
 import { StatusLabel } from "@/components/ProjectParts";
+import { GitHubMark } from "@/components/GitHubMark";
+import { SiteIcon } from "@/components/Icons";
 import { isDraft, isPending, isVideo, publicFileExists, visibleProjects } from "@/lib/site";
 
 /**
@@ -113,6 +115,7 @@ function Chapter({ project }: { project: Project }) {
               </Link>
               {demo ? (
                 <a href={demo} target="_blank" rel="noopener noreferrer" className="pill pill-line">
+                  <SiteIcon url={demo} className="size-4" />
                   {hostname(demo)}
                   <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.75} />
                   <span className="sr-only"> (opens in a new tab)</span>
@@ -120,6 +123,7 @@ function Chapter({ project }: { project: Project }) {
               ) : null}
               {github ? (
                 <a href={github} target="_blank" rel="noopener noreferrer" className="pill pill-line">
+                  <GitHubMark className="size-4" />
                   Code on GitHub
                   <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.75} />
                   <span className="sr-only"> (opens in a new tab)</span>

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
+import { publicFileExists } from "@/lib/site";
 import type { LinkItem } from "@/data/portfolio";
 import { GitHubMark } from "@/components/GitHubMark";
 
@@ -49,11 +51,29 @@ export function FileIcon({ className = "size-3.5" }: { className?: string }) {
   );
 }
 
+/**
+ * A site's own favicon, for a link that goes there: /public/logos/<name>.svg
+ * or .png, where <name> is the hostname without "www." and the TLD
+ * (daisroom.com → daisroom). Nothing if there's no such file.
+ */
+export function SiteIcon({ url, className = "size-3.5" }: { url: string; className?: string }) {
+  let name: string;
+  try {
+    name = new URL(url).hostname.replace(/^www\./, "").split(".")[0];
+  } catch {
+    return null;
+  }
+  const src = [`/logos/${name}.svg`, `/logos/${name}.png`].find((p) => publicFileExists(p));
+  if (!src) return null;
+  return <Image src={src} alt="" width={32} height={32} unoptimized className={`shrink-0 rounded-[22%] ${className}`} />;
+}
+
 /** The icon for a profile link, by where it goes. */
 export function linkIcon(link: LinkItem, className?: string): ReactNode {
   if (link.href.startsWith("mailto:")) return <MailIcon className={className} />;
   if (link.href.includes("github.com")) return <GitHubMark className={className} />;
   if (link.href.includes("linkedin.com")) return <LinkedInMark className={className} />;
   if (link.label === "Resume") return <FileIcon className={className} />;
+  if (/^https?:/.test(link.href)) return <SiteIcon url={link.href} className={className} />;
   return null;
 }

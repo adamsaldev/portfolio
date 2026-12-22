@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Project } from "@/data/portfolio";
 import { GitHubMark } from "@/components/GitHubMark";
+import { SiteIcon } from "@/components/Icons";
 import { TextLink } from "@/components/TextLink";
 import { Todo } from "@/components/Todo";
 import { isDraft, isPending } from "@/lib/site";
@@ -77,7 +78,7 @@ export function OutboundLinks({ project }: { project: Project }) {
         <li key={l.label}>
           <TextLink
             link={{ ...l, external: true }}
-            icon={l.label === "GitHub" ? <GitHubMark /> : undefined}
+            icon={l.label === "GitHub" ? <GitHubMark /> : <SiteIcon url={l.href} />}
           />
         </li>
       ))}
