@@ -352,9 +352,9 @@ export const projects: Project[] = [
     },
     media: {
       hero: {
-        src: "/projects/miso/card.jpg",
+        src: "/projects/miso/desktop.jpg",
         label: "Miso — Hero",
-        alt: "The Miso orb next to a chat pill reading \"Name this project Apollo and save it\", with a dotted path from the orb to a highlighted Save button in a window where the name Apollo has been typed",
+        alt: "The Miso orb beside its black chat pill reading \"Need a hand in Claude?\" on a Mac desktop with a purple mountain-and-beach wallpaper",
         frame: "wide",
       },
     },
@@ -625,9 +625,9 @@ export const projects: Project[] = [
     ],
     media: {
       hero: {
-        src: "/projects/autonomous-vision/thumb.jpg",
+        src: "/projects/autonomous-vision/poster.jpg",
         label: "Lane Detection Automation — Hero",
-        alt: "Three steps of the pipeline: a tunnel camera frame with the warp region and detected lane lines, the bird's-eye view with both lanes in cyan and the lane center in red, and the turn call, Straight",
+        alt: "Poster reading \"Reads the road.\" over a dashcam view of a highway at sunset with the detected lane lines in cyan, the lane center in red, and the turn call Straight",
         frame: "wide",
       },
       gallery: [
