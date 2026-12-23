@@ -623,9 +623,9 @@ export const projects: Project[] = [
     },
     media: {
       hero: {
-        src: "/projects/miso/greeting-v3.jpg",
+        src: "/projects/miso/greeting-v4.jpg",
         label: "Miso — Hero",
-        alt: "The Miso orb, wide-eyed, beside its black chat pill reading \"Evening, Adam. What's up?\" over a blurred purple wallpaper, with the Miso app icon and wordmark in the top left corner",
+        alt: "The Miso orb, smiling, beside its black chat pill reading \"Evening, Adam. What's up?\" over a blurred purple wallpaper, with the Miso app icon and wordmark in the top left corner",
         frame: "wide",
       },
     },
