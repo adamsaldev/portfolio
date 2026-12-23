@@ -49,21 +49,31 @@ export function toggleTheme(origin?: { x: number; y: number }) {
   setTheme(resolvedTheme() === "dark" ? "light" : "dark", origin);
 }
 
+/**
+ * Two-way light / dark switch. The thumb's position comes from CSS (the
+ * data-theme attribute or the system setting), so it's right on first paint.
+ */
 export function ThemeToggle() {
+  const pick = (theme: Theme) => (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (resolvedTheme() === theme) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setTheme(theme, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  };
+  const btn =
+    "relative z-10 inline-flex size-8 items-center justify-center rounded-full transition-colors duration-200";
   return (
-    <button
-      type="button"
-      aria-label="Toggle light and dark theme"
-      title="Toggle theme"
-      onClick={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-      }}
-      className="inline-flex size-8 items-center justify-center rounded-md text-muted transition-colors duration-200 hover:bg-panel hover:text-fg"
+    <div
+      role="group"
+      aria-label="Color theme"
+      className="theme-switch relative flex items-center rounded-full border border-line bg-bg-raised p-[3px]"
     >
-      {/* Both icons render; CSS shows the right one, so there's no hydration flash. */}
-      <Sun aria-hidden className="theme-icon-dark size-4" strokeWidth={1.75} />
-      <Moon aria-hidden className="theme-icon-light size-4" strokeWidth={1.75} />
-    </button>
+      <span aria-hidden className="theme-thumb absolute top-[3px] left-[3px] size-8 rounded-full bg-fg" />
+      <button type="button" aria-label="Light theme" title="Light" onClick={pick("light")} className={`theme-light ${btn}`}>
+        <Sun aria-hidden className="size-[15px]" strokeWidth={1.75} />
+      </button>
+      <button type="button" aria-label="Dark theme" title="Dark" onClick={pick("dark")} className={`theme-dark ${btn}`}>
+        <Moon aria-hidden className="size-[15px]" strokeWidth={1.75} />
+      </button>
+    </div>
   );
 }

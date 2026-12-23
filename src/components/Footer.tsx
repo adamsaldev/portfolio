@@ -1,3 +1,4 @@
+import { ArrowUp } from "lucide-react";
 import { personal } from "@/data/portfolio";
 import { AsciiField } from "@/components/AsciiField";
 import { Container } from "@/components/Container";
@@ -12,15 +13,20 @@ export function Footer() {
       >
         <AsciiField className="block size-full" />
       </div>
-      <div className="bg-bg pb-10">
+      <div className="bg-bg">
         <Container wide>
-          <div className="flex flex-col gap-3 border-t border-line pt-5 text-small text-subtle sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center justify-between gap-4 border-t border-line py-4 text-small text-subtle">
             <p>© {personal.name}</p>
-            <p className="hidden sm:block">
-              Press <span className="kbd">⌘K</span> to navigate
-            </p>
-            <a href="#top" className="link-quiet self-start sm:self-auto">
+            <a
+              href="#top"
+              className="group -mr-2 inline-flex h-10 items-center gap-1.5 px-2 transition-colors duration-200 hover:text-fg"
+            >
               Back to top
+              <ArrowUp
+                aria-hidden
+                className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5"
+                strokeWidth={2}
+              />
             </a>
           </div>
         </Container>

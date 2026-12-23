@@ -140,12 +140,6 @@ p {
   border-radius: 3px;
 }
 
-/* The palette input is focused the whole time the dialog is open; the
-   caret and the dialog itself are the focus indicator. */
-.palette-input:focus,
-.palette-input:focus-visible {
-  outline: none;
-}
 
 /* ---------------------------------------------------------------------------
    Components
@@ -214,18 +208,6 @@ p {
     transform: translate(2px, -2px);
   }
 
-  .kbd {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1;
-    color: var(--subtle);
-    border: 1px solid var(--line-strong);
-    border-bottom-width: 2px;
-    border-radius: 4px;
-    padding: 0.2rem 0.35rem;
-    background: var(--bg-raised);
-  }
-
   /* Cursor-following light on project media. --mx/--my set by ClientEffects. */
   .spotlight {
     --mx: 50%;
@@ -292,21 +274,44 @@ html.js .polaroid-card:not(.is-in) {
 }
 
 /* Theme toggle icon: show the icon for the theme you'd switch TO. */
-.theme-icon-dark {
-  display: none;
+/* Theme switch: thumb under the active icon, which turns bg-colored. */
+.theme-thumb {
+  transition: transform 380ms var(--ease);
 }
-:root[data-theme="dark"] .theme-icon-dark {
-  display: block;
+.theme-switch button {
+  color: var(--subtle);
 }
-:root[data-theme="dark"] .theme-icon-light {
-  display: none;
+.theme-switch button:hover {
+  color: var(--fg);
+}
+.theme-switch .theme-light,
+.theme-switch .theme-light:hover {
+  color: var(--bg);
+}
+:root[data-theme="dark"] .theme-thumb {
+  transform: translateX(2rem);
+}
+:root[data-theme="dark"] .theme-switch .theme-dark {
+  color: var(--bg);
+}
+:root[data-theme="dark"] .theme-switch .theme-light {
+  color: var(--subtle);
+}
+:root[data-theme="dark"] .theme-switch .theme-light:hover {
+  color: var(--fg);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-icon-dark {
-    display: block;
+  :root:not([data-theme="light"]) .theme-thumb {
+    transform: translateX(2rem);
   }
-  :root:not([data-theme="light"]) .theme-icon-light {
-    display: none;
+  :root:not([data-theme="light"]) .theme-switch .theme-dark {
+    color: var(--bg);
+  }
+  :root:not([data-theme="light"]) .theme-switch .theme-light {
+    color: var(--subtle);
+  }
+  :root:not([data-theme="light"]) .theme-switch .theme-light:hover {
+    color: var(--fg);
   }
 }
 
@@ -425,25 +430,6 @@ html[data-scrolled] .site-header {
   background-color: color-mix(in srgb, var(--bg) 70%, transparent);
   border-color: var(--line);
   backdrop-filter: saturate(1.5) blur(16px);
-}
-
-/* Command palette entrance. */
-@keyframes palette-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.985);
-  }
-}
-@keyframes overlay-in {
-  from {
-    opacity: 0;
-  }
-}
-.palette-in {
-  animation: palette-in 220ms var(--ease) both;
-}
-.overlay-in {
-  animation: overlay-in 200ms ease both;
 }
 
 /* ---------------------------------------------------------------------------

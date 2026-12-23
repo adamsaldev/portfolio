@@ -170,7 +170,7 @@ export function Hero() {
             </Fact>
 
             {jobs.length > 0 ? (
-              <Fact label="Previously" d={4}>
+              <Fact label="Also" d={4}>
                 <ul id="experience" className="space-y-3">
                   {jobs.map((job, i) => (
                     <li key={`${job.organization}-${i}`} className={job.placeholder ? "opacity-60" : ""}>

@@ -2,11 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, JetBrains_Mono } from "next/font/google";
 import { personal, seo } from "@/data/portfolio";
 import { ClientEffects } from "@/components/ClientEffects";
-import { CommandPalette } from "@/components/CommandPalette";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { InlineScript } from "@/components/InlineScript";
-import { paletteItems } from "@/lib/palette";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -69,7 +67,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <ClientEffects />
-        <CommandPalette items={paletteItems()} />
       </body>
     </html>
   );
