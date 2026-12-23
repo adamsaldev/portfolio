@@ -383,7 +383,7 @@ export const projects: Project[] = [
     },
     media: {
       hero: {
-        src: "/projects/daisroom/hero-v3.jpg",
+        src: "/projects/daisroom/hero-v4.jpg",
         label: "Daisroom — Hero",
         alt: "The white Daisroom logo on royal blue, above the chair’s doc with a roll call and the projector screen the room sees, its timer running",
         frame: "wide",
