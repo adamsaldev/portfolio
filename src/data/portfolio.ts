@@ -623,9 +623,9 @@ export const projects: Project[] = [
     },
     media: {
       hero: {
-        src: "/projects/miso/greeting-v2.jpg",
+        src: "/projects/miso/greeting-v3.jpg",
         label: "Miso — Hero",
-        alt: "The Miso orb beside its black chat pill reading \"Evening, Adam. What's up?\" over a blurred purple wallpaper, with the Miso app icon and wordmark in the top left corner",
+        alt: "The Miso orb, wide-eyed, beside its black chat pill reading \"Evening, Adam. What's up?\" over a blurred purple wallpaper, with the Miso app icon and wordmark in the top left corner",
         frame: "wide",
       },
     },
@@ -642,7 +642,7 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/point-settings-v2.jpg",
+                "src": "/projects/miso/article/point-settings-v3.jpg",
                 "width": 2880,
                 "height": 1800,
                 "alt": "Miso pointing at the Dark appearance option in macOS System Settings, with a red ring, a Click Dark label and its reply in the pill",
@@ -658,14 +658,14 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/point-web-v2.jpg",
+                "src": "/projects/miso/article/point-web-v3.jpg",
                 "width": 2160,
                 "height": 1536,
                 "alt": "Miso circling the Sign up button at the bottom of a web form in Chrome, with its explanation in the pill",
                 "caption": "Circling Sign up on a web form in Chrome."
               },
               {
-                "src": "/projects/miso/article/point-app-v2.jpg",
+                "src": "/projects/miso/article/point-app-v3.jpg",
                 "width": 2160,
                 "height": 1536,
                 "alt": "Miso ringing the Export Report button in the MisoBench test app's toolbar",
@@ -683,10 +683,10 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/3d-v2.jpg",
+                "src": "/projects/miso/article/3d-v3.jpg",
                 "width": 1872,
                 "height": 1603,
-                "alt": "Miso's 3D viewer window showing a labeled water molecule: a red oxygen atom, two white hydrogens and blue lone pairs",
+                "alt": "Miso's 3D viewer window showing a labeled water molecule: a red oxygen atom, two white hydrogens and blue lone pairs, with a pink Miso looking up at it from the corner",
                 "caption": "A water molecule Miso modeled in 3D. Drag to turn, click a part to read about it."
               }
             ]
@@ -700,7 +700,7 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/diagram-v2.jpg",
+                "src": "/projects/miso/article/diagram-v3.jpg",
                 "width": 3027,
                 "height": 1628,
                 "alt": "Miso's diagram window showing all four strokes of an engine cycle on the last step, beside the pill explaining them",
@@ -718,7 +718,7 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/organize-v2.jpg",
+                "src": "/projects/miso/article/organize-v3.jpg",
                 "width": 1860,
                 "height": 1560,
                 "alt": "Miso's pill reporting that it sorted nine files into Images, PDFs and Text and Data folders, each with an Open button, plus an Undo button",
@@ -735,7 +735,7 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/honest-v2.jpg",
+                "src": "/projects/miso/article/honest-v3.jpg",
                 "width": 2592,
                 "height": 1920,
                 "alt": "Miso's pill over the MisoBench test app, listing five completed steps and saying it can't confirm the PDF conversion and that one click missed",
