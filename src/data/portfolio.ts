@@ -158,9 +158,40 @@ export interface CaseStudySection {
   todo?: string[];
 }
 
+/** A real screenshot or screen recording inside an article chapter. */
+export interface ArticleFigure {
+  src: string;
+  alt: string;
+  caption: string;
+  /** Intrinsic pixel size, so the frame keeps the capture's shape. */
+  width: number;
+  height: number;
+  /** For videos. */
+  poster?: string;
+}
+
+export interface ArticleChapter {
+  /** Small label above the heading. */
+  kicker: string;
+  heading: string;
+  /** Paragraphs. `**bold**` and `[label](https://…)` render inline. */
+  body: string[];
+  figures?: ArticleFigure[];
+  /** "side" puts a single figure beside the text instead of below it. */
+  layout?: "stack" | "side";
+  quote?: string;
+}
+
+/** The case study told as a feature article. Replaces the overview when present. */
+export interface Article {
+  lede: string;
+  chapters: ArticleChapter[];
+}
+
 /** Every section except the overview is optional; omitted ones don't render. */
 export interface CaseStudy {
   overview: CaseStudySection;
+  article?: Article;
   problem?: CaseStudySection;
   architecture?: CaseStudySection & {
     sources: string[];
@@ -359,6 +390,179 @@ export const projects: Project[] = [
       },
     },
     caseStudy: {
+      article: {
+        "lede": "Chairing a Model UN committee is like running a small parliament from a laptop. You track who's here, who's speaking, which motions are on the floor and whether a vote just passed, all at once, usually on bad conference Wi-Fi. Daisroom puts all of it in one tab. It's finished, it's live at [daisroom.com](https://daisroom.com), and everything below is a real capture from the app.",
+        "chapters": [
+          {
+            "kicker": "Shorthand",
+            "heading": "Type like a chair, not like a form",
+            "body": [
+              "Chairs write fast and in code. In Daisroom you type the motion the way you'd scribble it on a notepad. **mod 10/1 France climate finance** becomes a moderated caucus proposed by France, 10 minutes total, 1 minute per speaker, on climate finance. A preview of how it was read shows under the line before you press Return.",
+              "The parser takes what chairs actually say: \"unmod 15 min uk\", \"Brazil moderated 12 1:30 on debt\", times like \"1:30\", \"90s\" or \"45 sec\". Points work the same way. Type **po Frnace speaker went over time** and it's logged as a point of order from France, with the typo fixed."
+            ],
+            "figures": [
+              {
+                "src": "/projects/daisroom/article/shorthand.mp4",
+                "width": 1440,
+                "height": 900,
+                "alt": "Screen recording of Daisroom: typing a motion and a point of order in shorthand, each previewed and then added to its table",
+                "caption": "A real recording from the sample committee: a motion and a point typed in shorthand, read live, then added with Return.",
+                "poster": "/projects/daisroom/article/shorthand-poster.jpg"
+              }
+            ]
+          },
+          {
+            "kicker": "Motions",
+            "heading": "The floor sorts itself",
+            "body": [
+              "Once motions are in, **Order for voting** puts them in the order the rules say to vote on them, most disruptive first: longer caucuses before shorter ones, unmoderated before moderated. The chair stops doing that math in their head while twenty delegates wait.",
+              "Every row keeps its proposer, topic, total and per-speaker time, and records whether it passed or failed, so the doc turns into a record of the session as it happens."
+            ],
+            "figures": [
+              {
+                "src": "/projects/daisroom/article/motion-parse.jpg",
+                "width": 1520,
+                "height": 840,
+                "alt": "Daisroom motions table with a new motion typed as shorthand and its parsed preview underneath",
+                "caption": "Before Return: the shorthand line and how Daisroom read it."
+              },
+              {
+                "src": "/projects/daisroom/article/motion-sorted.jpg",
+                "width": 1520,
+                "height": 840,
+                "alt": "Daisroom motions table after adding the motion and ordering the floor for voting",
+                "caption": "After: France's motion is on the floor, and the list is in voting order."
+              }
+            ]
+          },
+          {
+            "kicker": "Countries",
+            "heading": "Autocomplete that knows every country, and your typos",
+            "body": [
+              "Every name in Daisroom is matched against a list of countries and their common aliases: exact names first, then prefixes, word prefixes and close spellings. \"Frnace\" lands on France. \"uk\" lands on the United Kingdom.",
+              "Running prose gets a stricter matcher, so \"us\" and \"turkey\" stay ordinary words unless you clearly mean the delegation. A matched country turns into a flag chip inline, and that's the quiet trick behind the rest of the app: once a name is a chip, Daisroom knows exactly who you meant and can count it."
+            ],
+            "figures": [
+              {
+                "src": "/projects/daisroom/article/point-parse.jpg",
+                "width": 1520,
+                "height": 610,
+                "alt": "Daisroom points log with a shorthand point being typed, read as a point of order from France despite the misspelling",
+                "caption": "\"Frnace\" read as France, before the point is even logged."
+              }
+            ]
+          },
+          {
+            "kicker": "The sheet",
+            "heading": "The backroom sheet fills itself in",
+            "body": [
+              "Chairs keep a running sheet on every delegate to decide awards: speeches given, motions raised, points made, how they're voting. Normally that means typing everything twice. Daisroom reads it from the doc instead. Check off a speaker and their speech count goes up. Propose a motion and it's tallied to that delegation.",
+              "The chair only adds what software can't know, like blocs and notes. Thirty delegations, counted live, with nothing to reconcile at the end of the day."
+            ],
+            "quote": "What the sheet can learn from the doc without the chair typing it twice.",
+            "figures": [
+              {
+                "src": "/projects/daisroom/article/sheet.jpg",
+                "width": 2880,
+                "height": 1800,
+                "alt": "Daisroom Backroom sheet listing every delegation with attendance, bloc, speeches, motions, points and notes",
+                "caption": "The Backroom sheet. Speeches, motions and points are counted from the doc. Blocs and notes are the chair's."
+              }
+            ]
+          },
+          {
+            "kicker": "Procedure",
+            "heading": "Roll call and votes that do the math",
+            "body": [
+              "Roll call is three taps per delegation: present, present and voting, or absent. As you go, Daisroom works out quorum, a simple majority and two-thirds, and a little hemicycle fills in seat by seat, like the chamber itself.",
+              "Votes count for, against and abstain and say plainly whether the motion passes, counting only the delegations that voted. Working papers track sponsors and signatories against the committee's thresholds and tell you how many more each one needs."
+            ],
+            "figures": [
+              {
+                "src": "/projects/daisroom/article/rollcall.jpg",
+                "width": 2080,
+                "height": 1040,
+                "alt": "Daisroom roll call block showing a hemicycle chart, 28 present and 6 voting, quorum confirmed, majority thresholds, and each delegation marked P, PV or A",
+                "caption": "Roll call with quorum, simple majority and two-thirds worked out as delegations are marked."
+              }
+            ]
+          },
+          {
+            "kicker": "Slash menu",
+            "heading": "Everything is one slash away",
+            "layout": "side",
+            "body": [
+              "Every block lives behind a slash, grouped in the order a session actually runs: open the session, roll call, speakers, points, motions, voting, papers. Each one has the short alias chairs already use, like /rc for roll call or /sl for a speakers' list.",
+              "It means a first-time chair can find everything by reading down the menu, and a veteran never lifts their hands off the keyboard."
+            ],
+            "figures": [
+              {
+                "src": "/projects/daisroom/article/slash.jpg",
+                "width": 1540,
+                "height": 1390,
+                "alt": "Daisroom slash menu grouped into Session, Speakers, Motions, Voting and Papers, below working papers with sponsor and signatory counts",
+                "caption": "The slash menu, below working papers that track how many sponsors and signatories each still needs."
+              }
+            ]
+          },
+          {
+            "kicker": "Timer & projector",
+            "heading": "A timer for the dais, and a screen for the room",
+            "body": [
+              "The timer is built to be run without looking: Space starts and pauses, N moves to the next speaker, arrow keys add or take away 30 seconds, and it can warn you at 10 seconds. It shows whose turn it is, flag and all.",
+              "The projector view opens in its own window for the screen at the front of the room. It shows the speaker, the clock and who's next on the list, and follows the doc live as the chair works."
+            ],
+            "figures": [
+              {
+                "src": "/projects/daisroom/article/timer.jpg",
+                "width": 2880,
+                "height": 1800,
+                "alt": "Daisroom timer tab showing the United Kingdom's turn with 1:30 on the clock, preset times and keyboard shortcuts",
+                "caption": "The timer, with the keyboard shortcuts along the bottom."
+              },
+              {
+                "src": "/projects/daisroom/article/projector.jpg",
+                "width": 2880,
+                "height": 1800,
+                "alt": "Daisroom projector view with the United Kingdom, a large 1:30 clock and the next speakers on the General Speakers' List",
+                "caption": "The projector window the room sees."
+              }
+            ]
+          },
+          {
+            "kicker": "Organization",
+            "heading": "Templates, conferences and a home for everything",
+            "body": [
+              "New committees start from a template that sets the right delegations, sheet columns and opening blocks: a General Assembly, a Security Council with the five permanent members' veto, a crisis committee that uses characters and a directives log instead of countries, or a beginner committee with the procedure written out step by step.",
+              "Committees are grouped under a personal space or under each conference you chair. There's a Delegates tab for the roster, a sample committee and an interactive tutorial for new chairs, and a Recently deleted folder so nothing is ever lost to a misclick."
+            ],
+            "figures": [
+              {
+                "src": "/projects/daisroom/article/templates.jpg",
+                "width": 1440,
+                "height": 1044,
+                "alt": "Daisroom Start from a template dialog with General Assembly, Security Council, Crisis committee and Beginner committee",
+                "caption": "Starting a committee from a template."
+              },
+              {
+                "src": "/projects/daisroom/article/delegates.jpg",
+                "width": 2880,
+                "height": 1800,
+                "alt": "Daisroom Delegates tab listing each delegation with attendance, speeches, motions and papers",
+                "caption": "The Delegates tab."
+              }
+            ]
+          },
+          {
+            "kicker": "Architecture",
+            "heading": "Offline first, synced when it can be",
+            "body": [
+              "Conference Wi-Fi fails at the worst moment, so Daisroom never waits on the network. Everything is saved on the device first, works with no account, and installs like an app through a service worker. If a rendering bug ever crashes the page, the error screen still offers a backup download, so a chair can't be locked out of their own session.",
+              "Sign in with Google and committees sync across devices. Each committee is a Yjs document, and each device keeps two copies: what it shows, and exactly what the server has acknowledged. Whatever is in the first but not the second still has to be sent, so there's **no queue to lose**. Edits made offline, in a tab that closed or before a reload simply go out the next time the committee opens. Changes travel through Convex in 60 ms batches, so a burst of typing goes as one message, and co-chairs editing together see each other's cursors live."
+            ]
+          }
+        ]
+      },
       overview: {
         body: [
           "Daisroom is a web app for chairing a Model UN committee. It puts everything a chair runs during session in one tab: a doc with speakers' lists, motions, roll call, and votes, a timer, the delegate list, and a sheet that counts each delegate's speeches and motions from the doc. It's live at [daisroom.com](https://daisroom.com).",
@@ -369,10 +573,7 @@ export const projects: Project[] = [
         sources: ["Chair's browser", "Convex (when signed in)"],
         pipeline: ["Local store", "Doc, timer + sheet", "Sync + live presence", "Projector view"],
         caption: null,
-        body: [
-          "Everything is saved on the device first, so it works with no account and no connection. A service worker makes it installable and usable offline, tabs stay in sync with each other, and a crash screen always offers a backup download so a rendering bug can never lock a chair out of their data.",
-          "Signing in with Google is optional. When you do, committees sync across devices through Convex, and you can share a link to co-edit live, with each person's cursor showing in the doc.",
-        ],
+        body: [],
       },
     },
   },
@@ -429,6 +630,138 @@ export const projects: Project[] = [
       },
     },
     caseStudy: {
+      article: {
+        "lede": "Miso is a small orb that lives on your Mac. Ask it something and it doesn't just answer in a chat window. It looks at what's on your screen, flies over to the right button, circles it, and clicks it for you if you want. It builds 3D models and diagrams to explain things, and it asks before doing anything it can't take back. Every screenshot here is from Miso's own test runs on my Mac.",
+        "chapters": [
+          {
+            "kicker": "Pointing",
+            "heading": "It shows you where things are",
+            "body": [
+              "Ask \"how do I turn on dark mode?\" and Miso doesn't describe the menu. It reads System Settings through macOS Accessibility, opens the right page, moves beside the Dark option, draws a ring around it and labels it **Click Dark**.",
+              "It can draw rings, labels, arrows, underlines and highlights on top of any app, and it works the other way too: press ⌃⌘P and draw on your screen to show Miso what you mean."
+            ],
+            "figures": [
+              {
+                "src": "/projects/miso/article/point-settings.jpg",
+                "width": 2070,
+                "height": 1268,
+                "alt": "Miso pointing at the Dark appearance option in macOS System Settings, with a red ring, a Click Dark label and its reply in the pill",
+                "caption": "Asked where dark mode is, Miso rings the Dark option in System Settings and explains in the pill."
+              }
+            ]
+          },
+          {
+            "kicker": "Any app",
+            "heading": "In the browser, or in an app it's never seen",
+            "body": [
+              "Pointing works anywhere Miso can see. On a web form it finds the Sign up button at the bottom and circles it. In a test app built only for evaluating it, it finds Export Report in the toolbar by its label. When an app doesn't expose Accessibility data, Miso falls back to a single screenshot and coordinates."
+            ],
+            "figures": [
+              {
+                "src": "/projects/miso/article/point-web.jpg",
+                "width": 1732,
+                "height": 1144,
+                "alt": "Miso circling the Sign up button at the bottom of a web form in Chrome, with its explanation in the pill",
+                "caption": "Circling Sign up on a web form in Chrome."
+              },
+              {
+                "src": "/projects/miso/article/point-app.jpg",
+                "width": 1632,
+                "height": 810,
+                "alt": "Miso ringing the Export Report button in the MisoBench test app's toolbar",
+                "caption": "Ringing Export Report in MisoBench, the test app."
+              }
+            ]
+          },
+          {
+            "kicker": "3D models",
+            "heading": "It builds a 3D model to explain something",
+            "layout": "side",
+            "body": [
+              "Some things are easier to see than to read. Ask about a water molecule and Miso writes the 3D scene itself, as three.js code, and opens it in its own window: atoms, bonds and lone pairs, labeled, ready to drag around and click.",
+              "Before the window opens, Miso builds the scene where no one can see it and checks it from four angles with the labels drawn on, catching anything broken in its own code. The page it runs in can't reach the network or read anything outside itself."
+            ],
+            "figures": [
+              {
+                "src": "/projects/miso/article/3d.jpg",
+                "width": 1532,
+                "height": 1280,
+                "alt": "Miso's 3D viewer window showing a labeled water molecule: a red oxygen atom, two white hydrogens and blue lone pairs",
+                "caption": "A water molecule Miso modeled in 3D. Drag to turn, click a part to read about it."
+              }
+            ]
+          },
+          {
+            "kicker": "Diagrams",
+            "heading": "And diagrams you can step through",
+            "body": [
+              "For processes, Miso draws a diagram instead: here, a four-stroke engine, one stroke per step. Next and Back walk through intake, compression, power and exhaust, and clicking any part explains it or lets you ask Miso about it.",
+              "Notice the reply. Miso explains what it changed to keep the diagram readable, and why. That habit of saying what it actually did shows up everywhere."
+            ],
+            "figures": [
+              {
+                "src": "/projects/miso/article/diagram.jpg",
+                "width": 2554,
+                "height": 1462,
+                "alt": "Miso's diagram window showing a stepped four-stroke engine cycle, beside the pill explaining the four strokes",
+                "caption": "A stepped diagram of a four-stroke engine, with Miso's explanation in the pill."
+              }
+            ]
+          },
+          {
+            "kicker": "Doing",
+            "heading": "It uses your apps, and tells you the truth about it",
+            "layout": "side",
+            "body": [
+              "Say \"tidy up this folder\" and Miso proposes a plan first, then moves the files once you agree. Each change can be undone, and ⌃⌘Z undoes Miso's whole last task, saying exactly what it could and couldn't put back.",
+              "Here it sorted nine loose files into Images, PDFs and Text and Data, and left an existing folder alone."
+            ],
+            "figures": [
+              {
+                "src": "/projects/miso/article/organize.jpg",
+                "width": 918,
+                "height": 798,
+                "alt": "Miso's pill reporting that it sorted nine files into Images, PDFs and Text and Data folders, each with an Open button, plus an Undo button",
+                "caption": "Nine files sorted by type, each folder one click away, with Undo right there."
+              }
+            ]
+          },
+          {
+            "kicker": "Honesty",
+            "heading": "\"I can't confirm that worked\"",
+            "body": [
+              "Agents love to report success. Miso is built to report what it can verify. Given a five-part task in the test app, it did every step, then said plainly that it couldn't confirm the PDF conversion because nothing changed on screen, and owned up to a click that landed on the wrong window.",
+              "That behavior comes from testing it like a product. Miso runs against a suite of 56 scripted tasks on a real Mac, and every failure gets logged, classed and fixed, from \"read a menu bar it couldn't see\" to \"claimed an empty Shelf.\" False successes are treated as the worst kind of bug."
+            ],
+            "figures": [
+              {
+                "src": "/projects/miso/article/honest.jpg",
+                "width": 1794,
+                "height": 1378,
+                "alt": "Miso's pill over the MisoBench test app, listing five completed steps and saying it can't confirm the PDF conversion and that one click missed",
+                "caption": "After a five-part task: what it did, what it couldn't confirm, and the click that missed."
+              }
+            ]
+          },
+          {
+            "kicker": "Safety",
+            "heading": "One guard between the model and your Mac",
+            "body": [
+              "Every action Miso takes, whether a click, a keystroke or a file move, passes through a single gate, the only route from the model to your desktop. Password fields, password managers and macOS security prompts are refused outright, and no setting or instruction changes that. Anything labeled like Send, Delete, Buy or Publish asks first, as do Return in messaging apps, typing into a terminal and changing System Settings.",
+              "You can always take over. Esc stops it from any app, and so does just clicking, typing or scrolling, because Miso tags its own input events and can tell them apart from yours."
+            ],
+            "quote": "Refused, asks first, or goes ahead. Every action lands in exactly one."
+          },
+          {
+            "kicker": "Under the hood",
+            "heading": "A native Mac app with a living face",
+            "body": [
+              "The orb is a Metal shader. Its eyes, flow and color are driven by Miso's state, so you can tell at a glance whether it's thinking, listening or working. Hold ⌃⌘V to talk, and replies come back out loud.",
+              "Miso reads the front window once per message through Accessibility, takes a screenshot only when a question needs one, and never writes screenshots to disk. The included AI runs through a small Cloudflare Worker that holds the API key and picks the model: a fast one for reading and chat, a stronger one once a screenshot is involved or a task is changing things. Card numbers, ID numbers and secret keys are blanked from window reads before they leave the Mac."
+            ]
+          }
+        ]
+      },
       overview: {
         body: [
           "Miso is a small companion that lives on your Mac as a floating, living orb. You ask it for things in plain language. \"Where do I change this setting?\" and it goes there and points. \"Name this project Apollo and save it\" and it does that. \"Tidy up this folder\" and it proposes a plan, then carries it out when you agree.",
@@ -439,10 +772,7 @@ export const projects: Project[] = [
         sources: ["Your message", "Front window (Accessibility)", "Screenshot, when needed"],
         pipeline: ["Conversation loop", "Model + tools", "Action guard", "Your apps"],
         caption: "How a request turns into actions",
-        body: [
-          "Every tool the model can call (reading the UI, pointing, clicking, typing, moving files) goes through one action guard, the only route from a model's request to the desktop. Password fields, password managers, and macOS security prompts are refused outright. Anything labeled like Send, Delete, Buy, or Publish asks first. Everything else goes ahead, with each step shown in the chat pill.",
-          "The default AI runs through a small Cloudflare Worker that holds the API key and sets the model and daily limits, so the app itself can't override them. You can also plug in your own Anthropic or OpenAI-compatible key, which stays in the Keychain.",
-        ],
+        body: [],
       },
     },
   },
@@ -510,6 +840,34 @@ export const projects: Project[] = [
       ],
     },
     caseStudy: {
+      article: {
+        "lede": "Following a college team means jumping between a dozen sites: one for scores, one for the roster, another for stats, a fourth for news. Varsity is the iOS app I built to put all of it in one place, across thirteen NCAA sports, from football to women's ice hockey.",
+        "chapters": [
+          {
+            "kicker": "The app",
+            "heading": "Your school, every sport, one screen",
+            "body": [
+              "Every school gets a profile in its own colors, with its logo, conference and division up top and a sticky row of sport pills underneath. Each sport opens to upcoming games, recent results, top players, team stats and the full roster.",
+              "Games update live, with box scores, team stats and play-by-play, and one search box finds schools, players and games together, ranked by relevance."
+            ]
+          },
+          {
+            "kicker": "Data",
+            "heading": "Three sources, stitched into one",
+            "body": [
+              "The hard part of sports apps is that no single source has everything. Live scores and schedules come from the NCAA. Advanced football stats come from CollegeFootballData. ESPN fills in venues and broadcasts. None of them agree on how to name a school.",
+              "So Varsity keeps its own school directory in Supabase, with colors, logos, conference and division, and joins every live feed to it. A Supabase Edge Function pulls the NCAA scoreboard every minute and stores snapshots, so the app reads one fast table instead of hammering the API, and falls back to the API directly when a snapshot isn't fresh. Season-long schedule loads are batched to stay inside the NCAA's rate limits."
+            ]
+          },
+          {
+            "kicker": "Details",
+            "heading": "The small things that make it feel native",
+            "body": [
+              "Team logos are SVGs, which iOS doesn't draw well out of the box, so Varsity renders them in an offscreen web view to stay crisp at any size. The school directory is a Swift actor, so every screen can read from one in-memory cache without race conditions. The whole app is SwiftUI with MVVM, and its colors and spacing come from a single set of design tokens."
+            ]
+          }
+        ]
+      },
       overview: {
         body: [
           "Varsity is a college sports app I built. It pulls live scores, play-by-play, stats, rankings, and game analytics from a few different sources and puts it all in one app.",
@@ -518,27 +876,11 @@ export const projects: Project[] = [
           "Who is it for, what platform does it run on, and what state is it in (TestFlight, App Store, personal use)?",
         ],
       },
-      problem: {
-        body: [
-          "College sports data is split up across a bunch of different sources, and they all format things differently. Varsity pulls it all together into one fast app.",
-        ],
-        todo: [
-          "In your own words: what was frustrating about existing apps, and what did you set out to do differently?",
-        ],
-      },
       architecture: {
-        // TODO(PORTFOLIO): Verify this list matches the sources Varsity actually uses.
-        sources: ["NCAA API", "CFBD API", "ESPN Data", "Supabase"],
-        // TODO(PORTFOLIO): Verify the layer names match the real implementation.
-        pipeline: ["Data Layer", "Cache", "View Models", "SwiftUI"],
-        body: [
-          "Each source feeds into a shared data layer, gets cached, and then view models hand it off to the SwiftUI screens.",
-        ],
-        todo: [
-          "How are entities (teams, players, games) matched across sources?",
-          "What lives in Supabase versus what is fetched directly?",
-          "How does refresh work while a game is live?",
-        ],
+        sources: ["NCAA API", "CollegeFootballData", "ESPN", "Supabase school directory"],
+        pipeline: ["Edge Function (every minute)", "Snapshot table", "Actor cache + view models", "SwiftUI"],
+        caption: "How live data reaches the screen",
+        body: [],
       },
       performance: {
         // TODO(PORTFOLIO): Add verified performance metric(s), e.g. measured
@@ -655,6 +997,45 @@ export const projects: Project[] = [
       ],
     },
     caseStudy: {
+      article: {
+        "lede": "Can a robot follow a road using nothing but a camera and some geometry, with no machine learning? That was the question. The answer is a pipeline that finds lane lines in every frame, works out where the middle of the lane is, decides whether the road bends left, right or runs straight. The first version runs on recorded road video. The second runs on a robot's live camera, with a control panel that drives it over HTTP.",
+        "chapters": [
+          {
+            "kicker": "Daytime",
+            "heading": "Reading the road frame by frame",
+            "body": [
+              "Each frame gets warped into a bird's-eye view, filtered for lane colors, run through edge detection, and searched for straight segments with a Hough transform. Segments that point the wrong way or sit in the wrong place are thrown out. What survives becomes two lane lines, a center, and a turn call, all drawn back onto the original video."
+            ],
+            "figures": [
+              {
+                "src": "/projects/autonomous-vision/lane-detection-output.mp4",
+                "width": 960,
+                "height": 600,
+                "alt": "Lane detection output on a daytime road: detected lane lines and the lane center drawn over the video with the turn direction",
+                "caption": "The real output on recorded road video: lanes, center and turn call, drawn live.",
+                "poster": "/projects/autonomous-vision/lane-detection-poster.jpg"
+              }
+            ]
+          },
+          {
+            "kicker": "Night",
+            "heading": "Then the hard version: night and tunnels",
+            "body": [
+              "Night driving breaks the easy assumptions. Headlights wash out the road, and tunnel lights tint everything orange. Tuning the color mask and the line filters so the same pipeline holds up in the dark is most of what made this project interesting. You can see each stage of that pipeline, on a real tunnel frame, further down."
+            ],
+            "figures": [
+              {
+                "src": "/projects/autonomous-vision/night-drive-output.mp4",
+                "width": 960,
+                "height": 600,
+                "alt": "Lane detection output on a night drive, tracking lane lines through darkness and tunnel lighting",
+                "caption": "The same pipeline on a night drive, through a tunnel.",
+                "poster": "/projects/autonomous-vision/night-drive-poster.jpg"
+              }
+            ]
+          }
+        ]
+      },
       overview: {
         body: [
           "This one went through two versions. The first runs on recorded road video — it picks out the lane lines, finds the middle of the lane, guesses if the road is turning left, right, or going straight, and draws all of that back on the video.",
@@ -871,6 +1252,19 @@ export const projects: Project[] = [
       ],
     },
     caseStudy: {
+      article: {
+        "lede": "How do you sort a file of numbers too big to handle comfortably on one machine? Split it up, sort the pieces on other machines at the same time, and merge the results back together. This project builds that from scratch in Python, then makes it faster by never leaving binary.",
+        "chapters": [
+          {
+            "kicker": "How it works",
+            "heading": "Sorting starts before the file is even read",
+            "body": [
+              "One machine, the coordinator, streams the input instead of loading it all at once. Each chunk is packed into 4-byte integers with Python's struct module and sent to worker machines with Dispy the moment it's ready, so the first workers are sorting while the coordinator is still reading.",
+              "As each sorted chunk comes back, a callback adds it to a lock-protected queue, and finished chunks are merged two at a time while the rest are still running. Numbers stay binary through every merge and only become text at the very end. On a local run, a million-number file split into 150 chunks sorted in about 17 seconds."
+            ]
+          }
+        ]
+      },
       overview: {
         body: [
           "One machine (the coordinator) breaks a big file of numbers into chunks and sends them out to worker machines with Dispy. Each worker sorts its chunk, and the coordinator merges finished chunks two at a time while the rest are still running.",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ViewTransition, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CaseStudySection, EvolutionStage, MediaAsset, Project, Repository } from "@/data/portfolio";
+import { Article } from "@/components/Article";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { ComparisonChart } from "@/components/ComparisonChart";
 import { Container } from "@/components/Container";
@@ -290,14 +291,18 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
       </Container>
 
       <div className="mt-6">
-        <Block
-          id="overview"
-          label="Overview"
-          section={cs?.overview}
-          show={features.length > 0}
-        >
-          {features.length > 0 ? <FeatureList items={features} /> : null}
-        </Block>
+        {cs?.article ? (
+          <Article article={cs.article} />
+        ) : (
+          <Block
+            id="overview"
+            label="Overview"
+            section={cs?.overview}
+            show={features.length > 0}
+          >
+            {features.length > 0 ? <FeatureList items={features} /> : null}
+          </Block>
+        )}
 
         {gallery.length > 0 ? (
           <Container>
