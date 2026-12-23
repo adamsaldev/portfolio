@@ -823,18 +823,16 @@ export const projects: Project[] = [
         frame: "wide",
       },
       gallery: [
-        // TODO(PORTFOLIO): Replace Varsity game detail screenshot
         {
-          src: "/projects/varsity/game-detail.png",
+          src: "/projects/varsity/game-detail.jpg",
           label: "Varsity — Game Detail",
-          alt: "Varsity game detail screen", // TODO(PORTFOLIO): describe the real screenshot
+          alt: "Varsity game page for Texas Tech 33, Miami 35 in overtime, with a line score by quarter and side-by-side team stat bars",
           frame: "phone",
         },
-        // TODO(PORTFOLIO): Replace Varsity player detail screenshot
         {
-          src: "/projects/varsity/player-detail.png",
+          src: "/projects/varsity/player-detail.jpg",
           label: "Varsity — Player Detail",
-          alt: "Varsity player detail screen", // TODO(PORTFOLIO): describe the real screenshot
+          alt: "Varsity player page for Miami quarterback Darian Mensah: headshot, a Varsity Rating of 97, first among FBS quarterbacks, and season stats like 4,337 passing yards and 38 touchdowns",
           frame: "phone",
         },
       ],
