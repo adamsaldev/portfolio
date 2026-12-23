@@ -10,6 +10,7 @@ import { ProjectMedia, mediaVisible } from "@/components/ProjectMedia";
 import { StatusLabel } from "@/components/ProjectParts";
 import { GitHubMark } from "@/components/GitHubMark";
 import { SiteIcon } from "@/components/Icons";
+import { TechStack } from "@/components/TechIcons";
 import { isDraft, isPending, isVideo, publicFileExists, visibleProjects } from "@/lib/site";
 
 /**
@@ -107,7 +108,7 @@ function Chapter({ project }: { project: Project }) {
           </p>
           <div className="flex flex-col gap-6 md:col-span-5 md:items-end md:text-right">
             {project.technologies.length > 0 ? (
-              <p className="max-w-[28rem] text-small text-subtle">{project.technologies.join(", ")}</p>
+              <TechStack items={project.technologies} className="max-w-[28rem] text-small text-subtle" />
             ) : null}
             <div className="flex flex-wrap gap-3 md:justify-end">
               <Link href={`/projects/${project.slug}`} className="pill pill-solid">

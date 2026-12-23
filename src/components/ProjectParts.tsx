@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Project } from "@/data/portfolio";
 import { GitHubMark } from "@/components/GitHubMark";
 import { SiteIcon } from "@/components/Icons";
+import { TechStack } from "@/components/TechIcons";
 import { TextLink } from "@/components/TextLink";
 import { Todo } from "@/components/Todo";
 import { isDraft, isPending } from "@/lib/site";
@@ -38,7 +39,7 @@ function hasTech(project: Project) {
 
 export function TechList({ project }: { project: Project }) {
   if (!hasTech(project)) return null;
-  return <span className="text-small text-muted">{project.technologies.join(", ")}</span>;
+  return <TechStack items={project.technologies} className="text-small text-muted" />;
 }
 
 /** Role / Year / Stack as a compact definition list. */

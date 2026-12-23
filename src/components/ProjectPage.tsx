@@ -3,6 +3,7 @@ import { ViewTransition, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CaseStudySection, EvolutionStage, MediaAsset, Project, Repository } from "@/data/portfolio";
 import { Article } from "@/components/Article";
+import { TechStack } from "@/components/TechIcons";
 import { Arrow, ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { ComparisonChart } from "@/components/ComparisonChart";
 import { Container } from "@/components/Container";
@@ -419,7 +420,9 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
               {project.technologies.length > 0 ? (
                 <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
                   <dt className="text-small font-medium text-subtle">Built with</dt>
-                  <dd className="text-body">{project.technologies.join(", ")}</dd>
+                  <dd>
+                    <TechStack items={project.technologies} className="text-body" iconClassName="size-4" />
+                  </dd>
                 </div>
               ) : null}
               {focus.length > 0 ? (
