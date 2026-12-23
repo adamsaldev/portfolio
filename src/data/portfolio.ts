@@ -383,9 +383,9 @@ export const projects: Project[] = [
     },
     media: {
       hero: {
-        src: "/projects/daisroom/hero.jpg",
+        src: "/projects/daisroom/hero-v2.jpg",
         label: "Daisroom — Hero",
-        alt: "The white Daisroom mark and serif wordmark on a royal blue background patterned with faint copies of the mark",
+        alt: "The white Daisroom logo on royal blue, above the chair’s doc with a roll call and the projector screen the room sees, its timer running",
         frame: "wide",
       },
     },
@@ -420,17 +420,17 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/daisroom/article/motion-parse.jpg",
-                "width": 1520,
-                "height": 840,
+                "src": "/projects/daisroom/article/motion-parse-v2.jpg",
+                "width": 1888,
+                "height": 858,
                 "alt": "Daisroom motions table with a new motion typed as shorthand and its parsed preview underneath",
                 "caption": "Before Return: the shorthand line and how Daisroom read it."
               },
               {
-                "src": "/projects/daisroom/article/motion-sorted.jpg",
-                "width": 1520,
-                "height": 840,
-                "alt": "Daisroom motions table after adding the motion and ordering the floor for voting",
+                "src": "/projects/daisroom/article/motion-sorted-v2.jpg",
+                "width": 1888,
+                "height": 858,
+                "alt": "Daisroom motions table after adding the motion and pressing Order for voting, with the floor numbered in voting order",
                 "caption": "After: France's motion is on the floor, and the list is in voting order."
               }
             ]
@@ -444,9 +444,9 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/daisroom/article/point-parse.jpg",
-                "width": 1520,
-                "height": 610,
+                "src": "/projects/daisroom/article/point-parse-v2.jpg",
+                "width": 1888,
+                "height": 629,
                 "alt": "Daisroom points log with a shorthand point being typed, read as a point of order from France despite the misspelling",
                 "caption": "\"Frnace\" read as France, before the point is even logged."
               }
@@ -462,9 +462,9 @@ export const projects: Project[] = [
             "quote": "What the sheet can learn from the doc without the chair typing it twice.",
             "figures": [
               {
-                "src": "/projects/daisroom/article/sheet.jpg",
-                "width": 2880,
-                "height": 1800,
+                "src": "/projects/daisroom/article/sheet-v2.jpg",
+                "width": 3200,
+                "height": 2000,
                 "alt": "Daisroom Backroom sheet listing every delegation with attendance, bloc, speeches, motions, points and notes",
                 "caption": "The Backroom sheet. Speeches, motions and points are counted from the doc. Blocs and notes are the chair's."
               }
@@ -479,9 +479,9 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/daisroom/article/rollcall.jpg",
-                "width": 2080,
-                "height": 1040,
+                "src": "/projects/daisroom/article/rollcall-v2.jpg",
+                "width": 1888,
+                "height": 1321,
                 "alt": "Daisroom roll call block showing a hemicycle chart, 28 present and 6 voting, quorum confirmed, majority thresholds, and each delegation marked P, PV or A",
                 "caption": "Roll call with quorum, simple majority and two-thirds worked out as delegations are marked."
               }
@@ -497,9 +497,9 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/daisroom/article/slash.jpg",
-                "width": 1540,
-                "height": 1390,
+                "src": "/projects/daisroom/article/slash-v2.jpg",
+                "width": 1888,
+                "height": 1644,
                 "alt": "Daisroom slash menu grouped into Session, Speakers, Motions, Voting and Papers, below working papers with sponsor and signatory counts",
                 "caption": "The slash menu, below working papers that track how many sponsors and signatories each still needs."
               }
@@ -514,17 +514,17 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/daisroom/article/timer.jpg",
+                "src": "/projects/daisroom/article/timer-v2.jpg",
                 "width": 2880,
                 "height": 1800,
                 "alt": "Daisroom timer tab showing the United Kingdom's turn with 1:30 on the clock, preset times and keyboard shortcuts",
                 "caption": "The timer, with the keyboard shortcuts along the bottom."
               },
               {
-                "src": "/projects/daisroom/article/projector.jpg",
+                "src": "/projects/daisroom/article/projector-v2.jpg",
                 "width": 2880,
                 "height": 1800,
-                "alt": "Daisroom projector view with the United Kingdom, a large 1:30 clock and the next speakers on the General Speakers' List",
+                "alt": "Daisroom projector view with the United Kingdom speaking, 1:12 left on a running clock and the next speakers on the General Speakers’ List",
                 "caption": "The projector window the room sees."
               }
             ]
@@ -538,14 +538,14 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/daisroom/article/templates.jpg",
-                "width": 1440,
-                "height": 1044,
+                "src": "/projects/daisroom/article/templates-v2.jpg",
+                "width": 1376,
+                "height": 996,
                 "alt": "Daisroom Start from a template dialog with General Assembly, Security Council, Crisis committee and Beginner committee",
                 "caption": "Starting a committee from a template."
               },
               {
-                "src": "/projects/daisroom/article/delegates.jpg",
+                "src": "/projects/daisroom/article/delegates-v2.jpg",
                 "width": 2880,
                 "height": 1800,
                 "alt": "Daisroom Delegates tab listing each delegation with attendance, speeches, motions and papers",
