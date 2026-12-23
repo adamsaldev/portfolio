@@ -623,15 +623,15 @@ export const projects: Project[] = [
     },
     media: {
       hero: {
-        src: "/projects/miso/greeting.jpg",
+        src: "/projects/miso/greeting-v2.jpg",
         label: "Miso — Hero",
-        alt: "The Miso orb beside its black chat pill reading \"Evening, Adam. What's up?\" over a blurred purple mountain wallpaper",
+        alt: "The Miso orb beside its black chat pill reading \"Evening, Adam. What's up?\" over a blurred purple wallpaper, with the Miso app icon and wordmark in the top left corner",
         frame: "wide",
       },
     },
     caseStudy: {
       article: {
-        "lede": "Miso is a small orb that lives on your Mac. Ask it something and it doesn't just answer in a chat window. It looks at what's on your screen, flies over to the right button, circles it, and clicks it for you if you want. It builds 3D models and diagrams to explain things, and it asks before doing anything it can't take back. Every screenshot here is from Miso's own test runs on my Mac.",
+        "lede": "Miso is a small orb that lives on your Mac. Ask it something and it doesn't just answer in a chat window. It looks at what's on your screen, flies over to the right button, circles it, and clicks it for you if you want. It builds 3D models and diagrams to explain things, and it asks before doing anything it can't take back. The images are rendered from Miso's real interface, with replies and results from its own test runs on my Mac.",
         "chapters": [
           {
             "kicker": "Pointing",
@@ -642,9 +642,9 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/point-settings.jpg",
-                "width": 2070,
-                "height": 1268,
+                "src": "/projects/miso/article/point-settings-v2.jpg",
+                "width": 2880,
+                "height": 1800,
                 "alt": "Miso pointing at the Dark appearance option in macOS System Settings, with a red ring, a Click Dark label and its reply in the pill",
                 "caption": "Asked where dark mode is, Miso rings the Dark option in System Settings and explains in the pill."
               }
@@ -658,16 +658,16 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/point-web.jpg",
-                "width": 1732,
-                "height": 1144,
+                "src": "/projects/miso/article/point-web-v2.jpg",
+                "width": 2160,
+                "height": 1536,
                 "alt": "Miso circling the Sign up button at the bottom of a web form in Chrome, with its explanation in the pill",
                 "caption": "Circling Sign up on a web form in Chrome."
               },
               {
-                "src": "/projects/miso/article/point-app.jpg",
-                "width": 1632,
-                "height": 810,
+                "src": "/projects/miso/article/point-app-v2.jpg",
+                "width": 2160,
+                "height": 1536,
                 "alt": "Miso ringing the Export Report button in the MisoBench test app's toolbar",
                 "caption": "Ringing Export Report in MisoBench, the test app."
               }
@@ -683,9 +683,9 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/3d.jpg",
-                "width": 1532,
-                "height": 1280,
+                "src": "/projects/miso/article/3d-v2.jpg",
+                "width": 1872,
+                "height": 1603,
                 "alt": "Miso's 3D viewer window showing a labeled water molecule: a red oxygen atom, two white hydrogens and blue lone pairs",
                 "caption": "A water molecule Miso modeled in 3D. Drag to turn, click a part to read about it."
               }
@@ -700,10 +700,10 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/diagram.jpg",
-                "width": 2554,
-                "height": 1462,
-                "alt": "Miso's diagram window showing a stepped four-stroke engine cycle, beside the pill explaining the four strokes",
+                "src": "/projects/miso/article/diagram-v2.jpg",
+                "width": 3027,
+                "height": 1628,
+                "alt": "Miso's diagram window showing all four strokes of an engine cycle on the last step, beside the pill explaining them",
                 "caption": "A stepped diagram of a four-stroke engine, with Miso's explanation in the pill."
               }
             ]
@@ -718,9 +718,9 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/organize.jpg",
-                "width": 918,
-                "height": 798,
+                "src": "/projects/miso/article/organize-v2.jpg",
+                "width": 1860,
+                "height": 1560,
                 "alt": "Miso's pill reporting that it sorted nine files into Images, PDFs and Text and Data folders, each with an Open button, plus an Undo button",
                 "caption": "Nine files sorted by type, each folder one click away, with Undo right there."
               }
@@ -735,9 +735,9 @@ export const projects: Project[] = [
             ],
             "figures": [
               {
-                "src": "/projects/miso/article/honest.jpg",
-                "width": 1794,
-                "height": 1378,
+                "src": "/projects/miso/article/honest-v2.jpg",
+                "width": 2592,
+                "height": 1920,
                 "alt": "Miso's pill over the MisoBench test app, listing five completed steps and saying it can't confirm the PDF conversion and that one click missed",
                 "caption": "After a five-part task: what it did, what it couldn't confirm, and the click that missed."
               }
