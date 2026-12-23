@@ -10,16 +10,17 @@ const fmt = (s: number) => (s >= 10 ? s.toFixed(1) : s.toFixed(2));
  */
 export function ComparisonChart({ data }: { data: Comparison }) {
   const max = Math.max(...data.rows.map((r) => r.median));
+  const slowest = data.rows.find((r) => r.median === max);
   const baseline = data.rows.find((r) => r.baseline);
 
   return (
-    <figure className="rounded-lg border border-line p-5 sm:p-8">
-      <figcaption className="mb-6">
-        <p className="text-body font-medium">{data.title}</p>
-        <p className="mt-1 text-small text-muted">{data.setup}</p>
+    <figure className="overflow-hidden rounded-xl border border-line bg-[color-mix(in_oklab,var(--fg)_2.5%,transparent)]">
+      <figcaption className="border-b border-line px-5 py-4 sm:px-8">
+        <p className="text-small font-medium">{data.title}</p>
+        <p className="mt-1 max-w-[46rem] text-small text-subtle">{data.setup}</p>
       </figcaption>
 
-      <ul className="space-y-4">
+      <ul className="space-y-6 px-5 py-7 sm:px-8 sm:py-8">
         {data.rows.map((r) => {
           const pct = Math.max((r.median / max) * 100, 0.4);
           const ratio = baseline && r !== baseline ? r.median / baseline.median : null;
@@ -34,19 +35,25 @@ export function ComparisonChart({ data }: { data: Comparison }) {
                 <p className="text-meta text-subtle">{r.detail}</p>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="relative h-2.5 flex-1">
+              <div className="flex items-center gap-4 sm:self-center">
+                <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-[color-mix(in_oklab,var(--fg)_7%,transparent)]">
                   <div
-                    className={`absolute inset-y-0 left-0 rounded-r-[4px] transition-opacity duration-200 group-hover/bar:opacity-80 ${
-                      r.highlight ? "bg-accent" : "bg-line-strong"
+                    className={`absolute inset-y-0 left-0 min-w-3 rounded-full transition-opacity duration-200 group-hover/bar:opacity-80 ${
+                      r.highlight ? "bg-fg" : "bg-[color-mix(in_oklab,var(--fg)_32%,transparent)]"
                     }`}
                     style={{ width: `${pct}%` } as CSSProperties}
                   />
                 </div>
-                <span className="w-16 shrink-0 text-right font-mono text-small tabular-nums">
+                <span className="w-[4.5rem] shrink-0 text-right font-mono text-small tabular-nums">
                   {fmt(r.median)} s
                 </span>
               </div>
+              {r.highlight && slowest && slowest !== r ? (
+                <p className="text-meta text-muted sm:col-start-2">
+                  <span className="font-medium text-fg tabular-nums">{(slowest.median / r.median).toFixed(1)}×</span> faster than{" "}
+                  {slowest.label.toLowerCase()}
+                </p>
+              ) : null}
 
               {/* Tooltip: individual trials + ratio to the baseline */}
               <div
@@ -72,7 +79,7 @@ export function ComparisonChart({ data }: { data: Comparison }) {
         })}
       </ul>
 
-      {data.note ? <p className="mt-6 text-small text-subtle">{data.note}</p> : null}
+      {data.note ? <p className="border-t border-line px-5 py-3.5 text-small text-subtle sm:px-8">{data.note}</p> : null}
     </figure>
   );
 }

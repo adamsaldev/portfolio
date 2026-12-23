@@ -1,153 +1,101 @@
 /**
  * Data-flow diagram in plain HTML/CSS (no image).
  *
- *   Source A ─┐
- *   Source B ─┼── Layer → Layer → Layer → View
- *   Source C ─┘
+ *   [Source] [Source] [Source]
+ *              │
+ *   ●────────●────────●────────◉
+ *   01       02       03       04
+ *   Step     Step     Step     Step
  *
- * Desktop: sources merge into a horizontal pipeline.
- * Mobile:  everything reflows vertically.
+ * Inputs sit in a row and feed a numbered timeline. On wide screens it runs
+ * across, wrapping long pipelines into rows of 3 or 4; on phones it runs down
+ * a rail. Labels always wrap, so nothing can overlap.
  */
 export function ArchitectureDiagram({
   sources,
   pipeline,
-  caption = "Conceptual data flow",
+  caption = "How data flows",
 }: {
   sources: string[];
   pipeline: string[];
-  /** null hides the caption. */
+  /** Title above the diagram. null hides it. */
   caption?: string | null;
 }) {
-  // Long pipelines don't fit across; render them as a vertical flow instead.
-  if (pipeline.length > 4) {
-    return <StackedDiagram sources={sources} pipeline={pipeline} caption={caption} />;
-  }
-
-  const last = sources.length - 1;
+  const n = pipeline.length;
+  // Steps per row on wide screens: one row up to 5, then even rows of 3 or 4.
+  const cols = n <= 5 ? n : n === 6 ? 3 : 4;
+  const last = n - 1;
 
   return (
-    <figure className="rounded-lg border border-line p-5 sm:p-8">
-      <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] lg:gap-10">
-        {/* Sources */}
-        <div>
-          <p className="label mb-3">Sources</p>
-          <ul className="grid grid-cols-2 gap-2 lg:grid-cols-1">
-            {sources.map((s, i) => (
-              <li
-                key={s}
-                className="relative rounded-md border border-line-strong bg-bg px-3 transition-colors duration-200 hover:border-fg py-2.5 font-mono text-small"
-              >
-                {s}
-                {/* connector: horizontal stub */}
-                <span aria-hidden className="absolute top-1/2 left-full hidden h-px w-5 bg-line-strong lg:block" />
-                {/* connector: vertical spine segment */}
-                <span
-                  aria-hidden
-                  className={`absolute left-[calc(100%+1.25rem)] hidden w-px bg-line-strong lg:block ${
-                    sources.length === 1
-                      ? "h-0"
-                      : i === 0
-                        ? "top-1/2 -bottom-1"
-                        : i === last
-                          ? "-top-1 bottom-1/2"
-                          : "-top-1 -bottom-1"
-                  }`}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p aria-hidden className="text-center font-mono text-subtle lg:hidden">↓</p>
-
-        {/* Pipeline */}
-        <div className="relative lg:pt-7">
-          <span aria-hidden className="absolute top-[calc(50%+0.875rem)] right-full hidden h-px w-5 bg-line-strong lg:block" />
-          <p className="label mb-3 lg:absolute lg:top-0 lg:left-0 lg:mb-0">Application</p>
-          <ol className="flex flex-col items-stretch gap-2 lg:flex-row lg:items-stretch lg:gap-0">
-            {pipeline.map((step, i) => (
-              <li key={step} className="flex min-w-0 flex-col items-stretch lg:flex-1 lg:flex-row">
-                <div
-                  className={`flex-1 rounded-md border bg-bg px-3 py-3 transition-colors duration-200 hover:border-fg lg:px-2.5 lg:py-4 ${
-                    i === pipeline.length - 1 ? "border-accent" : "border-line-strong"
-                  }`}
-                >
-                  <span className="block font-mono text-meta text-subtle tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="mt-1 block text-small font-medium lg:whitespace-nowrap">{step}</span>
-                </div>
-                {i < pipeline.length - 1 ? (
-                  <span aria-hidden className="py-1 text-center font-mono text-subtle lg:self-center lg:px-1.5 lg:py-0">
-                    <span className="lg:hidden">↓</span>
-                    <span className="hidden lg:inline">→</span>
-                  </span>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
+    <figure className="overflow-hidden rounded-xl border border-line bg-[color-mix(in_oklab,var(--fg)_2.5%,transparent)]">
       {caption !== null ? (
-        <figcaption className="mt-6 font-mono text-meta text-subtle">
-          {caption}: {sources.join(", ")} → {pipeline.join(" → ")}
-        </figcaption>
+        <figcaption className="border-b border-line px-5 py-3.5 text-small font-medium sm:px-8">{caption}</figcaption>
       ) : null}
-    </figure>
-  );
-}
 
-/** Vertical variant: source chips, then numbered steps joined by arrows. */
-function StackedDiagram({
-  sources,
-  pipeline,
-  caption,
-}: {
-  sources: string[];
-  pipeline: string[];
-  caption: string | null;
-}) {
-  return (
-    <figure className="rounded-lg border border-line p-5 sm:p-8">
-      <p className="label mb-3">{sources.length > 1 ? "Sources" : "Source"}</p>
-      <ul className="flex flex-wrap gap-2">
-        {sources.map((s) => (
-          <li
-            key={s}
-            className="rounded-md border border-line-strong bg-bg px-3 py-2.5 font-mono text-small transition-colors duration-200 hover:border-fg"
-          >
-            {s}
-          </li>
-        ))}
-      </ul>
-
-      <p aria-hidden className="py-1.5 pl-4 font-mono text-subtle">↓</p>
-
-      <ol className="max-w-[28rem]">
-        {pipeline.map((step, i) => (
-          <li key={step}>
-            <div
-              className={`flex items-baseline gap-3 rounded-md border bg-bg px-3 py-2.5 transition-colors duration-200 hover:border-fg ${
-                i === pipeline.length - 1 ? "border-accent" : "border-line-strong"
-              }`}
+      <div className="px-5 py-7 sm:px-8 sm:py-9">
+        {/* Inputs */}
+        <p className="label">{sources.length > 1 ? "Inputs" : "Input"}</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {sources.map((s) => (
+            <li
+              key={s}
+              className="rounded-full border border-line-strong bg-bg px-3.5 py-1.5 text-small transition-colors duration-200 hover:border-fg"
             >
-              <span className="font-mono text-meta text-subtle tabular-nums">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="text-small font-medium">{step}</span>
-            </div>
-            {i < pipeline.length - 1 ? (
-              <p aria-hidden className="py-0.5 pl-4 font-mono text-meta leading-5 text-subtle">↓</p>
-            ) : null}
-          </li>
-        ))}
-      </ol>
+              {s}
+            </li>
+          ))}
+        </ul>
 
-      {caption !== null ? (
-        <figcaption className="mt-6 font-mono text-meta text-subtle">
-          {caption}: {sources.join(", ")} → {pipeline.join(" → ")}
-        </figcaption>
-      ) : null}
+        {/* Feed line into the pipeline */}
+        <div aria-hidden className="ml-[0.6875rem] h-8 w-px bg-line-strong" />
+
+        <ol
+          className={`relative grid gap-y-0 md:gap-x-6 md:gap-y-9 ${COLS[cols] ?? ""}`}
+        >
+          {pipeline.map((step, i) => (
+            <li
+              key={step}
+              className="relative grid grid-cols-[1.375rem_1fr] gap-x-4 pb-6 last:pb-0 md:grid-cols-1 md:content-start md:gap-y-3 md:pb-0"
+            >
+              {/* Rail: down on phones / long pipelines, across on wide screens */}
+              {i < last ? (
+                <>
+                  <span
+                    aria-hidden
+                    className="absolute top-[1.375rem] bottom-0 left-[0.6875rem] w-px bg-line-strong md:hidden"
+                  />
+                  {(i + 1) % cols !== 0 ? (
+                    <span
+                      aria-hidden
+                      className="absolute top-[0.6875rem] left-[1.375rem] hidden h-px w-[calc(100%+1.5rem-1.375rem)] bg-line-strong md:block"
+                    />
+                  ) : null}
+                </>
+              ) : null}
+
+              <span
+                aria-hidden
+                className={`relative z-[1] grid size-[1.375rem] place-items-center rounded-full border font-mono text-[0.625rem] leading-none tabular-nums ${
+                  i === last ? "border-fg bg-fg text-bg" : "border-line-strong bg-bg text-subtle"
+                }`}
+              >
+                {i + 1}
+              </span>
+              <span className="pt-[0.125rem] text-body leading-snug font-medium text-pretty md:pt-0">
+                <span className="sr-only">Step {i + 1}: </span>
+                {step}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </figure>
   );
 }
+
+const COLS: Record<number, string> = {
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-3",
+  4: "md:grid-cols-4",
+  5: "md:grid-cols-5",
+};
