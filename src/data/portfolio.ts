@@ -841,7 +841,7 @@ export const projects: Project[] = [
     },
     caseStudy: {
       article: {
-        "lede": "Following a college team means jumping between a dozen sites: one for scores, one for the roster, another for stats, a fourth for news. Varsity is the iOS app I built to put all of it in one place, across thirteen NCAA sports, from football to women's ice hockey.",
+        "lede": "Following a college team means jumping between a dozen sites: one for scores, one for the roster, another for stats, a fourth for news. Varsity is the iOS app I built to put all of it in one place, across thirteen NCAA sports, from football to women's ice hockey. The screens below are the real app, running on live data.",
         "chapters": [
           {
             "kicker": "The app",
@@ -849,7 +849,8 @@ export const projects: Project[] = [
             "body": [
               "Every school gets a profile in its own colors, with its logo, conference and division up top and a sticky row of sport pills underneath. Each sport opens to upcoming games, recent results, top players, team stats and the full roster.",
               "Games update live, with box scores, team stats and play-by-play, and one search box finds schools, players and games together, ranked by relevance."
-            ]
+            ],
+            "figures": [{"src": "/projects/varsity/article/home.jpg", "width": 1000, "height": 2174, "alt": "Varsity home screen with sport icons, a featured Houston vs Oregon game with win probabilities, and recent final scores", "caption": "Home: featured games with win probability, live games and recent finals."}, {"src": "/projects/varsity/article/school.jpg", "width": 1000, "height": 2174, "alt": "Varsity school page for Miami with its logo, ACC, a 12-2 record, a #7 College Football Playoff badge, sport pills and the schedule", "caption": "A school page: record, ranking, a pill for every sport, then the schedule."}, {"src": "/projects/varsity/article/search.jpg", "width": 1000, "height": 2174, "alt": "Varsity search for florida listing Florida schools with their logos and cities, filterable by schools, teams, games and players", "caption": "One search box for schools, teams, games and players."}]
           },
           {
             "kicker": "Data",
@@ -857,7 +858,8 @@ export const projects: Project[] = [
             "body": [
               "The hard part of sports apps is that no single source has everything. Live scores and schedules come from the NCAA. Advanced football stats come from CollegeFootballData. ESPN fills in venues and broadcasts. None of them agree on how to name a school.",
               "So Varsity keeps its own school directory in Supabase, with colors, logos, conference and division, and joins every live feed to it. A Supabase Edge Function pulls the NCAA scoreboard every minute and stores snapshots, so the app reads one fast table instead of hammering the API, and falls back to the API directly when a snapshot isn't fresh. Season-long schedule loads are batched to stay inside the NCAA's rate limits."
-            ]
+            ],
+            "figures": [{"src": "/projects/varsity/article/game.jpg", "width": 1000, "height": 2174, "alt": "Varsity game page for Texas Tech 33, Miami 35 in overtime, with a line score by quarter and team stat bars", "caption": "A finished game: line score by quarter and side-by-side team stats."}, {"src": "/projects/varsity/article/players.jpg", "width": 1000, "height": 2174, "alt": "Varsity player stats for Miami in the same game, listing each player with headshot and passing, rushing and receiving numbers", "caption": "Player stats for the same game, team by team."}]
           },
           {
             "kicker": "Details",

@@ -23,12 +23,13 @@ function inline(text: string): ReactNode[] {
   });
 }
 
-function Figure({ figure, sizes }: { figure: ArticleFigure; sizes: string }) {
+function Figure({ figure, sizes, className = "" }: { figure: ArticleFigure; sizes: string; className?: string }) {
   if (!publicFileExists(figure.src)) return null;
+  const phone = figure.height > figure.width * 1.6;
   return (
-    <figure>
+    <figure className={className}>
       <div
-        className="relative overflow-hidden rounded-xl border border-line bg-[#0b0b0b] shadow-[0_1px_0_rgb(255_255_255/0.04)_inset,0_24px_60px_-30px_rgb(0_0_0/0.45)]"
+        className={`relative overflow-hidden ${phone ? "rounded-[1.75rem]" : "rounded-xl"} border border-line bg-[#0b0b0b] shadow-[0_1px_0_rgb(255_255_255/0.04)_inset,0_24px_60px_-30px_rgb(0_0_0/0.45)]`}
         style={{ aspectRatio: `${figure.width} / ${figure.height}` }}
       >
         {isVideo(figure.src) ? (
@@ -87,7 +88,18 @@ function Chapter({ chapter, index }: { chapter: ArticleChapter; index: number })
   return (
     <Reveal className="space-y-10">
       {text}
-      {figures.length > 0 ? (
+      {figures.length > 0 && figures.every((f) => f.height > f.width * 1.6) ? (
+        <div className="flex flex-wrap justify-center gap-6">
+          {figures.map((f) => (
+            <Figure
+              key={f.src}
+              figure={f}
+              className="w-[calc(50%-12px)] md:w-[calc(33.333%-16px)]"
+              sizes="(min-width: 768px) 300px, 50vw"
+            />
+          ))}
+        </div>
+      ) : figures.length > 0 ? (
         <div className={`grid gap-6 lg:-mx-16 ${figures.length > 1 ? "md:grid-cols-2" : ""}`}>
           {figures.map((f) => (
             <Figure
