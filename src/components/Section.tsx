@@ -27,7 +27,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`relative scroll-mt-16 ${compact ? "py-8 sm:py-10" : "py-20 sm:py-28"}`}
+      className={`relative scroll-mt-16 ${compact ? "py-12 sm:py-16" : "py-20 sm:py-28"}`}
     >
       <Container wide={!compact}>
         <Reveal
@@ -36,7 +36,7 @@ export function Section({
           <h2
             id={headingId}
             className={
-              compact ? "text-title font-semibold" : "poster text-[clamp(1.75rem,3.5vw,2.75rem)] leading-none"
+              compact ? "text-[clamp(1.5rem,2.4vw,1.875rem)] leading-[1.15] font-semibold tracking-[-0.022em]" : "poster text-[clamp(1.75rem,3.5vw,2.75rem)] leading-none"
             }
           >
             {label}

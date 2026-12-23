@@ -44,31 +44,30 @@ function Figure({ figure, sizes, className = "" }: { figure: ArticleFigure; size
           />
         )}
       </div>
-      <figcaption className="mt-3 max-w-[40rem] text-small text-subtle">{inline(figure.caption)}</figcaption>
+      <figcaption className="mt-3.5 max-w-[40rem] text-small text-subtle text-pretty">{inline(figure.caption)}</figcaption>
     </figure>
   );
 }
 
-function Chapter({ chapter, index }: { chapter: ArticleChapter; index: number }) {
+function Chapter({ chapter }: { chapter: ArticleChapter }) {
   const figures = (chapter.figures ?? []).filter((f) => publicFileExists(f.src));
   const side = chapter.layout === "side" && figures.length === 1;
 
   const text = (
     <div className="max-w-[38rem]">
-      <p className="label">
-        <span className="tabular-nums">{String(index + 1).padStart(2, "0")}</span> · {chapter.kicker}
-      </p>
-      <h3 className="mt-3 text-[clamp(1.75rem,3.2vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.025em]">
+      <h3 className="text-[clamp(1.75rem,3vw,2.375rem)] font-semibold leading-[1.1] tracking-[-0.028em] text-balance">
         {chapter.heading}
       </h3>
-      <div className="mt-5 space-y-4 text-[1.125rem] leading-[1.65] text-muted">
+      <div className="mt-5 space-y-5 text-[1.125rem] leading-[1.7] text-muted">
         {chapter.body.map((p) => (
           <p key={p}>{inline(p)}</p>
         ))}
       </div>
       {chapter.quote ? (
-        <blockquote className="mt-7 border-l-2 border-fg pl-5 text-title font-medium text-fg">
+        <blockquote className="mt-9 text-[clamp(1.25rem,2vw,1.5rem)] leading-[1.35] font-medium tracking-[-0.015em] text-fg text-balance">
+          <span aria-hidden className="text-subtle">“</span>
           {inline(chapter.quote)}
+          <span aria-hidden className="text-subtle">”</span>
         </blockquote>
       ) : null}
     </div>
@@ -117,16 +116,16 @@ function Chapter({ chapter, index }: { chapter: ArticleChapter; index: number })
 /** A case study told as a feature article: a lede, then chapters with real screenshots. */
 export function Article({ article }: { article: ArticleData }) {
   return (
-    <section id="story" aria-label="The story" className="py-10 sm:py-14">
+    <section id="story" aria-label="The story" className="pt-14 pb-6 sm:pt-20">
       <Container>
         <Reveal>
-          <p className="max-w-[44rem] text-[clamp(1.375rem,2.4vw,1.75rem)] font-medium leading-[1.35] tracking-[-0.015em] text-fg">
+          <p className="max-w-[42rem] text-[clamp(1.375rem,2.4vw,1.75rem)] font-medium leading-[1.38] tracking-[-0.018em] text-fg text-pretty">
             {inline(article.lede)}
           </p>
         </Reveal>
-        <div className="mt-16 space-y-24 sm:mt-20 sm:space-y-32">
-          {article.chapters.map((c, i) => (
-            <Chapter key={c.heading} chapter={c} index={i} />
+        <div className="mt-20 space-y-24 sm:mt-28 sm:space-y-36">
+          {article.chapters.map((c) => (
+            <Chapter key={c.heading} chapter={c} />
           ))}
         </div>
       </Container>

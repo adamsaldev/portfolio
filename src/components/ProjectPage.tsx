@@ -3,7 +3,7 @@ import { ViewTransition, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CaseStudySection, EvolutionStage, MediaAsset, Project, Repository } from "@/data/portfolio";
 import { Article } from "@/components/Article";
-import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { Arrow, ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { ComparisonChart } from "@/components/ComparisonChart";
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/Reveal";
@@ -36,7 +36,7 @@ function withLinks(text: string): ReactNode[] {
 function Prose({ paragraphs }: { paragraphs: string[] }) {
   if (paragraphs.length === 0) return null;
   return (
-    <div className="max-w-[38rem] space-y-4 text-lead text-muted">
+    <div className="max-w-[38rem] space-y-5 text-[1.125rem] leading-[1.7] text-muted">
       {paragraphs.map((p) => (
         <p key={p}>{withLinks(p)}</p>
       ))}
@@ -187,7 +187,7 @@ function Evolution({ stages }: { stages: EvolutionStage[] }) {
         <li key={st.name}>
           <div
             className={`rounded-lg border px-4 py-4 transition-colors duration-200 hover:border-fg sm:px-5 ${
-              i === stages.length - 1 ? "border-accent" : "border-line-strong"
+              i === stages.length - 1 ? "border-fg" : "border-line-strong"
             }`}
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -219,7 +219,7 @@ function Evolution({ stages }: { stages: EvolutionStage[] }) {
             </ul>
           </div>
           {i < stages.length - 1 ? (
-            <p aria-hidden className="py-1.5 text-center font-mono text-subtle">↓</p>
+            <Arrow dir="down" className="mx-auto h-9" />
           ) : null}
         </li>
       ))}
@@ -328,18 +328,6 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
           </Container>
         ) : null}
 
-        {focus.length > 0 ? (
-          <Section id="focus" label="Focus" compact>
-            <ul className="flex flex-wrap gap-2">
-              {focus.map((f) => (
-                <li key={f} className="rounded-md border border-line-strong px-3 py-1.5 text-small transition-colors duration-200 hover:border-fg">
-                  {f}
-                </li>
-              ))}
-            </ul>
-          </Section>
-        ) : null}
-
         {cs ? (
           <>
             <Block id="problem" label="Problem" section={cs.problem} />
@@ -425,15 +413,22 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
           </Section>
         ) : null}
 
-        {project.technologies.length > 0 ? (
-          <Section id="stack" label="Stack" compact>
-            <ul className="flex flex-wrap gap-2">
-              {project.technologies.map((t) => (
-                <li key={t} className="rounded-md border border-line-strong px-3 py-1.5 font-mono text-small transition-colors duration-200 hover:border-fg">
-                  {t}
-                </li>
-              ))}
-            </ul>
+        {project.technologies.length > 0 || focus.length > 0 ? (
+          <Section id="details" label="Details" compact>
+            <dl className="divide-y divide-line border-y border-line">
+              {project.technologies.length > 0 ? (
+                <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                  <dt className="text-small font-medium text-subtle">Built with</dt>
+                  <dd className="text-body">{project.technologies.join(", ")}</dd>
+                </div>
+              ) : null}
+              {focus.length > 0 ? (
+                <div className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                  <dt className="text-small font-medium text-subtle">Focus</dt>
+                  <dd className="text-body">{focus.join(", ")}</dd>
+                </div>
+              ) : null}
+            </dl>
           </Section>
         ) : null}
 
