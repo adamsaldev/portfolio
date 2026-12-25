@@ -778,11 +778,284 @@ export const projects: Project[] = [
   },
 
   // -------------------------------------------------------------------------
-  // 03 — VARSITY
+  // 03 — INCIPIT
+  // Piano practice web app (private repo). Copy and captures come from the
+  // Incipit repo: scripts/portfolio/story.mjs.
+  // -------------------------------------------------------------------------
+  {
+    slug: "incipit",
+    number: "03",
+    name: "Incipit",
+    category: "Piano Practice App",
+    role: "Founder / Developer",
+    year: "2026",
+    description: "Drop in your sheet music, and learn the piece from first read to memory.",
+    status: "published",
+    needsVerification: false,
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Convex",
+      "Verovio",
+      "PDF.js",
+      "Web Audio"
+    ],
+    focus: [
+      "Music notation",
+      "Audio timing",
+      "Local-first",
+      "Product design"
+    ],
+    features: [
+      "Reads notes out of PDFs exported by notation software, and opens MusicXML",
+      "The original page beside the score, so any note can be checked and corrected",
+      "Note names inside the noteheads, colored by hand",
+      "An on-screen piano that lights up with the sound",
+      "Loop any bars, slow them down, or play one hand alone",
+      "Passages to save, join and mark as new, practicing or learned",
+      "Seven levels of hiding the score, from nothing to only the bar lines",
+      "Memory checks that start anywhere in the piece",
+      "Plain-language explanations of signs and Italian words, with sounds to compare",
+      "Playback that follows printed dynamics and tempo marks",
+      "Recital mode for playing the whole piece through",
+      "Works without an account, with optional Google sign-in and sync",
+      "Phone layout"
+    ],
+    metrics: [],
+    links: {
+      github: null,
+      demo: "https://incipit-seven.vercel.app"
+    },
+    media: {
+      hero: {
+        src: "/projects/incipit/hero.jpg",
+        label: "Incipit — Hero",
+        alt: "The white Incipit wordmark on black, over faint rows of engraved sheet music, above the practice view on a laptop screen and on a phone",
+        frame: "wide"
+      }
+    },
+    caseStudy: {
+      article: {
+        lede: "An incipit is the first few notes of a piece, printed so you know which one it is. This one is a place to learn the rest. You drop in your own sheet music, and Incipit reads the notes, plays them on a piano, loops the bars that are giving you trouble, then takes the page away a little at a time until you know it by heart. It's live at [incipit-seven.vercel.app](https://incipit-seven.vercel.app), and everything below is a real capture from the app.",
+        chapters: [
+          {
+            kicker: "Reading",
+            heading: "Drop in a PDF, get a piano score that plays",
+            body: [
+              "A sheet music PDF looks like music to you and like loose shapes to a computer. When notation software exports one, though, the noteheads, rests and clefs are usually still characters from a music font. Incipit finds them, works out which staff, bar and beat each belongs to, and rebuilds the score from there."
+            ],
+            figures: [
+              {
+                src: "/projects/incipit/article/01-reading-a-pdf.mp4",
+                width: 1920,
+                height: 1200,
+                alt: "Screen recording of Incipit: a PDF of Bach’s Prelude in C is dropped on the library, read into a score, compared with the original page and played",
+                caption: "A PDF of Bach's Prelude in C, from drop to playing: 35 bars and 617 notes.",
+                poster: "/projects/incipit/article/01-reading-a-pdf-poster.jpg"
+              }
+            ]
+          },
+          {
+            kicker: "Checking",
+            heading: "Then it checks its own work",
+            body: [
+              "It adds up every bar and tells you which ones don't come out right. Your original stays beside the new score, and pressing a bar in one shows you the same bar in the other. If a note is wrong, **press it and fix it**."
+            ],
+            figures: [
+              {
+                src: "/projects/incipit/article/02-original-beside-the-score.jpg",
+                width: 2880,
+                height: 1800,
+                alt: "Incipit with the score it read on the left and the original PDF on the right, the same bar marked in both",
+                caption: "The same bar in both: what Incipit read, and what was printed."
+              }
+            ]
+          },
+          {
+            kicker: "Notes",
+            heading: "Every note says its name",
+            body: [
+              "Counting ledger lines gets in the way of learning a piece. In Incipit each notehead can carry its own letter, **red for the right hand and blue for the left**, and the same colors light up on the piano underneath. Look at the page, look at the keys, and it's the same information twice.",
+              "The names are a step, not a crutch. One button switches them off when you're ready to read without them."
+            ],
+            figures: [
+              {
+                src: "/projects/incipit/article/03-note-names-and-keys.jpg",
+                width: 2880,
+                height: 1800,
+                alt: "Incipit practice view with letter names inside red and blue noteheads, and the notes being played lit on a piano keyboard below",
+                caption: "Bar 7, beat 2: B and D in the left hand, G in the right."
+              }
+            ]
+          },
+          {
+            kicker: "Repeat",
+            heading: "Most of practicing is two bars, again",
+            body: [
+              "Drag across the bars you keep missing and they loop. Slow them down, play one hand alone, then put the hands back together. Incipit can also add **5% of speed on every loop** until you're back at full tempo.",
+              "Bars worth returning to can be saved as passages. Each bar is marked new, practicing or learned, and the strip above the keys shows the whole piece at once. It can also loop just the seam between two neighboring passages, because that's usually where things fall apart."
+            ],
+            figures: [
+              {
+                src: "/projects/incipit/article/04-looping-a-passage.mp4",
+                width: 1920,
+                height: 1200,
+                alt: "Screen recording of Incipit: two bars are selected and looped, slowed to 75 percent, played with the left hand alone, then with both hands and marked as learned",
+                caption: "Two bars at 75%: left hand alone, then both, then marked as learned.",
+                poster: "/projects/incipit/article/04-looping-a-passage-poster.jpg"
+              },
+              {
+                src: "/projects/incipit/article/05-saved-passages.jpg",
+                width: 2880,
+                height: 1800,
+                alt: "Incipit saved passages panel listing parts of the Prelude with their bars and progress",
+                caption: "Saved passages, and how far along each one is."
+              }
+            ]
+          },
+          {
+            kicker: "Recall",
+            heading: "Then it takes the page away",
+            body: [
+              "Playing something with the music in front of you isn't the same as knowing it. Recall hides the score in steps: everything but the first note of each bar, every other bar, one hand, all the notes, and finally everything except the bar lines. Stuck? **Hold a bar to peek**, then let go.",
+              "Memory also tends to work only from the top. So Incipit can pick a passage from anywhere in the piece and ask you to play it cold, then asks how it went."
+            ],
+            quote: "Playing something with the music in front of you isn't the same as knowing it.",
+            figures: [
+              {
+                src: "/projects/incipit/article/06-hiding-the-notes.mp4",
+                width: 1920,
+                height: 1200,
+                alt: "Screen recording of Incipit hiding more and more of a score while it plays, until only the bar lines are left, then showing it again for a moment",
+                caption: "The same bars with less and less on the page, and one quick peek.",
+                poster: "/projects/incipit/article/06-hiding-the-notes-poster.jpg"
+              },
+              {
+                src: "/projects/incipit/article/07-start-anywhere.jpg",
+                width: 2880,
+                height: 1800,
+                alt: "Incipit asking for bars 4 to 7 from memory, with those bars blank and buttons for Lost it, Nearly and Knew it",
+                caption: "Start anywhere: bars 4 to 7, no notes."
+              }
+            ]
+          },
+          {
+            kicker: "Expression",
+            heading: "It explains the squiggles",
+            body: [
+              "Press a sign or an Italian word and Incipit says what it asks for in one plain sentence. Then it plays two short sounds, with and without it, so you can **hear the difference** instead of memorizing a definition.",
+              "Playback follows the markings too. Dynamics, swells and slowdowns shape the loudness and speed, so what you copy sounds like music. A score says \"slower\" but never how much, so the amounts are Incipit's own reading, and you can switch them off."
+            ],
+            figures: [
+              {
+                src: "/projects/incipit/article/08-a-sign-explained.jpg",
+                width: 2880,
+                height: 1800,
+                alt: "Incipit card explaining a crescendo in one sentence, with a button to hear the difference",
+                caption: "A crescendo, in one sentence and two sounds."
+              }
+            ]
+          },
+          {
+            kicker: "Recital",
+            heading: "One time through, no stopping",
+            body: [
+              "When the piece is ready, everything else leaves. The room goes dark, the title comes up for three seconds, and it plays from the first bar to the last."
+            ],
+            figures: [
+              {
+                src: "/projects/incipit/article/09-recital.mp4",
+                width: 1920,
+                height: 1200,
+                alt: "Screen recording of Incipit’s recital: the screen goes dark, the title Prelude in C appears, then the score and piano play",
+                caption: "Recital mode, from the title card into the first bars.",
+                poster: "/projects/incipit/article/09-recital-poster.jpg"
+              }
+            ]
+          },
+          {
+            kicker: "Library",
+            heading: "It opens where you left off",
+            body: [
+              "The first thing you see is the next thing to practice, with the actual bars printed on it. Not \"72% complete\", but **bars 12 to 15 are still settling in**.",
+              "Below it, each score is a sheet of paper with its own first page on the front, the way you'd spot it in a pile on the piano."
+            ],
+            figures: [
+              {
+                src: "/projects/incipit/article/10-library.jpg",
+                width: 2880,
+                height: 1800,
+                alt: "Incipit library with a black banner reading Bars 12 to 15 are still settling in, above cards showing the first page of each score",
+                caption: "The library. The banner picks the bars, and shows you them."
+              }
+            ]
+          },
+          {
+            kicker: "Phone",
+            heading: "Small enough for the music stand",
+            layout: "side",
+            body: [
+              "The whole app fits on a phone, which is what's usually within reach of a piano. The score wraps to the narrower screen, the controls stack under your thumb, and the keyboard follows the notes you're playing."
+            ],
+            figures: [
+              {
+                src: "/projects/incipit/article/11-on-a-phone.jpg",
+                width: 1080,
+                height: 2337,
+                alt: "Incipit on a phone, with a score, playback controls and piano keys",
+                caption: "The same score on a phone."
+              }
+            ]
+          },
+          {
+            kicker: "Design",
+            heading: "Black and white, like the instrument",
+            body: [
+              "The interface is black, white and the grays between. Color has to mean something: red and blue are your two hands, and light blue is the bars you've picked. Because nothing else on the screen is colored, **you can find your hands at a glance**.",
+              "The wordmark follows the same idea. The two dots and the c of in:cipit are a bass clef."
+            ]
+          },
+          {
+            kicker: "Architecture",
+            heading: "One score, one clock",
+            body: [
+              "Everything starts from one copy of the music. PDFs and MusicXML both become the same score, and fixing a note edits that score, so the page, the sound, the keys and the exports can't disagree. Timing works the same way: the cursor, the lit keys and the sound are all read from **a single audio clock**, so they can't drift apart.",
+              "Scores and progress are kept in your browser, with no account needed. If you sign in with Google, they sync through Convex. Changes are merged bar by bar, so marking bar 3 on your phone never overwrites bar 20 on your laptop.",
+              "It has limits. It reads PDFs made by notation software, not scans or photos. The reader has been tested in depth on one real score, a Liszt Liebestraum whose copy has a letter printed in every notehead, so the tests check each note against its printed name. Other PDFs may read less well, which is why the original always stays beside it."
+            ]
+          }
+        ]
+      },
+      overview: {
+        body: [
+          "Incipit is a web app for learning piano pieces from your own sheet music. It reads a PDF or MusicXML file into a score you can play, slow down, loop and split by hand, then hides the notes step by step until you know the piece from memory. It's live at [incipit-seven.vercel.app](https://incipit-seven.vercel.app).",
+          "The idea was to keep one piece in one place from the first read to the last run-through, and to make it feel closer to an instrument than a dashboard."
+        ]
+      },
+      architecture: {
+        sources: [
+          "PDF",
+          "MusicXML"
+        ],
+        pipeline: [
+          "Read the notes",
+          "One score",
+          "One audio clock",
+          "Page, piano + sound"
+        ],
+        caption: null,
+        body: []
+      }
+    }
+  },
+
+  // -------------------------------------------------------------------------
+  // 04 — VARSITY
   // -------------------------------------------------------------------------
   {
     slug: "varsity",
-    number: "03",
+    number: "04",
     name: "Varsity",
     category: "Real-Time College Sports Platform",
     role: "Founder / Developer",
@@ -910,14 +1183,14 @@ export const projects: Project[] = [
   },
 
   // -------------------------------------------------------------------------
-  // 04 — AUTONOMOUS VISION & ROBOT CONTROL
+  // 05 — AUTONOMOUS VISION & ROBOT CONTROL
   // Two repos, one project: the lane-detection client (recorded video, full
   // pipeline) and the robot client (live camera stream + HTTP control).
   // Copy is grounded in the code — classical CV only, no ML.
   // -------------------------------------------------------------------------
   {
     slug: "autonomous-vision",
-    number: "04",
+    number: "05",
     name: "Lane Detection Automation",
     category: "Computer Vision / Robotics",
     role: "Developer",
@@ -1172,13 +1445,13 @@ export const projects: Project[] = [
   },
 
   // -------------------------------------------------------------------------
-  // 05 — DISTRIBUTED BINARY DATA SORTER
+  // 06 — DISTRIBUTED BINARY DATA SORTER
   // Three repos, one project: multinode sorter (v1) → binary merge utility
   // (experiment) → binary-optimized sorter (final, primary).
   // -------------------------------------------------------------------------
   {
     slug: "distributed-data-sorter",
-    number: "05",
+    number: "06",
     name: "Distributed Binary Data Sorter",
     category: "Distributed Computing / Data Processing",
     role: "Developer",

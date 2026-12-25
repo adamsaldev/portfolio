@@ -1,5 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
-import { AppWindow, Binary, Boxes, Cpu, Globe, Network, Split } from "lucide-react";
+import { AppWindow, AudioLines, Binary, Boxes, Cpu, FileText, Globe, Music, Network, Split, Zap } from "lucide-react";
 
 /*
  * Logos for the languages, frameworks and platforms in project tech lists.
@@ -32,6 +32,10 @@ const ICONS: Record<string, Brand | LineIcon> = {
   typescript: "typescript",
   convex: "convex",
   zustand: Boxes,
+  vite: Zap,
+  verovio: Music,
+  "pdf.js": FileText,
+  "web audio": AudioLines,
   swift: "swift",
   swiftui: "swift",
   appkit: "apple",

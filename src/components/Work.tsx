@@ -15,13 +15,14 @@ import { isDraft, isPending, isVideo, publicFileExists, visibleProjects } from "
 
 /**
  * Each project's chapter colors, taken from its own artwork: Miso's night
- * plum, Daisroom's royal blue, Varsity's black, the lane footage's dusk, and
- * a pale sage ground behind the sorter's dark terminal.
+ * plum, Daisroom's royal blue, Incipit's light gray room, Varsity's black, the
+ * lane footage's dusk, and a pale sage ground behind the sorter's dark terminal.
  */
 type ChapterTheme = { bg: string; fg: string; dim: string; grain: string[] };
 const CHAPTER: Record<string, ChapterTheme> = {
   miso: { bg: "#160f1c", fg: "#f4eef7", dim: "#bcb1c6", grain: ["#160f1c", "#3a1230", "#16255c", "#160f1c"] },
   daisroom: { bg: "#2143c0", fg: "#ffffff", dim: "#d6def8", grain: ["#2143c0", "#1a36a0", "#2d55d8", "#2143c0"] },
+  incipit: { bg: "#e6e7e8", fg: "#161617", dim: "#54575a", grain: ["#e6e7e8", "#d8dadc", "#f3f4f4", "#e6e7e8"] },
   varsity: { bg: "#0f0d10", fg: "#f1f0ee", dim: "#acaaae", grain: ["#0f0d10", "#232126", "#0f0d10"] },
   "autonomous-vision": {
     bg: "#1b2b30",
