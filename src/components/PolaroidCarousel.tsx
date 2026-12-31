@@ -9,8 +9,10 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
 } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Polaroid } from "@/data/portfolio";
 
@@ -20,8 +22,10 @@ const OFFSETS = [0, 14, -6, 10, -12, 6, 16, -4];
 
 // The card and the focused view both render the small size first, so the
 // focused view always starts from an image that's already in the cache.
-const SMALL_SIZES = "200px";
+const SMALL_SIZES = "128px";
 const LARGE_SIZES = "(min-width: 640px) 440px, 86vw";
+
+const noSubscribe = () => () => {};
 
 /** 15% white hairline drawn on the inside edge of the photo. */
 function InnerStroke() {
@@ -106,7 +110,6 @@ export function PolaroidCarousel({ photos }: { photos: Polaroid[] }) {
   // Fade only when stepping between photos — never on open, so the morph has a visible target.
   const [stepped, setStepped] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLUListElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -118,7 +121,6 @@ export function PolaroidCarousel({ photos }: { photos: Polaroid[] }) {
     const img = cardRefs.current[i]?.querySelector("img");
     return img && img.complete && img.naturalWidth > 0 ? img.currentSrc : null;
   }, []);
-  const [canScroll, setCanScroll] = useState({ left: false, right: false });
   // Last photo shown, so the counter doesn't jump while the view fades out.
   const [lastShown, setLastShown] = useState(0);
 
@@ -137,25 +139,6 @@ export function PolaroidCarousel({ photos }: { photos: Polaroid[] }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
-
-  // Show scroll arrows only when the row overflows.
-  useEffect(() => {
-    const t = trackRef.current;
-    if (!t) return;
-    const update = () =>
-      setCanScroll({
-        left: t.scrollLeft > 4,
-        right: t.scrollLeft + t.clientWidth < t.scrollWidth - 4,
-      });
-    update();
-    t.addEventListener("scroll", update, { passive: true });
-    const ro = new ResizeObserver(update);
-    ro.observe(t);
-    return () => {
-      t.removeEventListener("scroll", update);
-      ro.disconnect();
-    };
   }, []);
 
   const open = (i: number) => {
@@ -250,23 +233,21 @@ export function PolaroidCarousel({ photos }: { photos: Polaroid[] }) {
   };
 
   const isOpen = focused !== null;
+  // False on the server and while hydrating, when there's no body to portal into.
+  const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
   const shown = focused ?? lastShown;
-
-  const scrollBy = (d: number) =>
-    trackRef.current?.scrollBy({ left: d * 220, behavior: "smooth" });
 
   return (
     <div ref={rootRef} className="relative">
       <ul
-        ref={trackRef}
-        className="-mx-5 flex snap-x snap-mandatory overflow-x-auto px-5 pt-10 pb-14 [justify-content:safe_center] [mask-image:linear-gradient(to_right,transparent,black_2.5rem,black_calc(100%-2.5rem),transparent)] [scrollbar-width:none] sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 flex snap-x snap-mandatory overflow-x-auto px-5 py-6 [mask-image:linear-gradient(to_right,transparent,black_1.25rem,black_calc(100%-1.25rem),transparent)] [scrollbar-width:none] sm:-mx-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
       >
         {photos.map((p, i) => {
           const isFocused = focused === i;
           return (
             <li
               key={p.src}
-              className={`polaroid-card w-40 shrink-0 snap-center not-first:-ml-7 sm:w-44 sm:not-first:-ml-9 ${inView ? "is-in" : ""}`}
+              className={`polaroid-card w-24 shrink-0 snap-center not-first:-ml-4 sm:w-28 sm:not-first:-ml-5 ${inView ? "is-in" : ""}`}
               style={
                 {
                   "--r": `${TILTS[i % TILTS.length]}deg`,
@@ -306,40 +287,13 @@ export function PolaroidCarousel({ photos }: { photos: Polaroid[] }) {
         })}
       </ul>
 
-      {canScroll.left || canScroll.right ? (
-        <div className="flex justify-end gap-2">
-          {[
-            {
-              d: -1,
-              on: canScroll.left,
-              label: "Scroll photos left",
-              Icon: ChevronLeft,
-            },
-            {
-              d: 1,
-              on: canScroll.right,
-              label: "Scroll photos right",
-              Icon: ChevronRight,
-            },
-          ].map(({ d, on, label, Icon }) => (
-            <button
-              key={d}
-              type="button"
-              onClick={() => scrollBy(d)}
-              disabled={!on}
-              aria-label={label}
-              className="inline-flex size-8 items-center justify-center rounded-md border border-line-strong text-muted transition-colors duration-200 hover:border-fg hover:text-fg disabled:opacity-30"
-            >
-              <Icon aria-hidden className="size-4" strokeWidth={1.75} />
-            </button>
-          ))}
-        </div>
-      ) : null}
-
       {/* Focused view. Always mounted; shown/hidden instantly at the
           transition's commit. The container is its own view-transition layer
           (.lb-chrome), so the browser fades the backdrop + buttons in/out in
-          step with the photo morph — one animation, every time. */}
+          step with the photo morph — one animation, every time.
+          Portaled to <body> so it covers the header too. */}
+      {mounted
+        ? createPortal(
       <div
         ref={dialogRef}
         role="dialog"
@@ -411,7 +365,10 @@ export function PolaroidCarousel({ photos }: { photos: Polaroid[] }) {
         >
           <X aria-hidden className="size-5" strokeWidth={1.75} />
         </button>
-      </div>
+      </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

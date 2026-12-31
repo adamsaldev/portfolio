@@ -33,7 +33,8 @@ export function Marquee() {
   return (
     <section aria-label="Tools" className="marquee overflow-clip border-y border-line py-5 sm:py-7">
       <div className="marquee-shift">
-        <div className="marquee-lean">
+        {/* SmoothScroll may set --scroll-v here before React hydrates. */}
+        <div data-scroll-lean suppressHydrationWarning className="marquee-lean">
           <div className="marquee-track poster flex w-max text-[clamp(2.25rem,6vw,5.5rem)] leading-none">
             <Row items={items} />
             <Row items={items} hidden />

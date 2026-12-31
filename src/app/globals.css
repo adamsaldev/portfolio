@@ -847,6 +847,14 @@ html[data-past-hero] body:has(#hero-name) .brand {
   transform: scale(calc(1 - var(--cover, 0) * 0.07));
   box-shadow: 0 -24px 60px -30px rgb(0 0 0 / 0.45);
 }
+/* Moving: one flat layer, so it isn't redrawn at every scale. */
+.chapters[data-stack] .chapter[data-sinking] {
+  will-change: transform;
+}
+/* Fully covered: nothing to see, so stop its animated background. */
+.chapters[data-stack] .chapter[data-buried] .chapter-bg {
+  display: none;
+}
 .chapters[data-stack] .chapter::after {
   content: "";
   position: absolute;

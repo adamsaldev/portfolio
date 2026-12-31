@@ -5,7 +5,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 /**
  * Wraps the project chapters, which stack like cards: each one sticks once
  * its bottom edge reaches the bottom of the screen, and the next slides up
- * over it while the one underneath sinks back (--cover, 0 → 1).
+ * over it while the one underneath sinks back (--cover, 0 → 1). A card that's
+ * partly covered is marked data-sinking; once fully covered it's data-buried
+ * and its animated background stops, so only what's on screen is drawn.
  *
  * Also paints the sticky header in the colors of the chapter beneath it.
  * Without JS the chapters are plain full-width sections.
@@ -31,6 +33,7 @@ export function ChapterColors({ children }: { children: ReactNode }) {
       }
     };
 
+    const covers: string[] = [];
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -39,7 +42,13 @@ export function ChapterColors({ children }: { children: ReactNode }) {
       chapters.forEach((el, i) => {
         const next = chapters[i + 1];
         const p = next ? Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / vh)) : 0;
-        el.style.setProperty("--cover", p.toFixed(3));
+        const cover = p.toFixed(3);
+        if (cover !== covers[i]) {
+          covers[i] = cover;
+          el.style.setProperty("--cover", cover);
+          el.toggleAttribute("data-sinking", p > 0 && p < 1);
+          el.toggleAttribute("data-buried", p === 1);
+        }
         // The header takes the colors of the topmost chapter under it.
         const r = el.getBoundingClientRect();
         if (r.top <= 28 && r.bottom >= 28) top = el;
@@ -78,6 +87,8 @@ export function ChapterColors({ children }: { children: ReactNode }) {
       chapters.forEach((c) => {
         c.style.top = "";
         c.style.removeProperty("--cover");
+        c.removeAttribute("data-sinking");
+        c.removeAttribute("data-buried");
         c.style.removeProperty("--origin");
       });
     };

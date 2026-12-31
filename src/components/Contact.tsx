@@ -1,6 +1,7 @@
-import { contact, personal, socials } from "@/data/portfolio";
+import { contact, personal, socials, type Polaroid } from "@/data/portfolio";
 import { Container } from "@/components/Container";
 import { MailIcon, linkIcon } from "@/components/Icons";
+import { PolaroidCarousel } from "@/components/PolaroidCarousel";
 import { Reveal } from "@/components/Reveal";
 import { TextLink } from "@/components/TextLink";
 import { Todo } from "@/components/Todo";
@@ -19,12 +20,21 @@ function Converge({ text }: { text: string }) {
   );
 }
 
-/** Closing section: the heading and the email address, both at poster size. */
-export function Contact() {
+/**
+ * Closing section: the heading and the email address, both at poster size,
+ * with an optional little pile of photos on top.
+ */
+export function Contact({ photos = [] }: { photos?: Polaroid[] }) {
   const links = [socials.linkedin, socials.github, resumeLink()].filter(shouldShowLink);
   return (
     <section id="contact" aria-labelledby="contact-label" className="overflow-clip pt-24 pb-20 sm:pt-36 sm:pb-28">
       <Container wide>
+        {/* Outside Reveal: its transform would trap the full-screen photo view. */}
+        {photos.length > 0 ? (
+          <div className="mb-10 sm:mb-14">
+            <PolaroidCarousel photos={photos} />
+          </div>
+        ) : null}
         <Reveal>
           <h2 id="contact-label" className="poster text-[clamp(3.5rem,12.5vw,12rem)] leading-[0.86]">
             <Converge text={contact.heading} />

@@ -12,7 +12,7 @@ export function ChapterBackground({ colors }: { colors: string[] }) {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]"
+      className="chapter-bg pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]"
     >
       <Grainient
         colors={colors}
