@@ -6,6 +6,8 @@ import { useEffect } from "react";
  * Page-wide, dependency-free interactions:
  *  - cursor spotlight position for .spotlight elements
  *  - `data-scrolled` on <html> once the page leaves the top
+ *  - `data-past-hero` once the big name on the home page has scrolled away,
+ *    so the small name in the header can take its place
  */
 export function ClientEffects() {
   // Spotlight + scrolled header.
@@ -21,6 +23,9 @@ export function ClientEffects() {
       const root = document.documentElement;
       if (scrollY > 8) root.setAttribute("data-scrolled", "");
       else root.removeAttribute("data-scrolled");
+      const name = document.getElementById("hero-name");
+      if (!name || name.getBoundingClientRect().bottom < 64) root.setAttribute("data-past-hero", "");
+      else root.removeAttribute("data-past-hero");
     };
     onScroll();
     addEventListener("pointermove", onMove, { passive: true });

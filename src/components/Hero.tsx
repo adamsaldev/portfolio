@@ -12,19 +12,32 @@ import { isDraft, publicFileExists, shouldShowLink } from "@/lib/site";
 
 const delay = (d: number) => ({ "--d": d }) as CSSProperties;
 
-/** The name, with each letter rising in on first paint. */
+/**
+ * The name. Each letter rises in on first paint, then, as the page scrolls,
+ * drifts up at its own speed and tilt until the name comes apart and the
+ * small one in the header takes over.
+ */
 function AnimatedName({ text }: { text: string }) {
   let i = 0;
+  const words = text.split(" ");
   return (
     <span aria-hidden>
-      {text.split(" ").map((word, w) => (
+      {words.map((word, w) => (
         <span key={w} className="inline-block whitespace-nowrap">
-          {Array.from(word).map((ch) => (
-            <span key={i} className="rise" style={{ "--i": i++ } as CSSProperties}>
-              {ch}
-            </span>
-          ))}
-          {w < text.split(" ").length - 1 ? <span className="inline-block w-[0.18em]" /> : null}
+          {Array.from(word).map((ch) => {
+            const n = i++;
+            // Fixed pseudo-random speed and tilt per letter.
+            const s = 0.5 + ((n * 37) % 9) / 6;
+            const rot = ((n * 53) % 13) - 6;
+            return (
+              <span key={n} className="drift" style={{ "--s": s, "--rot": `${rot}deg` } as CSSProperties}>
+                <span className="rise" style={{ "--i": n } as CSSProperties}>
+                  {ch}
+                </span>
+              </span>
+            );
+          })}
+          {w < words.length - 1 ? <span className="inline-block w-[0.2em]" /> : null}
         </span>
       ))}
     </span>
@@ -115,7 +128,7 @@ export function Hero() {
           <div className="flex items-center justify-between gap-[3cqw]">
             <h1
               id="hero-name"
-              className="poster -ml-[0.05em] text-[12.5cqw] leading-[0.9] whitespace-nowrap"
+              className="poster -ml-[0.05em] text-[13.2cqw] leading-[0.88] whitespace-nowrap"
               aria-label={personal.name}
             >
               <AnimatedName text={personal.name} />

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Article as ArticleData, ArticleChapter, ArticleFigure } from "@/data/portfolio";
 import { Container } from "@/components/Container";
 import { LoopVideo } from "@/components/LoopVideo";
@@ -29,7 +29,7 @@ function Figure({ figure, sizes, className = "" }: { figure: ArticleFigure; size
   return (
     <figure className={className}>
       <div
-        className={`relative overflow-hidden ${phone ? "rounded-[1.75rem]" : "rounded-xl"} border border-line bg-[#0b0b0b] shadow-[0_1px_0_rgb(255_255_255/0.04)_inset,0_24px_60px_-30px_rgb(0_0_0/0.45)]`}
+        className={`unveil relative overflow-hidden ${phone ? "rounded-[1.75rem]" : "rounded-xl"} border border-line bg-[#0b0b0b] shadow-[0_1px_0_rgb(255_255_255/0.04)_inset,0_24px_60px_-30px_rgb(0_0_0/0.45)]`}
         style={{ aspectRatio: `${figure.width} / ${figure.height}` }}
       >
         {isVideo(figure.src) ? (
@@ -55,10 +55,10 @@ function Chapter({ chapter }: { chapter: ArticleChapter }) {
 
   const text = (
     <div className="max-w-[38rem]">
-      <h3 className="text-[clamp(1.75rem,3vw,2.375rem)] font-semibold leading-[1.1] tracking-[-0.028em] text-balance">
+      <h3 className="poster text-[clamp(2.25rem,5vw,4rem)] leading-[1] text-balance md:w-[min(52rem,calc(100vw-4rem))]">
         {chapter.heading}
       </h3>
-      <div className="mt-5 space-y-5 text-[1.125rem] leading-[1.7] text-muted">
+      <div className="mt-7 space-y-5 text-[1.125rem] leading-[1.7] text-muted">
         {chapter.body.map((p) => (
           <p key={p}>{inline(p)}</p>
         ))}
@@ -113,16 +113,29 @@ function Chapter({ chapter }: { chapter: ArticleChapter }) {
   );
 }
 
+/** The lede, lit word by word as it scrolls up the screen. Links and bold text light as one piece. */
+function Lede({ text }: { text: string }) {
+  const parts = text
+    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)\s]+\))/)
+    .flatMap((part, i) => (i % 2 ? [part] : part.split(/(?<=\s)/)))
+    .filter(Boolean);
+  return (
+    <p className="lede poster max-w-[52rem] text-[clamp(1.5rem,3vw,2.375rem)] leading-[1.18] font-semibold! tracking-[-0.03em]! text-pretty">
+      {parts.map((part, i) => (
+        <span key={i} className="lede-word" style={{ "--p": (i / parts.length).toFixed(3) } as CSSProperties}>
+          {inline(part)}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 /** A case study told as a feature article: a lede, then chapters with real screenshots. */
 export function Article({ article }: { article: ArticleData }) {
   return (
     <section id="story" aria-label="The story" className="pt-14 pb-6 sm:pt-20">
       <Container>
-        <Reveal>
-          <p className="max-w-[42rem] text-[clamp(1.375rem,2.4vw,1.75rem)] font-medium leading-[1.38] tracking-[-0.018em] text-fg text-pretty">
-            {inline(article.lede)}
-          </p>
-        </Reveal>
+        <Lede text={article.lede} />
         <div className="mt-20 space-y-24 sm:mt-28 sm:space-y-36">
           {article.chapters.map((c) => (
             <Chapter key={c.heading} chapter={c} />

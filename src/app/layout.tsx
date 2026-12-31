@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Funnel_Display, Funnel_Sans, JetBrains_Mono } from "next/font/google";
 import { personal, seo } from "@/data/portfolio";
 import { ClientEffects } from "@/components/ClientEffects";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { InlineScript } from "@/components/InlineScript";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const sans = Archivo({ variable: "--font-sans-face", subsets: ["latin"], axes: ["wdth"] });
+const display = Funnel_Display({ variable: "--font-display-face", subsets: ["latin"] });
+const sans = Funnel_Sans({ variable: "--font-sans-face", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -49,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // changes jump to the top instantly — otherwise the scroll runs during
       // the card → hero morph and the image lands, then snaps.
       data-scroll-behavior="smooth"
-      className={`${sans.variable} ${mono.variable} antialiased`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -64,9 +66,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Header />
-        {children}
+        {/* The page is a sheet over the footer: scrolling to the end lifts
+            it away and uncovers the footer underneath. */}
+        <div className="curtain relative z-[1] flex flex-1 flex-col bg-bg">{children}</div>
         <Footer />
         <ClientEffects />
+        <SmoothScroll />
       </body>
     </html>
   );

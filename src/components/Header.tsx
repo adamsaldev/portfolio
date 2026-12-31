@@ -33,7 +33,7 @@ export function Header() {
       <Container wide className="flex h-14 items-center justify-between gap-4">
         <Link
           href="/"
-          className="poster -mx-1 flex h-10 items-center px-1 text-[1.125rem] leading-none whitespace-nowrap"
+          className="brand poster -mx-1 flex h-10 items-center px-1 text-[1.25rem] leading-none whitespace-nowrap"
           aria-label={`${personal.name}, home`}
         >
           {personal.name}

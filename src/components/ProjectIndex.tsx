@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { ArrowDownRight } from "lucide-react";
 
 export interface IndexItem {
   slug: string;
@@ -60,15 +61,16 @@ export function ProjectIndex({ items }: { items: IndexItem[] }) {
           <li key={item.slug}>
             <a
               href={`#p-${item.slug}`}
-              className="index-row grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 border-b border-line py-4 sm:py-5 md:grid-cols-[minmax(0,1fr)_18rem_7rem]"
+              className="index-row grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 border-b border-line py-4 sm:py-6 md:grid-cols-[minmax(0,1fr)_18rem_7rem]"
               onPointerEnter={(e) => {
                 if (e.pointerType === "mouse") setActive(item.slug);
               }}
               onPointerMove={move}
             >
               <span className="min-w-0">
-                <span className="index-name poster block text-[clamp(1.875rem,4.5vw,3.75rem)] leading-none">
+                <span className="index-name poster flex items-center gap-[0.2em] text-[clamp(2.25rem,6vw,5.25rem)] leading-[0.95]">
                   {item.name}
+                  <ArrowDownRight aria-hidden className="index-arrow size-[0.6em] shrink-0" strokeWidth={2.25} />
                 </span>
                 <span className="mt-1 block text-small text-subtle md:hidden">{item.category}</span>
               </span>

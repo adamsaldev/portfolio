@@ -38,7 +38,8 @@ export function AsciiField({ className = "" }: { className?: string }) {
     const start = performance.now();
 
     const readStyle = () => {
-      ink = getComputedStyle(document.documentElement).getPropertyValue("--fg").trim() || "#000";
+      // The canvas's own text color, so a section can repaint the field.
+      ink = getComputedStyle(canvas).color || "#000";
       font = getComputedStyle(canvas).fontFamily || "monospace";
     };
 

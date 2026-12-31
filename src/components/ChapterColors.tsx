@@ -3,10 +3,12 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Wraps the project chapters. Each chapter carries its own background in
- * `data-bg`; once JS runs, the chapters go transparent and this wrapper
- * fades to the color of whichever chapter crosses the middle of the screen.
- * Without JS each chapter simply keeps its own background.
+ * Wraps the project chapters, which stack like cards: each one sticks once
+ * its bottom edge reaches the bottom of the screen, and the next slides up
+ * over it while the one underneath sinks back (--cover, 0 → 1).
+ *
+ * Also paints the sticky header in the colors of the chapter beneath it.
+ * Without JS the chapters are plain full-width sections.
  */
 export function ChapterColors({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -16,26 +18,33 @@ export function ChapterColors({ children }: { children: ReactNode }) {
     if (!root) return;
     const chapters = Array.from(root.querySelectorAll<HTMLElement>("[data-chapter]"));
     if (chapters.length === 0) return;
-
-    const show = (el: HTMLElement) => {
-      if (el.dataset.bg) root.style.setProperty("--live-bg", el.dataset.bg);
-    };
-    show(chapters[0]);
-    root.dataset.live = "";
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) show(e.target as HTMLElement);
-      },
-      { rootMargin: "-50% 0px -50% 0px" },
-    );
-    chapters.forEach((c) => io.observe(c));
-
-    // The sticky header takes on the colors of the chapter beneath it.
     const html = document.documentElement;
-    const under = new Set<HTMLElement>();
-    const paintHeader = () => {
-      const el = chapters.find((c) => under.has(c));
+    root.dataset.stack = "";
+
+    // Stick when the bottom edge meets the bottom of the screen, so tall
+    // chapters are read in full before the next one covers them.
+    const place = () => {
+      for (const el of chapters) {
+        const top = Math.min(0, innerHeight - el.offsetHeight);
+        el.style.top = `${top}px`;
+        el.style.setProperty("--origin", `${-top}px`);
+      }
+    };
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = innerHeight;
+      let top: HTMLElement | null = null;
+      chapters.forEach((el, i) => {
+        const next = chapters[i + 1];
+        const p = next ? Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / vh)) : 0;
+        el.style.setProperty("--cover", p.toFixed(3));
+        // The header takes the colors of the topmost chapter under it.
+        const r = el.getBoundingClientRect();
+        if (r.top <= 28 && r.bottom >= 28) top = el;
+      });
+      const el = top as HTMLElement | null;
       if (!el) {
         delete html.dataset.overChapter;
         return;
@@ -45,24 +54,32 @@ export function ChapterColors({ children }: { children: ReactNode }) {
       html.style.setProperty("--hdr-dim", el.dataset.dim ?? "");
       html.dataset.overChapter = "";
     };
-    const top = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) under.add(e.target as HTMLElement);
-          else under.delete(e.target as HTMLElement);
-        }
-        paintHeader();
-      },
-      // A 1px line through the middle of the 56px header.
-      { rootMargin: `-28px 0px -${Math.max(window.innerHeight - 29, 0)}px 0px` },
-    );
-    chapters.forEach((c) => top.observe(c));
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    place();
+    update();
+    const ro = new ResizeObserver(() => {
+      place();
+      onScroll();
+    });
+    chapters.forEach((c) => ro.observe(c));
+    addEventListener("resize", place);
+    addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
-      io.disconnect();
-      top.disconnect();
-      delete root.dataset.live;
+      ro.disconnect();
+      removeEventListener("resize", place);
+      removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+      delete root.dataset.stack;
       delete html.dataset.overChapter;
+      chapters.forEach((c) => {
+        c.style.top = "";
+        c.style.removeProperty("--cover");
+        c.style.removeProperty("--origin");
+      });
     };
   }, []);
 

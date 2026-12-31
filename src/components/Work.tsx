@@ -73,7 +73,7 @@ function Chapter({ project }: { project: Project }) {
       <Container wide className="flex flex-col justify-center py-20 sm:py-28 md:min-h-svh">
         <h3
           id={`${project.slug}-title`}
-          className="poster -ml-[0.03em] text-[clamp(2.75rem,8vw,7rem)] leading-[0.95]"
+          className="poster -ml-[0.04em] text-[clamp(3.25rem,11vw,10rem)] leading-[0.88]"
         >
           {project.name}
         </h3>
@@ -139,7 +139,7 @@ function Chapter({ project }: { project: Project }) {
   );
 }
 
-/** Projects: a big-type index, then one full-screen chapter per project. */
+/** Projects: a big-type index, then one full-screen chapter per project, stacked like cards. */
 export function Work() {
   const list = visibleProjects(projects);
   const items: IndexItem[] = list.map((p) => ({
@@ -152,11 +152,11 @@ export function Work() {
 
   return (
     <>
-      <section id="work" aria-labelledby="work-label" className="scroll-mt-14 pb-20 sm:pb-28">
+      <section id="work" aria-labelledby="work-label" className="scroll-mt-14 pt-20 pb-24 sm:pt-32 sm:pb-36">
         <Container wide>
           <div>
-            <h2 id="work-label" className="poster text-[clamp(1.75rem,3.5vw,2.75rem)] leading-none">
-              Projects
+            <h2 id="work-label" className="poster text-[clamp(2.5rem,6vw,5rem)] leading-none">
+              <span className="wipe">Projects</span>
             </h2>
           </div>
           <ProjectIndex items={items} />

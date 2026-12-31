@@ -240,7 +240,7 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
       <div className="read-progress" aria-hidden />
 
       {/* Title */}
-      <Container className="pt-8 sm:pt-12">
+      <Container wide className="pt-8 sm:pt-12">
         <Link
           href="/#work"
           className="group inline-flex items-center gap-1.5 text-small text-muted transition-colors hover:text-fg"
@@ -257,25 +257,21 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
           <VerificationBanner project={project} />
         </div>
 
-        <div className="fade-up mt-4 grid gap-y-8 md:grid-cols-12 md:gap-x-10">
+        <div className="mt-4">
+          <StatusLabel project={project} />
+          <h1 className="fade-up poster mt-5 -ml-[0.04em] text-[clamp(3.25rem,11vw,10rem)] leading-[0.88]">
+            {project.name}
+          </h1>
+        </div>
+        <div className="fade-up mt-8 grid gap-y-8 border-t border-line pt-8 sm:mt-12 md:grid-cols-12 md:gap-x-10">
           <div className="md:col-span-7">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <StatusLabel project={project} />
-            </div>
-            <h1 className="mt-4 -ml-[0.03em] text-display">
-              {project.name}
-            </h1>
-            <p className="mt-2 text-title text-muted">
-              {project.category}
-            </p>
-            <p className="mt-5 max-w-[34rem] text-lead text-muted">
-              {project.description}
-            </p>
+            <p className="text-title font-medium">{project.category}</p>
+            <p className="mt-3 max-w-[34rem] text-lead text-muted">{project.description}</p>
             <div className="mt-6">
               <OutboundLinks project={project} />
             </div>
           </div>
-          <div className="md:col-span-5 md:self-end">
+          <div className="md:col-span-5">
             <ProjectMeta project={project} />
           </div>
         </div>
@@ -436,17 +432,17 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
         ) : null}
 
         {next ? (
-          <Container className="pt-6 pb-4">
-            <Link
-              href={`/projects/${next.slug}`}
-              className="group flex items-baseline justify-between gap-6 border-t border-line pt-8"
-            >
-              <span className="label">Next project</span>
-              <span className="inline-flex items-center gap-2 text-title font-semibold">
-                <span className="link-quiet">{next.name}</span>
-                <ArrowRight aria-hidden className="arrow size-[0.8em]" strokeWidth={1.75} />
-              </span>
-            </Link>
+          <Container wide className="pt-16 pb-24 sm:pt-24 sm:pb-32">
+            <p className="label mb-4">Next project</p>
+            <div className="index-list border-t border-line">
+              <Link
+                href={`/projects/${next.slug}`}
+                className="index-row flex items-center justify-between gap-6 border-b border-line py-6 sm:py-10"
+              >
+                <span className="index-name poster text-[clamp(2.75rem,9vw,8rem)] leading-[0.9]">{next.name}</span>
+                <ArrowRight aria-hidden className="size-[clamp(2rem,5vw,4.5rem)] shrink-0" strokeWidth={1.75} />
+              </Link>
+            </div>
           </Container>
         ) : null}
       </div>

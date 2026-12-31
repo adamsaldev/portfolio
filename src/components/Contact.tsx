@@ -7,15 +7,27 @@ import { Todo } from "@/components/Todo";
 import { resumeLink } from "@/lib/links";
 import { shouldShowLink } from "@/lib/site";
 
+/** The heading's two halves slide in from either side and meet as it scrolls up. */
+function Converge({ text }: { text: string }) {
+  const cut = text.lastIndexOf(" ");
+  if (cut < 0) return <>{text}</>;
+  return (
+    <>
+      <span className="converge-l inline-block">{text.slice(0, cut)}</span>{" "}
+      <span className="converge-r inline-block">{text.slice(cut + 1)}</span>
+    </>
+  );
+}
+
 /** Closing section: the heading and the email address, both at poster size. */
 export function Contact() {
   const links = [socials.linkedin, socials.github, resumeLink()].filter(shouldShowLink);
   return (
-    <section id="contact" aria-labelledby="contact-label" className="scroll-mt-16 pt-20 pb-16 sm:pt-28 sm:pb-20">
+    <section id="contact" aria-labelledby="contact-label" className="scroll-mt-16 overflow-clip pt-24 pb-20 sm:pt-36 sm:pb-28">
       <Container wide>
         <Reveal>
-          <h2 id="contact-label" className="poster text-[clamp(2.75rem,8vw,7rem)] leading-[0.95]">
-            {contact.heading}
+          <h2 id="contact-label" className="poster text-[clamp(3.5rem,12.5vw,12rem)] leading-[0.86]">
+            <Converge text={contact.heading} />
           </h2>
 
           <div className="mt-10 grid gap-x-10 gap-y-8 border-t border-line pt-8 md:grid-cols-12">
@@ -28,7 +40,7 @@ export function Contact() {
               {personal.email ? (
                 <a
                   href={`mailto:${personal.email}`}
-                  className="inline-flex items-center gap-[0.35em] text-[clamp(1.5rem,3.6vw,3rem)] leading-tight font-bold tracking-[-0.02em] break-all [font-variation-settings:'wdth'_80]"
+                  className="poster inline-flex items-center gap-[0.35em] text-[clamp(1.5rem,3.6vw,3rem)] leading-tight break-all"
                 >
                   <MailIcon className="size-[0.8em]" />
                   <span className="link">{personal.email}</span>

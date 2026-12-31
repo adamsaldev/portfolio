@@ -36,10 +36,10 @@ export function Section({
           <h2
             id={headingId}
             className={
-              compact ? "text-[clamp(1.5rem,2.4vw,1.875rem)] leading-[1.15] font-semibold tracking-[-0.022em]" : "poster text-[clamp(1.75rem,3.5vw,2.75rem)] leading-none"
+              compact ? "text-[clamp(1.5rem,2.4vw,1.875rem)] leading-[1.15] font-semibold tracking-[-0.022em]" : "poster text-[clamp(2.5rem,6vw,5rem)] leading-none"
             }
           >
-            {label}
+            {compact ? label : <span className="wipe">{label}</span>}
           </h2>
           {aside ? <span className="text-small text-subtle tabular-nums">{aside}</span> : null}
         </Reveal>
