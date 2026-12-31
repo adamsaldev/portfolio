@@ -13,12 +13,9 @@ function Row({ items, hidden = false }: { items: string[]; hidden?: boolean }) {
   return (
     <ul aria-hidden={hidden || undefined} aria-label={hidden ? undefined : "Languages and tools I build with"} className="flex shrink-0 items-center">
       {items.map((t) => (
-        <li key={t} className="flex items-center whitespace-nowrap">
-          <span className="flex items-center gap-[0.28em]">
-            <TechIcon name={t} className="size-[0.72em]" />
-            {t}
-          </span>
-          <span aria-hidden className="marquee-dot mx-[0.6em] size-[0.18em] rounded-full" />
+        <li key={t} className="flex items-center gap-[0.28em] pr-[0.9em] whitespace-nowrap">
+          <TechIcon name={t} className="size-[0.72em]" />
+          {t}
         </li>
       ))}
     </ul>

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Color tokens. Stark off-white and near-black ink, plus one acid lime used
-   only as a mark (dots, text selection), never for text.
+   Color tokens. Stark off-white and near-black ink, plus one acid lime
+   for text selection.
    Project chapters on the home page bring their own colors (see .chapter).
    Light by default, dark via system preference or [data-theme="dark"].
    --------------------------------------------------------------------------- */
@@ -126,7 +126,8 @@ html.lenis {
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  /* The height of the sticky header; the only offset for in-page jumps. */
+  scroll-padding-top: 3.5rem;
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
 }
@@ -622,56 +623,48 @@ html.theme-switching::view-transition-new(root) {
   border-color: var(--fg);
 }
 
-/* Project index: rows dim except the one under the pointer. */
-@media (hover: hover) {
-  .index-list:hover .index-row {
-    color: var(--subtle);
-  }
-  .index-list .index-row:hover {
-    color: var(--fg);
-  }
-}
+/* Project index: rows dim except the active one, and an inverted copy of
+   the active row wipes up over it. The copy carries its own text, so the
+   words stay readable at every frame of the wipe. */
 .index-row {
   position: relative;
-  isolation: isolate;
   transition: color 300ms var(--ease);
 }
-.index-row::before {
-  content: "";
-  position: absolute;
-  inset: -1px -1.25rem 0;
-  z-index: -1;
-  background: var(--fg);
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  transition: transform 550ms var(--ease-in-out);
+.index-list[data-active] .index-row {
+  color: var(--subtle);
 }
-@media (min-width: 640px) {
-  .index-row::before {
-    inset: -1px -2rem 0;
-  }
+.index-fill {
+  position: absolute;
+  inset: -1px 0;
+  background: var(--fg);
+  color: var(--bg);
+  /* Line the copy up with the text beneath despite the 1px overlap. */
+  border-block: 1px solid var(--fg);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 420ms var(--ease);
 }
 .index-name {
-  transition: transform 550ms var(--ease);
+  transition: transform 420ms var(--ease);
 }
 .index-arrow {
   transform: scale(0) rotate(-45deg);
-  transition: transform 450ms var(--ease);
+  transition: transform 420ms var(--ease);
+}
+.index-row:is([data-active], :focus-visible) .index-fill {
+  clip-path: inset(0);
+}
+.index-row:is([data-active], :focus-visible) .index-name {
+  transform: translateX(1rem);
+}
+.index-row:is([data-active], :focus-visible) .index-arrow {
+  transform: none;
 }
 @media (hover: hover) {
-  .index-list .index-row:hover,
-  .index-list .index-row:hover * {
-    color: var(--bg);
+  .index-row-hover:hover .index-fill {
+    clip-path: inset(0);
   }
-  .index-row:hover::before {
-    transform: scaleY(1);
-    transform-origin: 50% 100%;
-  }
-  .index-row:hover .index-name {
+  .index-row-hover:hover .index-name {
     transform: translateX(1rem);
-  }
-  .index-row:hover .index-arrow {
-    transform: none;
   }
 }
 
@@ -687,8 +680,11 @@ html.theme-switching::view-transition-new(root) {
   border-radius: 0.75rem;
   overflow: hidden;
   clip-path: inset(100% 0 0 0 round 0.75rem);
-  transition: clip-path 550ms var(--ease);
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.5);
+  transition: clip-path 420ms var(--ease);
+}
+.index-slides {
+  height: 100%;
+  transition: transform 500ms var(--ease);
 }
 .index-preview[data-on] {
   clip-path: inset(0 0 0 0 round 0.75rem);
@@ -803,11 +799,6 @@ html[data-past-hero] body:has(#hero-name) .brand {
 .marquee-lean {
   transform: skewX(calc(var(--scroll-v, 0) * -0.4deg));
   transition: transform 120ms linear;
-}
-.marquee-dot {
-  display: inline-block;
-  background: var(--lime);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent);
 }
 @keyframes marquee-shift {
   from {

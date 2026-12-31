@@ -14,7 +14,7 @@ export function SmoothScroll() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const html = document.documentElement;
-    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -72 }, autoRaf: true });
+    const lenis = new Lenis({ lerp: 0.1, anchors: true, autoRaf: true });
 
     let v = 0;
     let settle = 0;

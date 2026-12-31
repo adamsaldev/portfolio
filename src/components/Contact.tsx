@@ -23,7 +23,7 @@ function Converge({ text }: { text: string }) {
 export function Contact() {
   const links = [socials.linkedin, socials.github, resumeLink()].filter(shouldShowLink);
   return (
-    <section id="contact" aria-labelledby="contact-label" className="scroll-mt-16 overflow-clip pt-24 pb-20 sm:pt-36 sm:pb-28">
+    <section id="contact" aria-labelledby="contact-label" className="overflow-clip pt-24 pb-20 sm:pt-36 sm:pb-28">
       <Container wide>
         <Reveal>
           <h2 id="contact-label" className="poster text-[clamp(3.5rem,12.5vw,12rem)] leading-[0.86]">

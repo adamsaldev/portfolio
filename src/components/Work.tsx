@@ -66,7 +66,7 @@ function Chapter({ project }: { project: Project }) {
       data-fg={c.fg}
       data-dim={c.dim}
       aria-labelledby={`${project.slug}-title`}
-      className="chapter relative isolate scroll-mt-14"
+      className="chapter relative isolate -scroll-mt-14"
       style={style}
     >
       <ChapterBackground colors={c.grain} />
@@ -152,15 +152,11 @@ export function Work() {
 
   return (
     <>
-      <section id="work" aria-labelledby="work-label" className="scroll-mt-14 pt-20 pb-24 sm:pt-32 sm:pb-36">
-        <Container wide>
-          <div>
-            <h2 id="work-label" className="poster text-[clamp(2.5rem,6vw,5rem)] leading-none">
-              <span className="wipe">Projects</span>
-            </h2>
-          </div>
-          <ProjectIndex items={items} />
-        </Container>
+      <section id="work" aria-labelledby="work-label" className="pt-20 pb-24 sm:pt-32 sm:pb-36">
+        <h2 id="work-label" className="poster px-5 text-[clamp(2.5rem,6vw,5rem)] leading-none sm:px-8">
+          <span className="wipe">Projects</span>
+        </h2>
+        <ProjectIndex items={items} />
       </section>
 
       <ChapterColors>

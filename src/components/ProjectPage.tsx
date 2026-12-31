@@ -434,13 +434,21 @@ export function ProjectPage({ project, next }: { project: Project; next?: Projec
         {next ? (
           <Container wide className="pt-16 pb-24 sm:pt-24 sm:pb-32">
             <p className="label mb-4">Next project</p>
-            <div className="index-list border-t border-line">
+            <div className="index-list -mx-5 border-t border-line sm:-mx-8">
               <Link
                 href={`/projects/${next.slug}`}
-                className="index-row flex items-center justify-between gap-6 border-b border-line py-6 sm:py-10"
+                className="index-row index-row-hover block border-b border-line"
               >
-                <span className="index-name poster text-[clamp(2.75rem,9vw,8rem)] leading-[0.9]">{next.name}</span>
-                <ArrowRight aria-hidden className="size-[clamp(2rem,5vw,4.5rem)] shrink-0" strokeWidth={1.75} />
+                {[false, true].map((fill) => (
+                  <span
+                    key={String(fill)}
+                    aria-hidden={fill || undefined}
+                    className={`flex items-center justify-between gap-6 px-5 py-6 sm:px-8 sm:py-10 ${fill ? "index-fill" : ""}`}
+                  >
+                    <span className="index-name poster text-[clamp(2.75rem,9vw,8rem)] leading-[0.9]">{next.name}</span>
+                    <ArrowRight aria-hidden className="size-[clamp(2rem,5vw,4.5rem)] shrink-0" strokeWidth={1.75} />
+                  </span>
+                ))}
               </Link>
             </div>
           </Container>

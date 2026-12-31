@@ -27,7 +27,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`relative scroll-mt-16 ${compact ? "py-12 sm:py-16" : "py-20 sm:py-28"}`}
+      className={`relative ${compact ? "py-12 sm:py-16" : "py-20 sm:py-28"}`}
     >
       <Container wide={!compact}>
         <Reveal
