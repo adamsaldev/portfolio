@@ -48,6 +48,8 @@ export function Header() {
                   <li key={item.label} className={item.wideOnly ? "hidden sm:block" : undefined}>
                     <Link
                       href={item.href}
+                      // Next would preload the resume PDF as if it were a page and get a 404.
+                      prefetch={item.external ? false : undefined}
                       className="flex h-10 items-center gap-1.5 transition-colors duration-200 hover:text-fg"
                       {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     >
